@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "fundamentals",
+    "label": "Fundamentals",
+    "group": "Core"
+  },
+  {
+    "slug": "async",
+    "label": "Async Patterns",
+    "group": "Core"
+  },
+  {
+    "slug": "tooling",
+    "label": "Tooling",
+    "group": "Ecosystem"
+  }
+]

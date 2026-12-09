@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%228%22 fill=%22%231d4ed8%22/><text x=%2216%22 y=%2264%22 font-family=%22monospace%22 font-size=%2244%22 font-weight=%22bold%22 fill=%22white%22>FA</text></svg>"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="A retro-PC Fastify quiz (routing, schemas, hooks and plugins): topic filters, two game modes, explanations and dark/light mode." />
+    <title>Fastify Test Game</title>
+    <script>
+      // Apply the stored (or OS-preferred) theme before first paint to avoid a flash.
+      (function () {
+        var theme = 'light';
+        try {
+          var stored = window.localStorage.getItem('fastify-test-game-theme');
+          theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+        } catch (_) {
+          // Storage can be disabled. Keep a readable light theme and let React retry safely.
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Fastify Test Game</h1>
+        <p>This interactive quiz needs scripting enabled in your browser.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
