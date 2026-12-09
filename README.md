@@ -5,8 +5,8 @@ practical questions, topic filters, two game modes (Standard and Endless),
 a per-question timer and lives, explanations with documentation links,
 dark/light themes and full keyboard support.
 
-The demo bank ships 8 starter questions; replace them with Fastify
-questions (see the content contract below).
+Fastify questions (300 per language, from the standalone bank) — see the
+content contract below.
 
 ## What is included
 
@@ -81,8 +81,8 @@ src/
 │   └── engine.test.js         node --test coverage for the engine
 ├── i18n/
 │   ├── index.js               language registry, loading, format(), plural()
-│   ├── locales/en.js          UI strings
-│   └── questions/en.js        question bank
+│   ├── locales/<code>.js      UI strings (en/fr/zh/ru)
+│   └── questions/<code>.js    question bank (300 per language)
 └── components/                LanguagePicker, LanguageFlag, GameMenu,
                                HappyOwl, Celebration
 ```

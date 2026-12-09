@@ -1,17 +1,122 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "routing",
+    "label": "Routing",
+    "group": "Core",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "request-reply",
+    "label": "Request and Reply",
+    "group": "Core",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "async-handlers",
+    "label": "Async Handlers",
+    "group": "Core",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/"
+  },
+  {
+    "slug": "schemas-and-validation",
+    "label": "Schemas and Validation",
+    "group": "Core",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/"
+  },
+  {
+    "slug": "shared-schemas",
+    "label": "Shared Schemas",
+    "group": "Core",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/"
+  },
+  {
+    "slug": "serialization",
+    "label": "Serialization",
+    "group": "Core",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/"
+  },
+  {
+    "slug": "lifecycle-hooks",
+    "label": "Lifecycle Hooks",
+    "group": "Core",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/"
+  },
+  {
+    "slug": "content-type-parsers",
+    "label": "Content-Type Parsers",
+    "group": "Core",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/"
+  },
+  {
+    "slug": "plugins",
+    "label": "Plugins",
+    "group": "Structure",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/"
+  },
+  {
+    "slug": "encapsulation",
+    "label": "Encapsulation",
+    "group": "Structure",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/"
+  },
+  {
+    "slug": "decorators",
+    "label": "Decorators",
+    "group": "Structure",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/"
+  },
+  {
+    "slug": "configuration",
+    "label": "Configuration",
+    "group": "Structure",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/"
+  },
+  {
+    "slug": "error-handling",
+    "label": "Error Handling",
+    "group": "Reliability",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/"
+  },
+  {
+    "slug": "logging",
+    "label": "Logging",
+    "group": "Reliability",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/"
+  },
+  {
+    "slug": "testing-inject",
+    "label": "Testing with inject",
+    "group": "Tooling",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/"
+  },
+  {
+    "slug": "websockets",
+    "label": "WebSockets",
+    "group": "Tooling",
+    "docUrl": "https://github.com/fastify/fastify-websocket"
+  },
+  {
+    "slug": "typescript",
+    "label": "TypeScript",
+    "group": "Tooling",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/"
+  },
+  {
+    "slug": "type-providers",
+    "label": "Type Providers",
+    "group": "Tooling",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/"
+  },
+  {
+    "slug": "deployment",
+    "label": "Deployment",
+    "group": "Operations",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/"
+  },
+  {
+    "slug": "graceful-shutdown",
+    "label": "Graceful Shutdown",
+    "group": "Operations",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/"
   }
 ]
