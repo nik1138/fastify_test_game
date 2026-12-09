@@ -3,120 +3,240 @@
     "slug": "routing",
     "label": "Routing",
     "group": "Core",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "labels": {
+      "en": "Routing",
+      "fr": "Routage",
+      "ru": "Маршрутизация",
+      "zh": "路由"
+    }
   },
   {
     "slug": "request-reply",
     "label": "Request and Reply",
     "group": "Core",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "labels": {
+      "en": "Request and Reply",
+      "fr": "Requête et reply",
+      "ru": "Запрос и ответ",
+      "zh": "请求与回复"
+    }
   },
   {
     "slug": "async-handlers",
     "label": "Async Handlers",
     "group": "Core",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "labels": {
+      "en": "Async Handlers",
+      "fr": "Gestionnaires asynchrones",
+      "ru": "Асинхронные обработчики",
+      "zh": "异步处理器"
+    }
   },
   {
     "slug": "schemas-and-validation",
     "label": "Schemas and Validation",
     "group": "Core",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "labels": {
+      "en": "Schemas and Validation",
+      "fr": "Schémas et validation",
+      "ru": "Схемы и валидация",
+      "zh": "模式与验证"
+    }
   },
   {
     "slug": "shared-schemas",
     "label": "Shared Schemas",
     "group": "Core",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "labels": {
+      "en": "Shared Schemas",
+      "fr": "Schémas partagés",
+      "ru": "Общие схемы",
+      "zh": "共享模式"
+    }
   },
   {
     "slug": "serialization",
     "label": "Serialization",
     "group": "Core",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "labels": {
+      "en": "Serialization",
+      "fr": "Sérialisation",
+      "ru": "Сериализация",
+      "zh": "序列化"
+    }
   },
   {
     "slug": "lifecycle-hooks",
     "label": "Lifecycle Hooks",
     "group": "Core",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "labels": {
+      "en": "Lifecycle Hooks",
+      "fr": "Hooks de cycle de vie",
+      "ru": "Хуки жизненного цикла",
+      "zh": "生命周期 Hooks"
+    }
   },
   {
     "slug": "content-type-parsers",
     "label": "Content-Type Parsers",
     "group": "Core",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "labels": {
+      "en": "Content-Type Parsers",
+      "fr": "Analyseurs Content-Type",
+      "ru": "Парсеры Content-Type",
+      "zh": "Content-Type 解析器"
+    }
   },
   {
     "slug": "plugins",
     "label": "Plugins",
     "group": "Structure",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "labels": {
+      "en": "Plugins",
+      "fr": "Plugins",
+      "ru": "Плагины",
+      "zh": "插件"
+    }
   },
   {
     "slug": "encapsulation",
     "label": "Encapsulation",
     "group": "Structure",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "labels": {
+      "en": "Encapsulation",
+      "fr": "Encapsulation",
+      "ru": "Инкапсуляция",
+      "zh": "封装"
+    }
   },
   {
     "slug": "decorators",
     "label": "Decorators",
     "group": "Structure",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "labels": {
+      "en": "Decorators",
+      "fr": "Décorateurs",
+      "ru": "Декораторы",
+      "zh": "装饰器"
+    }
   },
   {
     "slug": "configuration",
     "label": "Configuration",
     "group": "Structure",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "labels": {
+      "en": "Configuration",
+      "fr": "Configuration",
+      "ru": "Конфигурация",
+      "zh": "配置"
+    }
   },
   {
     "slug": "error-handling",
     "label": "Error Handling",
     "group": "Reliability",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "labels": {
+      "en": "Error Handling",
+      "fr": "Gestion des erreurs",
+      "ru": "Обработка ошибок",
+      "zh": "错误处理"
+    }
   },
   {
     "slug": "logging",
     "label": "Logging",
     "group": "Reliability",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "labels": {
+      "en": "Logging",
+      "fr": "Journalisation",
+      "ru": "Логирование",
+      "zh": "日志记录"
+    }
   },
   {
     "slug": "testing-inject",
     "label": "Testing with inject",
     "group": "Tooling",
-    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/"
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "labels": {
+      "en": "Testing with inject",
+      "fr": "Tests avec inject",
+      "ru": "Тестирование с inject",
+      "zh": "使用 inject 测试"
+    }
   },
   {
     "slug": "websockets",
     "label": "WebSockets",
     "group": "Tooling",
-    "docUrl": "https://github.com/fastify/fastify-websocket"
+    "docUrl": "https://github.com/fastify/fastify-websocket",
+    "labels": {
+      "en": "WebSockets",
+      "fr": "WebSockets",
+      "ru": "WebSockets",
+      "zh": "WebSockets"
+    }
   },
   {
     "slug": "typescript",
     "label": "TypeScript",
     "group": "Tooling",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "labels": {
+      "en": "TypeScript",
+      "fr": "TypeScript",
+      "ru": "TypeScript",
+      "zh": "TypeScript"
+    }
   },
   {
     "slug": "type-providers",
     "label": "Type Providers",
     "group": "Tooling",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "labels": {
+      "en": "Type Providers",
+      "fr": "Fournisseurs de types",
+      "ru": "Провайдеры типов",
+      "zh": "类型提供者"
+    }
   },
   {
     "slug": "deployment",
     "label": "Deployment",
     "group": "Operations",
-    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/"
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "labels": {
+      "en": "Deployment",
+      "fr": "Déploiement",
+      "ru": "Деплой",
+      "zh": "部署"
+    }
   },
   {
     "slug": "graceful-shutdown",
     "label": "Graceful Shutdown",
     "group": "Operations",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/"
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "labels": {
+      "en": "Graceful Shutdown",
+      "fr": "Arrêt propre",
+      "ru": "Корректное завершение работы",
+      "zh": "优雅停机"
+    }
   }
 ]

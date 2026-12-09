@@ -25,9 +25,10 @@ export function questionTopicSlugs(question) {
   return [...new Set(validTopics)].slice(0, 3);
 }
 
-export function questionTopicLabel(slug) {
+export function questionTopicLabel(slug, language = 'en') {
   const topic = QUESTION_TOPIC_BY_SLUG[slug];
-  return topic ? topic.label : null;
+  if (!topic) return null;
+  return topic.labels?.[language] ?? topic.label ?? slug;
 }
 
 export function questionTopicLabels(question) {
