@@ -7,6 +7,7 @@ export const zh = {
   "themeLight": "☀️ 浅色",
   "themeDark": "🌙 深色",
   "languageLabel": "语言",
+  "moreGames": "更多游戏",
   "menuButton": "菜单",
   "menuTitle": "游戏菜单",
   "menuPaused": "本轮已暂停。计时已停止。",

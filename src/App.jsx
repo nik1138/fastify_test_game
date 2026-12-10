@@ -495,6 +495,9 @@ export default function App() {
             </button>
           )}
 
+          <a className="theme-toggle more-games-link" href="https://nik1138.github.io/it_test_games/">
+            {tr.moreGames}
+          </a>
           <div className="control-group language-control">
             <label className="sr-only" htmlFor="language-select">{tr.languageLabel}</label>
             <LanguagePicker

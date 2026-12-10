@@ -278,6 +278,10 @@ fieldset {
   min-width: 0;
 }
 
+.more-games-link {
+  text-decoration: none;
+}
+
 /* Shared compact control look. */
 .theme-toggle,
 .menu-toggle,

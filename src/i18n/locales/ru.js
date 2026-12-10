@@ -7,6 +7,7 @@ export const ru = {
   "themeLight": "☀️ Светлая",
   "themeDark": "🌙 Тёмная",
   "languageLabel": "Язык",
+  "moreGames": "Ещё игры",
   "menuButton": "Меню",
   "menuTitle": "Меню игры",
   "menuPaused": "Раунд на паузе. Прогресс сохранён.",
