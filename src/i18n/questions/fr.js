@@ -1571,7 +1571,7 @@ export const questions = [
       "Renvoyer false"
     ],
     "correctIndex": 1,
-    "explanation": "Les validateurs personnalisés suivant la convention { value, error } dans un try/catch. Lancer depuis eux, combiné à des hooks preValidation async, cause des rejets non gérés.",
+    "explanation": "Les validateurs personnalisés synchrones suivent la convention { value, error } dans un try/catch. Lancer une erreur depuis ceux-ci, combiné à des hooks preValidation async, provoque des rejets non gérés.",
     "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
     "topics": [
       "schemas-and-validation",
@@ -3002,7 +3002,7 @@ export const questions = [
     "options": [
       "['hello']",
       "['hello', 'world']",
-      "[] ; chaque contexte a reçu sa propre copie tronquée, donc les pushes de l'enfant n'atteignent pas le tableau parent",
+      "[] ; chaque contexte a reçu sa propre copie découpée, donc les pushes de l'enfant n'atteignent pas le tableau parent",
       "Une erreur au démarrage"
     ],
     "correctIndex": 2,
@@ -3605,7 +3605,7 @@ export const questions = [
     "question": "Comment ajouter une propriété personnalisée correctement typée à chaque FastifyRequest ?",
     "options": [
       "Augmenter le module : declare module 'fastify' { interface FastifyRequest { user?: User } }",
-      "Casser req en any dans chaque handler",
+      "Caster req en any dans chaque handler",
       "L'ajouter au schéma de route",
       "Utiliser decorateRequest sans types (les types suivent automatiquement)"
     ],
@@ -3736,7 +3736,7 @@ export const questions = [
       "fastify.withTypeProvider<Provider>() retourne l'instance typée avec ce fournisseur pour les routes suivantes"
     ],
     "correctIndex": 3,
-    "explanation": "withTypeProvider échange le générique TypeProvider de l'instance, après quoi l'enregistrement de routes utilise les règles d'inférence du fournisseur. C'est le moyen v5 d'opter un sous-arbre d'application dans un fournisseur piloté par schéma.",
+    "explanation": "withTypeProvider échange le générique TypeProvider de l'instance, après quoi l'enregistrement de routes utilise les règles d'inférence du fournisseur. C'est le moyen v5 de rattacher un sous-arbre d'application à un fournisseur piloté par schéma.",
     "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
     "topics": [
       "type-providers",
@@ -4049,7 +4049,7 @@ export const questions = [
     "question": "Comment les fabriques d'erreurs intégrées de Fastify sont-elles exposées ?",
     "options": [
       "Elles ne sont pas exposées ; seules des chaînes existent",
-      "Via fastify.errorCodes, des entrées qui créent des erreurs portant code et des défauts statusCode",
+      "Via fastify.errorCodes, des entrées qui créent des erreurs portant un code et des valeurs statusCode par défaut",
       "Via les schémas de route",
       "Via process.binding('errors')"
     ],
@@ -4063,7 +4063,7 @@ export const questions = [
   {
     "id": 231,
     "type": "theoretical",
-    "question": "Qu'un gestionnaire d'erreurs personnalisé doit-il éviter de faire écho pour les erreurs 5xx inattendues ?",
+    "question": "Qu'est-ce qu'un gestionnaire d'erreurs personnalisé doit éviter de renvoyer pour les erreurs 5xx inattendues ?",
     "options": [
       "Le code de statut",
       "L'identifiant de requête",
@@ -4242,7 +4242,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Que change reply.hijack() dans le cycle de vie ?",
     "options": [
-      "Il empêche les hooks/handler suivants de l'envoi automatique et vous remet le contrôle de la réponse (par ex. écrire dans reply.raw) ; les hooks onResponse s'exécutent toujours quand reply.raw est utilisé",
+      "Il empêche les hooks/handler suivants d'envoyer automatiquement la réponse et vous remet le contrôle de la réponse (par ex. écrire dans reply.raw) ; les hooks onResponse s'exécutent toujours quand reply.raw est utilisé",
       "Il met la socket à niveau en TLS",
       "Il détourne d'autres routes",
       "Il désactive la journalisation"
@@ -4563,7 +4563,7 @@ export const questions = [
     "options": [
       "Il se met à niveau et le handler reçoit une socket",
       "Fastify détecte automatiquement les en-têtes d'upgrade et s'adapte",
-      "Pas d'upgrade : la route est une route HTTP classique, donc le handshake d'upgrade échoue (le client erreur au lieu de se connecter)",
+      "Pas d'upgrade : la route est une route HTTP classique, donc le handshake d'upgrade échoue (le client échoue au lieu de se connecter)",
       "Un 101 est retourné par le routeur"
     ],
     "correctIndex": 2,
@@ -4631,7 +4631,7 @@ export const questions = [
     "type": "practical",
     "question": "app.inject({ method: 'POST', url: '/echo', payload: { a: 1 } }) frappe un handler qui retourne req.body. Quelles hypothèses contenu-type/corps tiennent ?",
     "options": [
-      "payload est envoyé tel quel et le handler erreur",
+      "payload est envoyé tel quel et le handler échoue",
       "inject exige payload comme chaîne",
       "Le payload objet est sérialisé en JSON avec un type de contenu application/json (sauf remplacement), donc le handler fait écho à { a: 1 }",
       "inject définit text/plain toujours"
