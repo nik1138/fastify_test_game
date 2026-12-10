@@ -8,6 +8,7 @@ export const zh = {
   "themeDark": "🌙 深色",
   "languageLabel": "语言",
   "moreGames": "更多游戏",
+  "githubRepo": "在 GitHub 上查看项目仓库",
   "menuButton": "菜单",
   "menuTitle": "游戏菜单",
   "menuPaused": "本轮已暂停。计时已停止。",

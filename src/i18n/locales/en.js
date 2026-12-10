@@ -10,6 +10,7 @@ export const en = {
   themeDark: '🌙 Dark',
   languageLabel: 'Language',
   moreGames: 'More games',
+  githubRepo: 'View the project repository on GitHub',
 
   menuButton: 'Menu',
   menuTitle: 'Game menu',

@@ -282,6 +282,18 @@ fieldset {
   text-decoration: none;
 }
 
+.github-link {
+  text-decoration: none;
+}
+
+.github-link svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+
 /* Shared compact control look. */
 .theme-toggle,
 .menu-toggle,

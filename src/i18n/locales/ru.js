@@ -8,6 +8,7 @@ export const ru = {
   "themeDark": "🌙 Тёмная",
   "languageLabel": "Язык",
   "moreGames": "Ещё игры",
+  "githubRepo": "Открыть репозиторий проекта на GitHub",
   "menuButton": "Меню",
   "menuTitle": "Меню игры",
   "menuPaused": "Раунд на паузе. Прогресс сохранён.",
