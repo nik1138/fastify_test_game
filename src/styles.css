@@ -1632,6 +1632,82 @@ dialog.game-menu .menu-actions {
   }
 }
 
+/* Phones: compact, even spacing — same style, tighter rhythm. */
+@media (max-width: 640px) {
+  .card {
+    padding: 14px 12px;
+  }
+
+  .lead {
+    margin-bottom: 1rem;
+  }
+
+  .mode-picker,
+  .topic-picker,
+  .game-mode-picker {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+  }
+
+  .mode-picker {
+    gap: 6px;
+  }
+
+  select {
+    min-height: 48px;
+    padding: 10px 34px 10px 12px;
+  }
+
+  .topic-picker-summary {
+    min-height: 44px;
+  }
+
+  .game-mode-option {
+    padding: 10px;
+  }
+
+  .rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .rule {
+    padding: 8px 10px;
+    gap: 0 8px;
+  }
+
+  .rule-icon {
+    font-size: 1.1rem;
+  }
+
+  .rule-value {
+    font-size: 1rem;
+  }
+
+  .topic-option {
+    padding: 8px 10px;
+  }
+
+  .answers {
+    gap: 8px;
+  }
+
+  .answer-button {
+    padding: 10px 12px;
+  }
+
+  .menu-actions {
+    margin-top: 12px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    min-height: 52px;
+    padding: 12px 14px;
+  }
+}
+
 /* Narrow phones (320px and similar). */
 @media (max-width: 380px) {
   .language-picker-toggle {
@@ -1642,7 +1718,6 @@ dialog.game-menu .menu-actions {
     padding-inline: 7px;
   }
 
-  .rules,
   .stats {
     grid-template-columns: 1fr;
   }
