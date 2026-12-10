@@ -1577,6 +1577,61 @@ dialog.game-menu .menu-actions {
   }
 }
 
+/* Phones: two tidy header rows — brand + GitHub icon, then the controls
+   starting at the left edge (no floating/right-shifted wrap). */
+@media (max-width: 640px) {
+  .app-header {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .logo.brand {
+    order: 1;
+  }
+
+  .app-header > .github-link {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .header-controls {
+    order: 3;
+    flex: 1 1 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .language-picker-toggle {
+    max-width: min(170px, 48vw);
+  }
+}
+
+/* Phones: compact controls — theme becomes an icon, picker flag-only on narrow screens. */
+@media (max-width: 640px) {
+  button.theme-toggle[aria-pressed] {
+    font-size: 0;
+    gap: 0;
+  }
+
+  button.theme-toggle[aria-pressed='true']::before {
+    content: '☀️';
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  button.theme-toggle[aria-pressed='false']::before {
+    content: '🌙';
+    font-size: 1rem;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .language-picker-label {
+    display: none;
+  }
+}
+
 /* Narrow phones (320px and similar). */
 @media (max-width: 380px) {
   .language-picker-toggle {
