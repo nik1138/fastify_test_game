@@ -1577,28 +1577,57 @@ dialog.game-menu .menu-actions {
   }
 }
 
-/* Phones: two tidy header rows — brand + GitHub icon, then the controls
-   starting at the left edge (no floating/right-shifted wrap). */
+/* Phones: brand on its own row, then one compact controls row —
+   uniform 44px buttons, GitHub icon pinned right. */
 @media (max-width: 640px) {
   .app-header {
     justify-content: flex-start;
     gap: 8px;
   }
 
-  .logo.brand {
-    order: 1;
-  }
-
-  .app-header > .github-link {
-    order: 2;
-    margin-left: auto;
+  /* Keep the owl, drop the wordmark on phones. */
+  .brand-name {
+    display: none;
   }
 
   .header-controls {
-    order: 3;
+    order: 2;
     flex: 1 1 100%;
     margin-left: 0;
     justify-content: flex-start;
+    align-items: center;
+  }
+
+  .more-games-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .menu-toggle {
+    flex: 0 0 auto;
+    font-size: 0;
+    gap: 0;
+  }
+
+  .menu-toggle > span {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  button.theme-toggle[aria-pressed] {
+    flex: 0 0 auto;
+    width: 44px;
+    justify-content: center;
+  }
+
+  .github-link {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 7px;
+    justify-content: center;
   }
 
   .language-picker-toggle {
