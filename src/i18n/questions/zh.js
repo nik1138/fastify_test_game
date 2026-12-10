@@ -3503,7 +3503,7 @@ export const questions = [
       "Fastify 重启该 handler"
     ],
     "correctIndex": 2,
-    "explanation": "handlerTimeout 按 route 限定整个生命周期（可由服务器默认值覆盖）。超时时 Fastify 协作式中止 request signal 并路由 503 错误，而不是强行杀死用户代码。",
+    "explanation": "handlerTimeout 按 route 限定整个生命周期（可覆盖服务器默认值）。超时时 Fastify 协作式中止 request signal 并路由 503 错误，而不是强行杀死用户代码。",
     "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
     "topics": [
       "lifecycle-hooks",
