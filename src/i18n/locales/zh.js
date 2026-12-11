@@ -32,6 +32,7 @@ export const zh = {
   "gameModeEndlessHelp": "无生命限制 · 答错的题目会反复出现，直到连续答对 3 次",
   "livesLeftAria": "还剩 {lives} 条生命",
   "questionLabel": "题目",
+  "codeLabel": "代码",
   "questionOf": "第 {current} 题，共 {total} 题",
   "questionModeLabel": "题目类型",
   "questionModeOption": "{label}（{count}）",

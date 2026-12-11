@@ -1,4 +1,5 @@
-// Fastify questions (en), from the standalone question bank.
+// Text sourced verbatim from this bank's question chunks.
+// type, topics and docUrl metadata are identical across locales.
 export const questions = [
   {
     "id": 1,
@@ -152,7 +153,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "ignoreTrailingSlash makes the router treat a trailing slash optionally, so both /path and /path/ match. It is a server factory option passed to Fastify().",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -730,7 +731,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "exposeHeadRoutes is the instance-wide default; exposeHeadRoute on a single route overrides it. Routes are registered at boot, after which the router is effectively frozen.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -801,7 +802,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Factory options such as connectionTimeout and keepAliveTimeout control the underlying HTTP server sockets. They sit alongside logger, bodyLimit, and router options on Fastify().",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "configuration"
     ]
@@ -818,7 +819,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "The router caseSensitivity option controls path matching. It defaults to true; setting false folds case when matching static segments.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -1080,7 +1081,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "With ignoreTrailingSlash the router treats the trailing slash as optional, so both spellings reach the same handler.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -1326,7 +1327,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "With exposeHeadRoutes off and no explicit HEAD route, find-my-way has no HEAD handler for the path, so the request falls to the not-found handler.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -1344,7 +1345,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Router case folding matches static segments case-insensitively, so /HELLO reaches the /hello handler. Params keep their original case.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -1501,7 +1502,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Route-level bodyLimit caps parser input; exceeding it yields a 413 error from the content-type parser. The server default is 1048576 bytes.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers",
       "configuration"
@@ -2546,7 +2547,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Core Fastify parses application/json (optimized) and text/plain (string). Anything else, such as XML or form bodies, needs addContentTypeParser or a plugin, otherwise requests fail with 415.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -2563,7 +2564,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "addContentTypeParser wires a content type to a parser function. Options such as parseAs ('string' | 'buffer') and bodyLimit control how the payload reaches your function.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -2580,7 +2581,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "parseAs: 'buffer' hands your parser a Buffer of the full payload for checksums, decompression, or binary formats. parseAs: 'string' suits text formats you then decode yourself.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -2597,7 +2598,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "Each parser gets a byte cap (defaulting to the server bodyLimit). preParsing replacement streams are also checked against it using the receivedEncodedLength accounting.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers",
       "configuration"
@@ -2615,7 +2616,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Duplicate parser registration raises FST_ERR_CTP_ALREADY_PRESENT. Replacing a built-in means removing it explicitly, then adding your own.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -2632,7 +2633,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Behind a proxy, trustProxy makes Fastify derive request.ip from forwarding headers instead of the socket address. Only enable it when a trusted proxy sets those headers.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "configuration",
       "deployment"
@@ -3275,7 +3276,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Async parsers return the parsed value that becomes request.body. Mixing callback style (done(err, value)) and async style in one parser is a common mistake.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3292,7 +3293,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "Unknown content types are rejected by the parser layer before validation or hooks beyond preParsing. Register a parser (or plugin) for XML to accept it.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers",
       "error-handling"
@@ -3310,7 +3311,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "text/plain is parsed natively into a string body. Validation schemas for text bodies describe a string when matched via the content map or a plain string schema.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3327,7 +3328,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "The JSON parser special-cases empty payloads to {} so handlers can destructure safely. A whitespace-only body, by contrast, is invalid JSON and errors.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3344,7 +3345,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Built-in parsers are registered like any other, so duplicates throw. Explicit remove-then-add is the documented way to swap JSON parsing behavior (e.g. custom revivers).",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3361,7 +3362,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "parseAs: 'buffer' materializes the whole payload as a Buffer before handing it to the parser. It suits binary formats and signature checks where streams would complicate length accounting.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3396,7 +3397,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "With trustProxy, Fastify reads the forwarding chain and reports the client IP. Enabling it without a trusted proxy lets clients spoof their ip with crafted headers.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "configuration",
       "deployment"
@@ -3414,7 +3415,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "rewriteUrl transforms the URL before route matching (a common way to strip a gateway prefix). It runs early per request, before find-my-way consults the tree.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "configuration",
       "routing"
@@ -3931,7 +3932,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "Cluster forks workers that share the listen handle, spreading CPU-bound event loops. In-memory state stays per-process, so sessions/caches must be externalized or handled as sticky.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "deployment"
     ]
@@ -3966,7 +3967,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Terminating TLS at the edge and running plain HTTP inside is the standard topology. trustProxy then restores client ip/protocol from forwarding headers instead of the proxy hop.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "deployment",
       "configuration"
@@ -3984,7 +3985,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "close() stops accepting connections, finishes in-flight requests, then runs onClose hooks (child plugins first). Exiting only after it resolves avoids dropped requests and half-closed pools.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "graceful-shutdown",
       "deployment"
@@ -4002,7 +4003,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "Without it, idle keep-alive sockets can delay close. With forced closure (app-wide or idle-only depending on setting) shutdown completes promptly; inflight requests may be cut, so combine thoughtfully with orchestrator grace periods.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "graceful-shutdown",
       "configuration"
@@ -4746,7 +4747,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Cluster workers accept on the shared socket with OS balancing. Decorations, caches, and in-memory stores remain per-worker, so correctness must not depend on which worker answers.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "deployment"
     ]
@@ -4763,7 +4764,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Graceful close stops new connections but lets active requests finish; only then do onClose hooks (pool teardown) run and the process exit path complete.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "graceful-shutdown",
       "deployment"
@@ -4799,7 +4800,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "Forced closure targets lingering (idle) sockets that would otherwise hold close() open. Pairing it with graceful draining distinguishes idle sockets from requests still executing.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "graceful-shutdown",
       "configuration"
@@ -5300,6 +5301,3541 @@ export const questions = [
       "error-handling",
       "encapsulation",
       "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "Which factory option makes the router retry vaguely spelled wildcard paths by also matching a parametrized sibling?",
+    "options": [
+      "Wildcard matching in find-my-way is fixed; there is no factory fallback option",
+      "maxParamLength, which caps captured segment length for every route",
+      "ignoreTrailingSlash alone creates wildcard fallback routes",
+      "caseSensitive false makes wildcards parametric"
+    ],
+    "correctIndex": 0,
+    "explanation": "There is no such fallback: wildcard, parametric, and static matching are structural in find-my-way. Define the parametrised route explicitly if a fallback is needed.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "What does the router option maxParamLength limit?",
+    "options": [
+      "The total URL length",
+      "The length of any captured parametric segment; longer matches fail to match that route",
+      "Only the querystring length",
+      "The response body size"
+    ],
+    "correctIndex": 1,
+    "explanation": "maxParamLength bounds a single captured parameter. A segment longer than the limit simply does not match that parametrised route, often producing a 404.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "What is reply.sent used for?",
+    "options": [
+      "It counts bytes sent on the socket",
+      "It marks the reply as sent so later send attempts are ignored or warned about",
+      "It is set to true only after onResponse",
+      "It stores the HTTP status code"
+    ],
+    "correctIndex": 2,
+    "explanation": "reply.sent becomes true once a payload has been sent. Code can check it to avoid a second send, which otherwise triggers Fastify's already-sent warning path.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "What does reply.getHeader(name) return?",
+    "options": [
+      "All response headers as an object",
+      "Only headers set through reply.header()",
+      "The request's header of that name",
+      "The value of a response header already set, or undefined if absent"
+    ],
+    "correctIndex": 3,
+    "explanation": "getHeader reads a header previously set on the reply. It does not read request headers; those are read from request.headers.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "Why does Fastify warn against allowing user input to define JSON Schemas?",
+    "options": [
+      "Users could choose faster schemas",
+      "User-supplied schemas could attack the validator or leak data, so schemas must be treated as trusted code",
+      "Ajv cannot compile dynamic schemas",
+      "Schemas only work as literals"
+    ],
+    "correctIndex": 1,
+    "explanation": "A schema controls validation work and can contain patterns or references with denial-of-service potential. Treat schema definitions as application code, never as client data.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "What does additionalProperties: false do in a body schema?",
+    "options": [
+      "It removes unknown properties before the handler",
+      "It rejects any property not declared in properties",
+      "It allows every extra property",
+      "It applies schema defaults to extras"
+    ],
+    "correctIndex": 1,
+    "explanation": "With additionalProperties false, Ajv fails validation when the payload carries undeclared keys. Without it, extra keys normally pass through to the handler unchanged.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "What must a shared schema contain to be referenced with { $ref: 'mySchema#/definitions/id' }?",
+    "options": [
+      "A route URL",
+      "Only a title field",
+      "An $id of mySchema and a definitions.id subschema to resolve the fragment",
+      "The schema must be fetched from a CDN"
+    ],
+    "correctIndex": 2,
+    "explanation": "addSchema registers the schema under its $id, and the fragment after # selects a nested subschema such as definitions/id. Both pieces must exist or compilation fails.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "Why compile response schemas ahead of time with fast-json-stringify?",
+    "options": [
+      "To return stack traces faster",
+      "Only to validate responses",
+      "To let clients choose the schema",
+      "Compiled serializers are fast functions that encode only declared fields, improving throughput and preventing leaks"
+    ],
+    "correctIndex": 3,
+    "explanation": "fast-json-stringify generates a specialized serializer per schema at boot. That removes per-request schema interpretation and guarantees undeclared fields are omitted.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "Which hook runs just before the handler, after validation?",
+    "options": [
+      "preHandler, the last hook stage before the handler itself",
+      "onRequest, before parsing",
+      "preParsing, before the body is read",
+      "onResponse, after sending"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lifecycle order is onRequest, preParsing, preValidation, validation, preHandler, then the handler. That is why preHandler is the place for auth checks needing validated, parsed input.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "What is the purpose of the preValidation hook?",
+    "options": [
+      "It runs after serialization",
+      "It can modify parsed input before schema validation runs",
+      "It replaces the handler",
+      "It only logs the response"
+    ],
+    "correctIndex": 1,
+    "explanation": "preValidation hooks receive the parsed request before validation and may mutate body, query, params, or headers. Mutations then face the schema, so generated required fields can pass.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "What should a custom content-type parser do with an unsupported charset in Content-Type?",
+    "options": [
+      "Ignore it silently",
+      "Pass it to JSON parser",
+      "Reject or handle it, since the built-in JSON parser only supports utf-8 charsets",
+      "Treat body as empty"
+    ],
+    "correctIndex": 2,
+    "explanation": "The built-in JSON parser refuses non-utf-8 charsets such as latin1. A custom parser must do its own decoding for such bodies rather than assuming the default.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "What does the encapsulated-child rule mean for plugins loaded with register() without fastify-plugin?",
+    "options": [
+      "They share the root instance object directly",
+      "They run in parallel by default",
+      "They cannot register routes",
+      "They get a child instance prototype-chained to the parent, so decorations stay scoped unless the child mutates inherited objects"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each register() creates an encapsulated context inheriting decorations from ancestors. Mutating an inherited object is visible upward, but reassigning a new decoration is not.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "plugins",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "When would you deliberately use fastify-plugin on a small utility plugin?",
+    "options": [
+      "When its hooks and decorations must apply application-wide instead of breaking encapsulation",
+      "When you want a route prefix",
+      "When the plugin must be async",
+      "When routes should be hidden"
+    ],
+    "correctIndex": 0,
+    "explanation": "fastify-plugin skips the override that creates a child scope, so the utility decorates the parent instance directly. That is intended for shared infra such as a db connector.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "encapsulation",
+      "plugins"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "What does decorateReply add compared with decorating the instance?",
+    "options": [
+      "A method on the Fastify instance",
+      "A property or function available on every reply object in scope, with this bound to the reply",
+      "A route schema helper",
+      "A new HTTP method"
+    ],
+    "correctIndex": 1,
+    "explanation": "decorateReply extends the reply prototype in scope, so handlers can call reply.helper(). Inside it, this is the reply, enabling chaining such as return this.code(200).send(data).",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "Which factory option sets the querystring parser used for request.query?",
+    "options": [
+      "querystringParser function",
+      "setQueryParser is only a route option",
+      "Only schema coercion parses querystrings",
+      "querystringParser as a string name"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fastify() accepts a querystringParser factory option to replace the default parser. The lowercase-key normalization for headers does not apply here; query keys keep their case.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "How does Fastify decide the status code for an error thrown without statusCode?",
+    "options": [
+      "It always uses 400",
+      "It reads the first digit of the message",
+      "It propagates the Node socket code",
+      "It defaults to 500, while an error.statusCode or status property overrides it"
+    ],
+    "correctIndex": 3,
+    "explanation": "The default error handler uses error.statusCode (or status) when present and valid, otherwise 500. Client-facing messages for 5xx are not exposed by default.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "What can a custom genReqId function use to derive per-request ids?",
+    "options": [
+      "Only a counter, called once at boot",
+      "The raw request passed to it, for example an incoming x-request-id header, so ids can align with upstream trace ids",
+      "The Fastify reply object",
+      "The route schema"
+    ],
+    "correctIndex": 1,
+    "explanation": "genReqId is invoked per request with the raw request, so implementations can reuse a client-supplied header or mint a fresh id. The returned value becomes request.id and appears in log lines.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging",
+      "configuration"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "Why prefer inject() over listen() in unit tests for most handlers?",
+    "options": [
+      "inject() skips validation",
+      "inject() opens a real port faster",
+      "inject() runs the full lifecycle in-process without sockets, ports, or network flakiness",
+      "inject() cannot test error paths"
+    ],
+    "correctIndex": 2,
+    "explanation": "inject uses light-my-request to dispatch through routing, hooks, validation, and serialization without listening. It is faster and hermetic, though real-socket behaviours still need a listening server test.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "What happens to ordinary HTTP behaviour on a path whose route uses websocket: true?",
+    "options": [
+      "HTTP GET returns the handler payload as JSON",
+      "The route becomes a WebSocket endpoint; a non-upgrade HTTP request does not run the (socket, req) handler as HTTP",
+      "Both protocols share the handler signature",
+      "Fastify answers 101 to every request"
+    ],
+    "correctIndex": 1,
+    "explanation": "websocket:true changes the handler contract to (socket, req) for upgraded connections. Normal HTTP handlers live on separate routes without that option.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "routing"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "What does interface merging allow for FastifyReply in TypeScript?",
+    "options": [
+      "It replaces the reply class",
+      "It adds generics without declaration",
+      "It only works for instances",
+      "declare module 'fastify' augmentation can add typed custom reply properties alongside decorateReply"
+    ],
+    "correctIndex": 3,
+    "explanation": "Augmenting FastifyReply (like FastifyInstance or FastifyRequest) gives compile-time types for reply.decorations. Runtime still requires decorateReply or a plugin to install the value.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "decorators"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "What is the purpose of a type provider's response typing in Fastify?",
+    "options": [
+      "It types reply.send() payloads (and status codes) from the route definition so mismatches fail at compile time",
+      "It chooses the HTTP status automatically",
+      "It serializes responses at runtime",
+      "It replaces schemas entirely in every app"
+    ],
+    "correctIndex": 0,
+    "explanation": "Schema-driven providers derive the Reply generic from schemas, so send() arguments are checked against declared responses. Runtime serialization still follows the schemas themselves.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "Why bind to '::' instead of '0.0.0.0' in some container deployments?",
+    "options": [
+      "Fastify prefers IPv6 names",
+      "'::' listens on all interfaces including IPv6, and on dual-stack hosts also accepts IPv4, whereas 0.0.0.0 is IPv4-only",
+      "'::' disables logging",
+      "Port publishing requires IPv6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Binding 0.0.0.0 covers IPv4 interfaces only. Binding :: covers IPv6 and, on dual-stack systems, IPv4-mapped connections, which containers often expect.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "What is the difference between close() resolving and the process actually exiting?",
+    "options": [
+      "close() terminating the process is automatic",
+      "Nothing; close() calls process.exit",
+      "close() finishes server and plugin cleanup, but process exit remains the application's responsibility (or the platform killing it)",
+      "close() only closes the logger"
+    ],
+    "correctIndex": 2,
+    "explanation": "fastify.close() stops accepting, drains, and runs onClose hooks, then resolves. Timers, intervals, or other handles your code opened can still keep the process alive unless cleaned up.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "Why should route registration be finished before listen() is awaited in normal code?",
+    "options": [
+      "Routes can be added but never matched afterwards",
+      "Listen freezes nothing",
+      "Plugins load lazily on first request",
+      "After boot the router is effectively frozen; late register() calls do not reliably add routes to a listening server"
+    ],
+    "correctIndex": 3,
+    "explanation": "Boot loads queued plugins and compiles routes, after which the radix tree is in use. Register everything first, then listen or inject, rather than adding routes mid-flight.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing",
+      "plugins"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "What does returning a promise from a callback-style (done) hook cause?",
+    "options": [
+      "Fastify ignores the promise and waits for done, so mixed styles can hang or double-complete",
+      "Fastify uses the promise instead of done automatically",
+      "The hook is forced synchronous",
+      "done becomes optional with no warning"
+    ],
+    "correctIndex": 0,
+    "explanation": "A hook must use one completion style: callback done, async/await, or returning a promise. Mixing them leads to double invocation or a hook that never signals completion.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "async-handlers",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "What does the router option ignoreDuplicateSlashes do?",
+    "options": [
+      "It removes slashes from response bodies",
+      "It makes // in a URL fail routing",
+      "It treats repeated slashes in the path as one slash when matching routes",
+      "It only affects querystring parsing"
+    ],
+    "correctIndex": 2,
+    "explanation": "With ignoreDuplicateSlashes, //users is matched like /users because duplicate separators are collapsed during matching. It is a find-my-way router option set at factory time.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "What is fastify.printRoutes() used for?",
+    "options": [
+      "It prints request bodies to the log",
+      "It starts listening on all routes",
+      "It registers routes from a file",
+      "It prints the route tree so you can inspect exactly what was registered, including prefixes and constraints"
+    ],
+    "correctIndex": 3,
+    "explanation": "printRoutes renders the find-my-way tree for debugging prefix or registration mistakes. It is diagnostic output only; it does not change routing behaviour.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "What does the serverFactory factory option let you supply?",
+    "options": [
+      "A custom function to create the underlying HTTP server (for example an HTTP/2 or HTTPS server) instead of Node's default",
+      "A factory for route handlers",
+      "A schema compiler factory",
+      "A logger transport factory only"
+    ],
+    "correctIndex": 0,
+    "explanation": "serverFactory replaces how Fastify constructs its server, which is how HTTP/2 or custom TLS servers are plugged in. Fastify then attaches its request handler to the returned server.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "What does maxRequestsPerSocket limit on the underlying Node server?",
+    "options": [
+      "The number of routes per plugin",
+      "How many requests are served on one keep-alive socket before it is closed and must be reopened",
+      "The maximum concurrent handlers",
+      "The request body size"
+    ],
+    "correctIndex": 1,
+    "explanation": "maxRequestsPerSocket is passed through to the HTTP server. Capping requests per socket bounds long-lived keep-alive connections, at the cost of occasional new connections.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "What does reply.type(contentType) do before send()?",
+    "options": [
+      "It validates the payload against a schema",
+      "It sets a request header",
+      "It sets the response Content-Type header explicitly and returns the reply for chaining",
+      "It chooses the serializer by status code"
+    ],
+    "correctIndex": 2,
+    "explanation": "reply.type sets Content-Type for the upcoming response. Sending an object normally defaults to application/json; type() overrides that, for example to text/plain or a vendor media type.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "What Content-Type does Fastify assume when a handler sends a string without calling reply.type()?",
+    "options": [
+      "application/json",
+      "application/octet-stream",
+      "text/html",
+      "text/plain; charset=utf-8"
+    ],
+    "correctIndex": 3,
+    "explanation": "Strings are sent as text/plain (with charset) unless type() says otherwise, while objects default to JSON. Buffers default to application/octet-stream.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply",
+      "serialization"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "With trustProxy enabled, what do request.hostname and request.protocol reflect?",
+    "options": [
+      "Values derived from X-Forwarded-Host and X-Forwarded-Proto when present, falling back to the direct connection otherwise",
+      "Only the Host header, proxies ignored",
+      "Schema-defined values",
+      "The listen address always"
+    ],
+    "correctIndex": 0,
+    "explanation": "Behind a proxy, hostname and protocol read the forwarding headers so generated URLs use the public scheme and host. Without trustProxy they come from the direct socket and Host header.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Request/",
+    "topics": [
+      "request-reply",
+      "configuration"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "What do removeContentTypeParser and removeAllContentTypeParsers do?",
+    "options": [
+      "They delete routes for a content type",
+      "They unregister custom or built-in parsers (one media type, or all), the supported way to replace a built-in parser such as JSON",
+      "They disable body parsing globally",
+      "They remove schemas"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adding a parser for an already-handled type throws. Remove the existing parser first, then register your replacement; removeAllContentTypeParsers clears the registry for a rebuild.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "What happens if two addSchema() calls register the same $id in one scope?",
+    "options": [
+      "The second silently overwrites the first",
+      "Both schemas merge",
+      "Boot/compilation fails because the $id is already registered in that scope",
+      "Only routes using $ref notice later"
+    ],
+    "correctIndex": 2,
+    "explanation": "Duplicate $id registration in the same encapsulation scope is an error, preventing ambiguous $ref resolution. Use distinct ids, or register the shared schema once in an ancestor scope.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "Can a response schema describe a bare string or array payload instead of an object?",
+    "options": [
+      "No, schemas must be objects",
+      "Only objects can be sent",
+      "Arrays must be wrapped in objects",
+      "Yes: the schema may declare type string, array, number, and so on at the root, with items for arrays"
+    ],
+    "correctIndex": 3,
+    "explanation": "fast-json-stringify compiles any root type. An array schema ({ type: 'array', items: {...} }) whitelists each element, and a string schema serializes string payloads.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "What does setting ajv customOptions.allErrors to true change?",
+    "options": [
+      "Ajv reports all validation errors instead of stopping at the first, which schemaErrorFormatter can then use in full",
+      "Validation is disabled",
+      "Every error becomes a 500",
+      "Response serialization changes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fastify defaults to allErrors false to bound work from hostile payloads. Enabling it collects every error, useful for richer messages but a deliberate DoS trade-off.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "configuration"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "In @fastify/websocket, what does the maxPayload option forwarded to ws control?",
+    "options": [
+      "The HTTP request body size",
+      "The maximum message/frame payload accepted on a WebSocket connection; oversized messages close the connection",
+      "The number of sockets",
+      "Only outgoing messages"
+    ],
+    "correctIndex": 1,
+    "explanation": "maxPayload is a ws-server safeguard passed through by the plugin. Exceeding it terminates the connection, protecting the server from oversized frames.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "configuration"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "What signature does FastifyPluginCallback describe?",
+    "options": [
+      "(req, reply, done) => void",
+      "Routes only, no instance",
+      "A plugin function (instance, options, done) => void in callback style, generic over server/options types",
+      "An async function returning a promise"
+    ],
+    "correctIndex": 2,
+    "explanation": "FastifyPluginCallback types the done-callback plugin form, while FastifyPluginAsync types the promise form. Using the matching type checks done usage and option shapes.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "If withTypeProvider is called halfway through route registration, which routes get the new provider?",
+    "options": [
+      "Routes registered before the call, retroactively",
+      "All routes in the app",
+      "Only routes inside plugins",
+      "Routes registered after the call on that instance chain; earlier routes keep their previous typing"
+    ],
+    "correctIndex": 3,
+    "explanation": "withTypeProvider returns a newly typed instance for subsequent registrations. It does not retype routes already registered with the old provider, so attach it early.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "Why separate liveness and readiness endpoints in a deployed Fastify service?",
+    "options": [
+      "Liveness answers cheaply that the process is up, while readiness additionally checks dependencies before traffic is routed",
+      "Both must hit the database",
+      "Readiness returns response bodies",
+      "Orchestrators only use readiness"
+    ],
+    "correctIndex": 0,
+    "explanation": "Liveness should not depend on downstream systems, or a db outage restarts healthy processes. Readiness gates traffic until dependencies the route needs are reachable.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "What is the effect of forceCloseConnections: 'idle' during close()?",
+    "options": [
+      "It rejects all new requests with 503",
+      "It forcibly closes only idle connections, letting in-flight requests finish",
+      "It kills in-flight requests immediately",
+      "It disables keep-alive forever"
+    ],
+    "correctIndex": 1,
+    "explanation": "The 'idle' setting targets idle keep-alive sockets that would otherwise delay shutdown, without aborting requests already being handled. A boolean true is more aggressive.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "graceful-shutdown",
+      "configuration"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "Why is running pino pretty-printing in production discouraged?",
+    "options": [
+      "Pretty output cannot be parsed by log shippers",
+      "Pretty mode uses a worker transport that adds overhead and formats for humans, not for aggregation pipelines",
+      "It disables JSON logs entirely",
+      "It changes log levels"
+    ],
+    "correctIndex": 2,
+    "explanation": "pino-pretty is a development aid: transforming every line in a worker thread costs throughput and breaks machine parsing. Ship raw JSON lines in production and pretty-print, if at all, at consumption time.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "Why branch on error.code in a custom error handler instead of matching message text?",
+    "options": [
+      "Messages are localized",
+      "Messages may be long",
+      "Codes are always numeric",
+      "Codes such as FST_ERR_VALIDATION are stable identifiers, while messages are human text that can change"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fastify errors carry stable FST_ERR_* codes. Matching code keeps special-casing (validation, parser limits, duplicate routes) robust across versions where wording may differ.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "What argument does an onListen hook receive?",
+    "options": [
+      "The address the server is listening on",
+      "Every route",
+      "The request object",
+      "Only the port number as an object"
+    ],
+    "correctIndex": 0,
+    "explanation": "onListen hooks run after listen with the bound address. Inject-only tests never listen, so onListen does not run there, matching its socket-oriented purpose.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "deployment"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "In an async hook, what is throwing an error equivalent to?",
+    "options": [
+      "Logging and continuing",
+      "Calling done(error): the request fails into the error handler and later hooks/handler are skipped",
+      "Auto-sending a 200",
+      "Retrying the hook"
+    ],
+    "correctIndex": 1,
+    "explanation": "A rejected async hook is treated like done(error). Fastify routes it to the error handler, so async hooks should throw deliberately rather than swallow mistakes.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "async-handlers",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "Why decorate with a Symbol key in some plugins?",
+    "options": [
+      "Symbols are faster",
+      "Symbols print prettier",
+      "A Symbol-named decoration cannot collide with string-named decorations from other plugins in the same scope",
+      "Symbols skip encapsulation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Duplicate string names throw, so libraries use Symbol keys to avoid clashing with user decorations. Access uses the same exported Symbol with getDecorator/hasDecorator.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "plugins"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "A child scope decorates 'token' where the parent already has 'token'. Who sees which value?",
+    "options": [
+      "Boot throws everywhere",
+      "The parent value is deleted",
+      "Both scopes see the child value",
+      "The child sees its own shadowing value, while the parent and siblings keep the parent value"
+    ],
+    "correctIndex": 3,
+    "explanation": "Decorating the same name in a descendant scope shadows it there without mutating the ancestor. Duplicate checks apply per scope, so shadowing in children is allowed.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "encapsulation",
+      "decorators"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "What does passing https options to Fastify() do when no serverFactory is given?",
+    "options": [
+      "Fastify creates an HTTPS server with the supplied key/cert material for TLS termination in-process",
+      "It only validates certificates",
+      "It enables HTTP/2 automatically",
+      "It stores options for a proxy"
+    ],
+    "correctIndex": 0,
+    "explanation": "The https factory option forwards TLS options to Node's HTTPS server creation. Many deployments terminate TLS at a proxy instead and run plain HTTP internally.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "After SIGTERM starts close(), what should an application do if close() has not resolved within the orchestrator grace period?",
+    "options": [
+      "Wait forever",
+      "Force-exit the process after cleanup attempts, because the orchestrator will SIGKILL anyway and an orderly log matters",
+      "Register more routes",
+      "Call listen() again"
+    ],
+    "correctIndex": 1,
+    "explanation": "Grace periods are finite: if shutdown hangs (for example on leaked handles), exiting explicitly after a timeout avoids an uncontrolled SIGKILL. The timeout should exceed normal drain time.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "Does a type provider alone change runtime validation or serialization?",
+    "options": [
+      "Always, it replaces Ajv",
+      "Yes for every provider",
+      "No: some providers (JSON-Schema-to-TS) are compile-time only, while others swap in validator/serializer compilers as part of the provider setup",
+      "It disables schemas"
+    ],
+    "correctIndex": 2,
+    "explanation": "Providers differ: schema-to-TS only infers types and leaves Ajv/fast-json-stringify at runtime, whereas zod-style providers install compilers so one definition drives both. Check what your provider actually wires up.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "ignoreDuplicateSlashes is enabled and GET /users/:id is registered. A request arrives for GET //users//42. What happens?",
+    "options": [
+      "404 because double slashes never match",
+      "Boot fails",
+      "The handler runs with params.id '42' after duplicate slashes are collapsed for matching",
+      "The handler runs with an empty id"
+    ],
+    "correctIndex": 2,
+    "explanation": "Duplicate-slash collapsing normalizes //users//42 to the single-slash shape for matching. The captured id is still the string '42'.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "A handler does reply.type('text/plain').send('hello'). Without the type call it would send a string anyway. What does the client observe?",
+    "options": [
+      "Content-Type text/plain; charset=utf-8 with body hello",
+      "Content-Type application/json",
+      "A 415 error",
+      "Body hello with no Content-Type"
+    ],
+    "correctIndex": 0,
+    "explanation": "type() explicitly sets the response Content-Type and returns the reply. Sending a string then writes it as that media type.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "A handler calls reply.send({ a: 1 }), checks reply.sent (true), then calls reply.send({ b: 2 }). What does the client receive?",
+    "options": [
+      "Both objects merged",
+      "{ a: 1 } only; the second send is ignored/warned as already sent",
+      "{ b: 2 } only",
+      "A 500 for double send"
+    ],
+    "correctIndex": 1,
+    "explanation": "Once sent, further send attempts do not replace the response already committed. reply.sent is the guard to check before sending again.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "A body schema is { type: 'object', additionalProperties: false, properties: { name: { type: 'string' } } }. POST { name: 'Ada', admin: true } arrives. What happens?",
+    "options": [
+      "Handler runs and sees both fields",
+      "Handler runs with admin stripped",
+      "400 validation error before the handler, because admin is not allowed",
+      "500 serialization error"
+    ],
+    "correctIndex": 2,
+    "explanation": "additionalProperties false makes undeclared keys a validation failure unlike the default pass-through. The handler is skipped and the client gets the 400 envelope.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "addSchema registers $id 'common' with definitions: { id: { type: 'string', pattern: '^\\\\d+$' } }. A route body uses { $ref: 'common#/definitions/id' } for a field. POST with id 'abc' arrives. What happens?",
+    "options": [
+      "Handler runs; fragments are ignored",
+      "Boot fails for missing $id",
+      "The value is coerced to a number",
+      "400 validation error because 'abc' fails the referenced pattern"
+    ],
+    "correctIndex": 3,
+    "explanation": "The fragment selects definitions/id inside the registered common schema. Its pattern is enforced by Ajv, so a non-digit string fails validation before the handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "A 200 response schema is { type: 'array', items: { type: 'object', properties: { id: { type: 'integer' } } } }. The handler returns [{ id: 1, secret: 's' }, { id: 2 }]. What is sent?",
+    "options": [
+      "[{ id: 1 }, { id: 2 }] with secret stripped from each item",
+      "All fields including secret",
+      "A serialization error for arrays",
+      "Only the first item"
+    ],
+    "correctIndex": 0,
+    "explanation": "Array root schemas apply the items schema per element. fast-json-stringify whitelists id in each object and drops secret.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "A body schema requires token. A preValidation hook sets request.body.token = 'generated' when missing. The client POSTs {} without token. What happens?",
+    "options": [
+      "400 before the hook",
+      "Handler runs and sees token 'generated'; preValidation ran before validation satisfied the requirement",
+      "Handler runs with token undefined",
+      "Boot throws"
+    ],
+    "correctIndex": 1,
+    "explanation": "preValidation executes after parsing but before schema validation, so its mutation is what validation checks. Generating required fields there is the documented use.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "Code calls removeAllContentTypeParsers() and registers no replacements, then a POST with Content-Type application/json arrives. What happens?",
+    "options": [
+      "Built-in JSON parsing still works",
+      "The body is ignored and handler runs",
+      "415 Unsupported Media Type because no parser matches the media type",
+      "500 parser crash"
+    ],
+    "correctIndex": 2,
+    "explanation": "Removing all parsers leaves no handler for application/json. Fastify replies 415 before the route handler because the body cannot be parsed.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "A utility plugin wrapped with fastify-plugin decorates fastify.utils. It is registered first, then a routes plugin reads fastify.utils in its handler. What happens?",
+    "options": [
+      "Routes plugin throws decorator missing",
+      "Only root sees utils",
+      "Boot order randomizes it",
+      "Handler reads fastify.utils successfully because skip-override exposes the decoration to later scopes"
+    ],
+    "correctIndex": 3,
+    "explanation": "fastify-plugin breaks encapsulation for that plugin, and sequential loading makes the decoration available to subsequently registered plugins and root routes.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "Root decorates token 'root'. A child plugin decorates token 'child' and its handler returns this.token (function handler). A root handler returns this.token. What does each return?",
+    "options": [
+      "Child 'child', root 'root' (child scope shadows only itself)",
+      "Both 'child'",
+      "Both 'root'",
+      "Boot fails duplicate decoration"
+    ],
+    "correctIndex": 0,
+    "explanation": "Same-name decoration in a descendant scope shadows the ancestor value locally. The parent instance is unchanged, so root handlers still see 'root'.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "encapsulation",
+      "decorators"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "A plugin decorates fastify[SYM] = 7 using an exported Symbol and a handler reads fastify.getDecorator(SYM). What is returned?",
+    "options": [
+      "undefined; symbols cannot be decorations",
+      "7, the symbol-keyed decoration from scope",
+      "A duplicate-name error at boot",
+      "Only the property name string 'Symbol()'"
+    ],
+    "correctIndex": 1,
+    "explanation": "Symbol keys are first-class decoration names, avoiding collisions with string keys. getDecorator with that same Symbol retrieves the value in scope.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "maxParamLength is set to 3 and route /files/:name exists. GET /files/abcdef arrives. What happens?",
+    "options": [
+      "Handler runs truncated to 'abc'",
+      "Handler runs with name 'abcdef'",
+      "404 because the captured segment exceeds the maximum length and the route does not match",
+      "400 validation error"
+    ],
+    "correctIndex": 2,
+    "explanation": "maxParamLength caps the captured segment length during matching. 'abcdef' is too long for :name, so find-my-way does not match that route.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "An async preHandler does await check(); if (!ok) throw Object.assign(new Error('denied'), { statusCode: 403 }). What happens on failure?",
+    "options": [
+      "Handler still runs",
+      "Process crashes",
+      "Request hangs",
+      "Throwing in the async hook routes to the error handler with 403; the handler never runs"
+    ],
+    "correctIndex": 3,
+    "explanation": "A rejected async hook is equivalent to done(error). The error handler produces the 403 response and later lifecycle stages are skipped.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "async-handlers",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "A custom setErrorHandler replies 422 when error.code === 'FST_ERR_VALIDATION', else reply.send(error). An invalid body arrives, then a handler throws a plain Error. What statuses result?",
+    "options": [
+      "422 for validation, 500 for the plain error",
+      "400 for both",
+      "422 for both",
+      "500 for validation, 422 for plain"
+    ],
+    "correctIndex": 0,
+    "explanation": "Validation failures carry the stable FST_ERR_VALIDATION code, so the branch catches them specifically. Plain errors fall through to reply.send(error) and default to 500.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "A test app uses logger with a pino-pretty transport. A handler calls req.log.info('hi'). What does the test output look like?",
+    "options": [
+      "Raw JSON with pid and hostname",
+      "Nothing; pretty mode silences logs",
+      "Human-formatted pretty lines (level, time, message) rather than raw JSON",
+      "A startup error"
+    ],
+    "correctIndex": 2,
+    "explanation": "pino-pretty formats lines for human reading via a transport. That is convenient in development terminals but is not the raw JSON production pipelines expect.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "A test calls inject({ url: '/search', querystring: { q: 'a b', page: 2 } }) against a handler echoing req.query (no schema). What does the handler see?",
+    "options": [
+      "{ q: 'a b', page: 2 } with page as a number",
+      "{ q: 'a b', page: '2' } as strings, space encoded in transport",
+      "{ q: 'a%20b' } raw",
+      "Empty query"
+    ],
+    "correctIndex": 1,
+    "explanation": "inject encodes the querystring object into the URL; without a schema the handler parses it back to strings. 'a b' survives as a decoded space in the value.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "A websocket plugin forwards maxPayload: 10. A client sends a 100-byte text message. What happens to that connection?",
+    "options": [
+      "Message is truncated to 10 bytes and echoed",
+      "Server echoes it anyway",
+      "Only the sender is logged",
+      "The oversized message is rejected and the connection is closed by the ws layer"
+    ],
+    "correctIndex": 3,
+    "explanation": "ws enforces maxPayload on received frames. Exceeding it closes the connection rather than delivering the oversized message to the handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "configuration"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "const plugin: FastifyPluginCallback = (instance, opts, done) => { instance.get('/x', handler); done(); }. The handler reads opts.prefix. What is opts here?",
+    "options": [
+      "The options object passed to register() for this plugin, typed by the plugin generic",
+      "The Fastify instance itself",
+      "Empty always",
+      "Route options for /x"
+    ],
+    "correctIndex": 0,
+    "explanation": "FastifyPluginCallback's middle parameter is the plugin options supplied at register(). Typing it checks access such as opts.prefix at compile time.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "Routes A is registered, then app.withTypeProvider<JsonSchemaToTsProvider>() is chained, then route B is registered with as-const schemas. What typing applies?",
+    "options": [
+      "B gets schema-inferred types; A keeps its earlier (non-provider) typing",
+      "Both retroactively inferred",
+      "Neither gets provider types",
+      "A fails to compile"
+    ],
+    "correctIndex": 1,
+    "explanation": "withTypeProvider changes the instance type for subsequent registrations only. Route A was already typed under the previous provider, while B benefits from the new inference.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "GET /health/live returns 200 unconditionally; GET /health/ready checks the database and currently fails. An orchestrator probes both during a db outage. What happens?",
+    "options": [
+      "Both endpoints fail and the pod restarts",
+      "Liveness keeps passing so the process is not restarted, while readiness fails so traffic is withheld",
+      "Readiness passes from cache",
+      "Probes are ignored"
+    ],
+    "correctIndex": 2,
+    "explanation": "Separating the checks achieves exactly that: dependency failure removes readiness without killing a healthy process. Restarting would not fix the database.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "forceCloseConnections is 'idle'. close() is called with one in-flight request finishing and one idle keep-alive socket open. What completes?",
+    "options": [
+      "Close hangs on the idle socket",
+      "In-flight request is aborted mid-response",
+      "Close waits indefinitely",
+      "The idle socket is closed, the in-flight request finishes, and close() resolves thereafter"
+    ],
+    "correctIndex": 3,
+    "explanation": "'idle' targets sockets with no active request, which are the usual cause of close() hanging. In-flight work is allowed to drain before shutdown completes.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "graceful-shutdown",
+      "configuration"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "After registering app routes, a developer calls console.log(fastify.printRoutes()). What will the output show?",
+    "options": [
+      "An indented route tree listing registered paths with prefixes/methods",
+      "Only the root '/' route",
+      "Request logs",
+      "An empty string"
+    ],
+    "correctIndex": 0,
+    "explanation": "printRoutes renders the router tree so prefix and constraint mistakes are visible at a glance. It reflects what is registered at call time.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "trustProxy: true. A request arrives via a proxy with X-Forwarded-Host: api.example.com and X-Forwarded-Proto: https. A handler returns { host: req.hostname, proto: req.protocol }. What is returned?",
+    "options": [
+      "{ host: '127.0.0.1', proto: 'http' }",
+      "{ host: 'api.example.com', proto: 'https' } from forwarding headers",
+      "{ host: undefined, proto: undefined }",
+      "A 400"
+    ],
+    "correctIndex": 1,
+    "explanation": "With trustProxy, hostname/protocol honour X-Forwarded-Host/Proto. That restores the public-facing values the client actually used.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Request/",
+    "topics": [
+      "request-reply",
+      "configuration"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "A client POSTs application/json; charset=iso-8859-1 with a JSON body to a route using the built-in parser. What happens?",
+    "options": [
+      "Body parses as UTF-8 anyway",
+      "Handler runs with mojibake",
+      "415/parser error before the handler; the built-in parser only supports utf-8 charsets",
+      "Boot fails"
+    ],
+    "correctIndex": 2,
+    "explanation": "The built-in JSON parser restricts charsets to utf-8. Non-utf-8 JSON needs a custom parser that decodes the declared charset itself.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "ajv customOptions sets allErrors: true and schemaErrorFormatter joins all messages with '; '. A body missing 'name' and with wrong-typed 'age' arrives. What does the client see?",
+    "options": [
+      "500 with both messages",
+      "400 naming only the first error",
+      "An empty 400 body",
+      "400 whose message contains both field errors joined by the formatter"
+    ],
+    "correctIndex": 3,
+    "explanation": "allErrors makes Ajv collect every failure, and the formatter receives them all. Its returned message becomes the 400 payload message, so both problems are reported.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "A 200 response schema is { type: 'number' }. The handler returns 42. What body does the client receive?",
+    "options": [
+      "42 as a JSON number body",
+      "An object { value: 42 }",
+      "A serialization error",
+      "Empty body"
+    ],
+    "correctIndex": 0,
+    "explanation": "Root schemas need not be objects: a number schema serializes the bare number. fast-json-stringify compiles that root type like any other.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "An onListen hook pushes 'listened' into an array. A test only uses await app.inject({ url: '/' }) and never calls listen(). What is in the array?",
+    "options": [
+      "['listened']",
+      "[]; onListen requires an actual listen() and inject does not trigger it",
+      "['ready']",
+      "It throws"
+    ],
+    "correctIndex": 1,
+    "explanation": "onListen fires with the bound address after listen(). inject boots plugins and routes without binding a socket, so no listen event occurs.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "A plugin is registered but a route omits websocket: true and its handler returns { ok: true }. A plain HTTP GET to that path arrives. What happens?",
+    "options": [
+      "Upgrade is forced",
+      "501 response",
+      "JSON { ok: true } from the normal handler",
+      "The socket handler signature is used"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without websocket: true the route is an ordinary HTTP route. Only routes opting in get the (socket, req) handler and upgrade interception.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "routing"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "A route is written fastify.post<{ Body: { title: string } }>('/posts', handler) and inside handler code reads req.body.title.toUpperCase(). What does TypeScript conclude?",
+    "options": [
+      "title is any",
+      "title is unknown",
+      "The handler does not compile without a schema",
+      "title is a string, so toUpperCase() type-checks against the declared Body generic"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Body generic shapes FastifyRequest for that route. req.body.title is therefore string at compile time, independent of any runtime schema.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "With a Zod-backed type provider and compilers installed, a POST route schema expects { count: number }. A client sends { count: 'three' }. What happens at runtime?",
+    "options": [
+      "400 validation error from the provider's validator compiler before the handler",
+      "Handler runs with count as string",
+      "Compile-time-only check, runtime passes",
+      "500 serialization error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zod providers wire runtime compilers, so invalid input fails validation before the handler just like Ajv schemas. This differs from compile-time-only providers.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "A container app listens with host '::' on port 3000 and publishes 3000. An IPv4 client curls the published port. What is expected on a dual-stack host?",
+    "options": [
+      "Connection refused because :: is IPv6-only",
+      "Reachable: :: binds all interfaces and accepts IPv4-mapped connections on dual-stack systems",
+      "Fastify rejects IPv4 clients",
+      "Redirect to IPv6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Binding :: listens on IPv6 and, where dual-stack is enabled, IPv4-mapped IPv6 addresses too. That is why '::' is a common container bind choice.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "SIGTERM handler: setTimeout(() => process.exit(1), 5000).unref(); await fastify.close(). Normal drain takes 100ms. What happens?",
+    "options": [
+      "Process waits full 5s then exits 1",
+      "Exit code 0 is forced at 100ms",
+      "Close never resolves",
+      "close() resolves at ~100ms and the unref'd timer does not keep the process alive afterwards"
+    ],
+    "correctIndex": 3,
+    "explanation": "The timer is only a watchdog for a hung close; unref means it cannot hold the event loop open by itself. A normal drain finishes and the process can exit promptly.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "inject({ method: 'POST', url: '/echo', headers: { 'content-type': 'text/plain' }, payload: 'hello' }) hits a handler returning { body: req.body }. What does it return?",
+    "options": [
+      "{ body: 'hello' }",
+      "{ body: { hello: true } }",
+      "{ body: '' }",
+      "415 because inject cannot send text"
+    ],
+    "correctIndex": 0,
+    "explanation": "With an explicit text/plain header and string payload, the built-in text parser supplies the raw string as the body. inject does not force JSON.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "An async handler does setTimeout(() => reply.send({ late: true }), 20); return reply;. The client waits. What is sent?",
+    "options": [
+      "An immediate empty response",
+      "{ late: true } when the timer sends, because returning reply makes Fastify wait",
+      "A 500 undefined-payload error",
+      "Nothing ever"
+    ],
+    "correctIndex": 1,
+    "explanation": "Returning (or awaiting) reply tells Fastify the response will be sent externally, so it does not auto-send the resolved value first. The delayed send then completes the response.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "async-handlers",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "A handler does return reply.code(301).redirect('/new'). What does the client observe?",
+    "options": [
+      "200 with body /new",
+      "301 executed twice",
+      "301 status with Location: /new and no meaningful body",
+      "404"
+    ],
+    "correctIndex": 2,
+    "explanation": "redirect sets Location and sends the redirect response with the given status. Chaining code(301) before it keeps the permanent-redirect semantics.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "A querystring schema declares verbose: { type: 'boolean' }. GET /?verbose=true reaches the handler. What is req.query.verbose?",
+    "options": [
+      "'true' string",
+      "undefined",
+      "true boolean, coerced by Ajv from the querystring string",
+      "An array [true]"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fastify's default Ajv coercion converts 'true' to boolean true for a boolean-typed query property before the handler runs.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "Two plugins in the same scope both call addSchema({ $id: 'user', ... }) with different shapes, then ready() is awaited. What happens?",
+    "options": [
+      "Second schema wins silently",
+      "Routes pick the newer shape",
+      "Both coexist",
+      "Boot/compilation fails with a duplicate $id error for that scope"
+    ],
+    "correctIndex": 3,
+    "explanation": "$id uniqueness per scope prevents ambiguous references. Register the shared schema once with a single shape instead of re-adding it per plugin.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "Response schemas are { default: { properties: { msg } }, 200: { properties: { id } } }. A handler replies 200 { id: 1, msg: 'hi' }, and another replies 201 { id: 2, msg: 'yo' }. What is sent in each case?",
+    "options": [
+      "200: { id: 1 }; 201: { msg: 'yo' } via the default schema",
+      "Both send everything",
+      "Both send nothing",
+      "200 uses default, 201 uses 200 schema"
+    ],
+    "correctIndex": 0,
+    "explanation": "The specific 200 schema wins for 200s, while unmatched codes such as 201 fall back to default. Each response is whitelisted by its applicable schema.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "A custom parser for application/x-shout parses the string body to { shout: body.toUpperCase() }. A POST with body 'hey' arrives and the handler returns req.body. What is sent?",
+    "options": [
+      "{ shout: 'HEY' } from the parser-produced object",
+      "{ shout: 'hey' }",
+      "'HEY' raw string",
+      "415 because the type is custom"
+    ],
+    "correctIndex": 1,
+    "explanation": "Whatever a content-type parser returns becomes request.body. Here the parser's object flows to the handler and is serialized back as JSON.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "fastify.register(plugin, () => ({ token: fastify.token })) runs after a fastify-plugin plugin decorated token 'abc'. What token value does plugin receive?",
+    "options": [
+      "undefined, options are static",
+      "The whole instance",
+      "'abc', evaluated from the parent at registration time",
+      "Boot fails"
+    ],
+    "correctIndex": 2,
+    "explanation": "A register options function receives the current parent instance, so decorations from earlier plugins can be forwarded as plugin options in load order.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins",
+      "decorators"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "Root decorates items = []. A child plugin (no fp) pushes 'child' into this.items during load. A root handler later returns fastify.items. What does it contain?",
+    "options": [
+      "[] unchanged",
+      "['child'] mutated through the inherited array",
+      "Undefined",
+      "Boot duplicate error"
+    ],
+    "correctIndex": 3,
+    "explanation": "Encapsulation shares inherited objects by reference: pushing mutates the parent's array. Reassigning a new array in the child would instead shadow locally.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "decorateReply('ok', function (data) { return this.code(200).send({ data }) }) is registered at root. A handler does return reply.ok(5) inside an async function. What is sent?",
+    "options": [
+      "{ data: 5 } with 200, because this is the reply inside the decorator",
+      "{ data: undefined }",
+      "500 this-binding error",
+      "A redirect"
+    ],
+    "correctIndex": 0,
+    "explanation": "decorateReply functions run with this bound to the reply when called as reply.ok(). Returning its result (the reply) from an async handler preserves the sent payload.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "genReqId returns 'trace-9'. A handler calls req.log.info({ userId: 9 }, 'login'). What reqId appears on the log line?",
+    "options": [
+      "A random UUID instead",
+      "'trace-9', the generated request id carried by the child logger",
+      "undefined",
+      "The userId value"
+    ],
+    "correctIndex": 1,
+    "explanation": "The per-request child logger is bound with the generated id. Lines from that request carry reqId 'trace-9' alongside the logged fields.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging",
+      "configuration"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "Route /posts/:id? is registered. GET /posts arrives and the handler returns { id: req.params.id ?? null }. What is sent?",
+    "options": [
+      "{ id: 'posts' }",
+      "{ id: '' }",
+      "{ id: null } because the optional parameter is absent",
+      "{ id: 0 }"
+    ],
+    "correctIndex": 2,
+    "explanation": "The trailing ? makes :id optional, so /posts matches with params.id undefined. The handler's ?? turns that into null in the payload.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "A handler throws Object.assign(new Error('bad'), { statusCode: 400, validation: [{ instancePath: '/x' }], validationContext: 'body' }). A custom error handler replies { ctx: error.validationContext, count: error.validation.length }. What is sent?",
+    "options": [
+      "500 generic",
+      "400 with default envelope only",
+      "An empty body",
+      "400 with { ctx: 'body', count: 1 } from the error's validation fields"
+    ],
+    "correctIndex": 3,
+    "explanation": "Error objects reaching the handler keep custom fields such as validation and validationContext. The handler can branch on them while reply.send normally preserves the status.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "An onSend hook does reply.header('x-on-send', 'yes'); return payload;. A handler sends { ok: true } with no onSend response schema. What does the client observe?",
+    "options": [
+      "x-on-send: yes header plus the JSON body",
+      "Header stripped by Fastify",
+      "A 500 from header mutation",
+      "Only the header, no body"
+    ],
+    "correctIndex": 0,
+    "explanation": "onSend runs before the payload is written, so headers set on the reply there still reach the client. Returning the payload unchanged keeps the body intact.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "listen({ port: 0 }) is called and startup then reads fastify.server.address().port. What value is logged?",
+    "options": [
+      "0 exactly",
+      "The OS-assigned ephemeral port (> 0)",
+      "3000 default",
+      "null because address is unavailable"
+    ],
+    "correctIndex": 1,
+    "explanation": "Port 0 asks the OS for a free ephemeral port. server.address().port then reveals the actually bound port, useful for tests using real sockets.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "const plugin: FastifyPluginAsync<{ prefix?: string }> = async (instance, opts) => { instance.get(opts.prefix ?? '/x', handler) }. register(plugin, {}) is called. What route is registered?",
+    "options": [
+      "'/' root",
+      "opts itself as a path errors at boot",
+      "'/x' because prefix is undefined and the fallback applies",
+      "No route is registered"
+    ],
+    "correctIndex": 2,
+    "explanation": "The plugin generics type opts as { prefix?: string }, and {} leaves prefix undefined. The ?? fallback therefore registers /x.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "With only the JSON-Schema-to-TS provider (no runtime compiler swap), a JS-ignored-TS handler sends an undeclared field under a response schema listing only id. At runtime, what is sent?",
+    "options": [
+      "Compile error stops the server",
+      "The undeclared field is sent because TS was bypassed",
+      "A 400 validation response",
+      "Only { id } because schema serialization still strips undeclared fields at runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "That provider is compile-time only: runtime still uses Ajv and fast-json-stringify. Type checking can be bypassed in plain JS, but response schemas keep whitelisting output.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "serialization"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "In a websocket handler, code does socket.on('pong', () => log('alive')); socket.ping(); and the client automatically pongs. What is observed?",
+    "options": [
+      "'alive' logged when the pong arrives",
+      "The connection closes immediately",
+      "A 404",
+      "Nothing because ping is HTTP-only"
+    ],
+    "correctIndex": 0,
+    "explanation": "ws clients auto-respond to ping frames with pong. Listening for 'pong' is the standard half-open-connection liveness check.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "What does fastify.after(callback) guarantee?",
+    "options": [
+      "It runs immediately, before any plugin loads",
+      "It runs after previously registered plugins have finished loading, receiving any boot error",
+      "It closes the server",
+      "It registers a route"
+    ],
+    "correctIndex": 1,
+    "explanation": "after() queues a callback into the boot sequence after earlier-registered plugins. It is the reliable place to surface load errors or add decorations once dependencies are ready.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "What does reply.callNotFound() do in a handler?",
+    "options": [
+      "It throws a 404 error manually",
+      "It registers a not-found route",
+      "It invokes the not-found handler for the current scope/prefix as if no route matched",
+      "It redirects to /404"
+    ],
+    "correctIndex": 2,
+    "explanation": "callNotFound hands control to the encapsulated not-found handler, preserving scope-specific 404 responses. It is not the same as throwing an error with statusCode 404.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "What does reply.removeHeader(name) do?",
+    "options": [
+      "Removes a request header",
+      "Removes a route from the router",
+      "Deletes a header from the response, typically one set by an earlier hook",
+      "Clears all headers including Content-Type managed by Fastify on send"
+    ],
+    "correctIndex": 2,
+    "explanation": "removeHeader unsets a previously set response header before sending. It exists for hooks/plugins that need to undo a header added earlier in the lifecycle.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "What does Fastify({ http2: true }) change?",
+    "options": [
+      "It creates the server using Node's HTTP/2 compatibility server instead of the HTTP/1.1 server",
+      "It enables WebSockets globally",
+      "It turns on HTTP/2 push for every route",
+      "It only changes the documentation"
+    ],
+    "correctIndex": 0,
+    "explanation": "The http2 factory option swaps the underlying server creation to http2.createServer compatibility mode while keeping the req/reply handler contract. TLS for h2c vs https still depends on accompanying options.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "Besides true, what forms can trustProxy take?",
+    "options": [
+      "Only a port number",
+      "A list/function describing trusted proxy addresses or subnets, so only those hops' X-Forwarded-* headers are trusted",
+      "Only a hostname string of the app",
+      "A route prefix"
+    ],
+    "correctIndex": 1,
+    "explanation": "trustProxy can be restricted to specific proxies/subnets, or a function deciding trust per address. Trusting every hop unconditionally lets clients spoof forwarded headers.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "What happens when an async handler returns a readable stream?",
+    "options": [
+      "Fastify rejects streams in async handlers",
+      "The stream must be converted to a string first",
+      "Fastify pipes the stream as the response body, streaming chunks as they arrive",
+      "Only the first chunk is sent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Returning a stream from a handler sends it via reply handling, enabling streamed downloads without buffering. Errors after streaming starts cannot change the already-sent status/headers.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "async-handlers",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "What happens if a custom setErrorHandler itself throws?",
+    "options": [
+      "The process crashes",
+      "Fastify retries the custom handler",
+      "The original response is sent unchanged",
+      "Fastify falls back to the default error handler for the resulting error"
+    ],
+    "correctIndex": 3,
+    "explanation": "A throwing error handler must not loop; Fastify escalates to the default handler. Keep custom handlers simple and defensive to avoid masking the original error.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "What pitfall follows decorateRequest('state', {}) with a shared object default?",
+    "options": [
+      "Every request sees mutations made by earlier requests, because the same default object is shared unless replaced per request",
+      "Decorations are frozen",
+      "The default is cloned per request automatically",
+      "Only the first request sees it"
+    ],
+    "correctIndex": 0,
+    "explanation": "decorateRequest installs the given value on the prototype/request defaults. Mutable defaults such as {} are shared across requests, so hooks should assign a fresh object per request when isolation matters.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "A plugin typed FastifyPluginAsync<Http2Server, Opts> is registered on a plain HTTP Fastify app. What is the TypeScript result?",
+    "options": [
+      "It compiles; servers are interchangeable",
+      "A compile-time mismatch on the instance generic; the plugin expects an HTTP/2-typed instance",
+      "Runtime crash only",
+      "Opts are ignored"
+    ],
+    "correctIndex": 1,
+    "explanation": "Plugin generics bind the expected instance type. Registering an HTTP/2-typed plugin on an HTTP-typed app is a type error, catching server mismatch before runtime.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "For a Zod-backed provider in the fastify-type-provider-zod style, what runtime pieces accompany the type provider?",
+    "options": [
+      "None; types only",
+      "A separate HTTP server",
+      "Validator and serializer compilers built from Zod schemas, installed alongside the provider",
+      "Only Ajv customOptions"
+    ],
+    "correctIndex": 2,
+    "explanation": "That style ships zodValidatorCompiler and zodSerializerCompiler to set on the app plus the ZodTypeProvider generic. Together they validate/serialize at runtime and infer types at compile time.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "What does the ws handleProtocols option forwarded by @fastify/websocket decide?",
+    "options": [
+      "The route prefix",
+      "TLS certificates",
+      "HTTP methods allowed",
+      "Which WebSocket subprotocol (from Sec-WebSocket-Protocol) is negotiated for the connection"
+    ],
+    "correctIndex": 3,
+    "explanation": "handleProtocols chooses the negotiated subprotocol during the handshake. Clients must offer a protocol the server accepts, or the selected value comes from this callback/function.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "configuration"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "How can Fastify listen on a Unix domain socket instead of a TCP port?",
+    "options": [
+      "Pass a path string to listen() (for example listen({ path: '/run/app.sock' }))",
+      "Use port 'unix'",
+      "Set host to 'unix'",
+      "Unix sockets require serverFactory only"
+    ],
+    "correctIndex": 0,
+    "explanation": "listen accepts a path for IPC/Unix sockets, common behind local reverse proxies. The bound address reported afterwards is the socket path rather than host/port.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "What does calling .json() on an inject() response with an empty payload do?",
+    "options": [
+      "Returns null safely",
+      "Throws a JSON parse error because there is no JSON text to parse",
+      "Returns {}",
+      "Returns the status code"
+    ],
+    "correctIndex": 1,
+    "explanation": "light-my-request's json() parses the payload string as JSON. Empty or plain-text bodies throw, so tests for 204/empty responses should assert payload/statusCode instead.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "With logger: false, what happens when a handler calls req.log.info('x')?",
+    "options": [
+      "It throws because no logger exists",
+      "It crashes at boot",
+      "Nothing is emitted; Fastify provides a no-op logger surface so handler code need not branch",
+      "It writes to stdout as text"
+    ],
+    "correctIndex": 2,
+    "explanation": "Handlers can log unconditionally: with logging disabled the child logger discards output. Enabling logger in a given environment then lights those calls up without code changes.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "In a callback-style onClose hook (instance, done), when must done be called?",
+    "options": [
+      "Never; returning is enough",
+      "Synchronously at hook start",
+      "Only on error",
+      "After async cleanup finishes, so close() waits for it before resolving"
+    ],
+    "correctIndex": 3,
+    "explanation": "Callback onClose hooks signal completion with done after their async work (pool.end(), socket close) completes, or done(err) on failure. Forgetting done stalls shutdown.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "Why use parseAs: 'buffer' instead of 'string' for arbitrary binary content?",
+    "options": [
+      "String decoding can corrupt bytes that are not valid in the assumed encoding; a Buffer preserves the payload exactly",
+      "Buffers are always parsed as JSON",
+      "String parsers cannot receive bodies",
+      "Buffers skip bodyLimit"
+    ],
+    "correctIndex": 0,
+    "explanation": "parseAs 'string' decodes with Node string semantics, lossy for arbitrary bytes. Binary formats (images, protobuf, archives) should arrive as Buffer and be decoded by format-aware code.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "What happens to a body schema declared on a GET route?",
+    "options": [
+      "It validates the querystring instead",
+      "It is not applied as body validation because GET requests do not carry parsed bodies like POST/PUT/PATCH",
+      "It forces a body to be sent",
+      "It becomes a response schema"
+    ],
+    "correctIndex": 1,
+    "explanation": "Body validation applies to methods with bodies. Declaring body on GET does not make Fastify parse or validate a GET payload, which surprises only if the method list is forgotten.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "A child plugin addSchema({ $id: 'childOnly' }). What can a sibling plugin scope do with that $id?",
+    "options": [
+      "Sibling scopes inherit it automatically",
+      "Root can always reference it",
+      "It is invisible there; sibling $ref to childOnly fails unless an ancestor registers it",
+      "Siblings share the child scope"
+    ],
+    "correctIndex": 2,
+    "explanation": "addSchema is encapsulated: schemas are visible in the registering scope and descendants, not parents or siblings. Hoist shared schemas to a common ancestor for cross-plugin reuse.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "When several response schema keys could apply, what precedence does Fastify use?",
+    "options": [
+      "Registration order of keys",
+      "'default' first, then ranges, then exact codes",
+      "Ranges always beat exact codes",
+      "Exact status code first, then ranges like '2xx', then 'default'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Specificity wins: an exact code schema overrides range schemas, which override default. That lets teams shape common cases broadly and special-case individual codes.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "Two version-constrained handlers exist for one path: version '1.2.0' and '1.0.0'. A request sends Accept-Version: 1.x. Which handler is picked?",
+    "options": [
+      "The highest satisfying version, '1.2.0'",
+      "Random between matches",
+      "The first registered regardless of version",
+      "404 because ranges are unsupported"
+    ],
+    "correctIndex": 0,
+    "explanation": "Version constraints match semver ranges from Accept-Version, preferring the best satisfying version. '1.x' therefore lands on the 1.2.0 handler in this setup.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "What does awaiting the value returned by fastify.register(plugin) wait for?",
+    "options": [
+      "The first HTTP request",
+      "Plugin loading to complete, because the instance/register result is thenable in the boot sequence",
+      "Server close",
+      "Nothing; register is synchronous"
+    ],
+    "correctIndex": 1,
+    "explanation": "register returns the instance whose thenable resolves when queued plugins have loaded (or rejects on boot error). Awaiting it is used to sequence setup code after dependencies.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "What do request.routeOptions and reply.routeOptions expose in a handler?",
+    "options": [
+      "The request raw stream",
+      "Only schemas",
+      "The matched route's options object (url, method, config, schema, handler metadata) for the current route",
+      "Server factory options"
+    ],
+    "correctIndex": 2,
+    "explanation": "routeOptions replaced the older context access and is available from both request and reply. Per-route config values are read this way in shared handlers.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "request-reply",
+      "routing"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "A stream returned by a handler errors halfway through sending. What can the client change about the response already in progress?",
+    "options": [
+      "Fastify swaps in a 500 JSON body",
+      "Status remains whatever was already sent; the stream simply aborts/errors and headers/status cannot be revised",
+      "The handler is re-run",
+      "A redirect is appended"
+    ],
+    "correctIndex": 3,
+    "explanation": "Once chunks flow, status and headers are committed. Mid-stream failures truncate the body and surface as a connection/stream error, so validate before streaming begins.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "error-handling",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "Two inject() calls run against the same app instance, and the first mutates a decorated array. What does the second observe?",
+    "options": [
+      "The mutation, because inject reuses the same in-process instance and state",
+      "A fresh app automatically",
+      "Only routes re-registered",
+      "An error because instances are single-use"
+    ],
+    "correctIndex": 0,
+    "explanation": "inject dispatches in-process on the existing instance; it does not reboot or clone state. Tests sharing an instance must account for cross-test mutation or build fresh apps.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "Why parse and validate process.env.PORT at startup instead of passing the raw string to listen()?",
+    "options": [
+      "listen accepts only numbers in practice, so a garbage PORT should fail fast with a clear startup error rather than binding unexpectedly",
+      "Strings always work",
+      "PORT can be a route path",
+      "Fastify reads PORT itself"
+    ],
+    "correctIndex": 1,
+    "explanation": "Platforms inject PORT as a string; converting with Number() and range-checking surfaces misconfiguration at boot. listen({ port: rawString }) risks confusing errors or unintended coercion.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "For params, which two schema shapes does Fastify accept?",
+    "options": [
+      "Only a full object schema",
+      "Only a JSON string",
+      "A full object schema, or an abbreviated map listing each parameter's schema directly",
+      "Only properties with required"
+    ],
+    "correctIndex": 2,
+    "explanation": "Like querystring, params may be a complete JSON Schema or the abbreviated form listing parameter schemas at top level. The abbreviated form still gets coercion (for example a numeric id).",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "If a route option lists preHandler as an array of functions, in what order do they run?",
+    "options": [
+      "Reverse order",
+      "In parallel",
+      "Only the first runs",
+      "Sequentially in array order, after context/global preHandlers of that stage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Route-level hook arrays execute in declaration order within their stage, following encapsulated ancestor hooks. They are awaited one by one in async form.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "What does an onRegister hook receive for each new plugin context?",
+    "options": [
+      "The new encapsulated instance and the options passed to its register() call",
+      "Every route",
+      "Only the root instance",
+      "The HTTP request"
+    ],
+    "correctIndex": 0,
+    "explanation": "onRegister fires when a child context is created and receives that instance plus its registration options. The slice-copy example uses it to give each context its own inherited array.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "A hook added inside a child plugin scope: which routes does it affect?",
+    "options": [
+      "All routes in the app",
+      "Routes in that child scope and its descendants",
+      "Only routes registered before the hook was added, everywhere",
+      "Sibling plugin routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "addHook is encapsulated like decorations and schemas. Ancestor hooks flow down, but a child's hooks do not flow up or sideways into siblings.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "encapsulation",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "What is the safe pattern before calling decorate() for a name that may already exist?",
+    "options": [
+      "Catch the duplicate error at boot",
+      "Delete the old decoration first",
+      "Decorate unconditionally twice",
+      "Guard with hasDecorator(name) so re-entry does not throw a duplicate-decoration error"
+    ],
+    "correctIndex": 3,
+    "explanation": "Duplicate decoration in one scope throws. Checking hasDecorator (which also sees inherited names) makes idempotent plugin setup possible when contexts may repeat work.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "In Fastify({ exposeHeadRoutes: true }), when is a custom HEAD route's handler preferred over the generated GET twin?",
+    "options": [
+      "Never; generated always wins",
+      "Only for POST",
+      "When registered after GET in another plugin",
+      "When an explicit HEAD route is defined, it takes precedence for HEAD requests"
+    ],
+    "correctIndex": 3,
+    "explanation": "Generation fills gaps; it does not override an explicit HEAD handler. Define HEAD explicitly when its logic (for example cheap existence checks) differs from GET.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "routing"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "Which fields appear on Fastify's automatic request-completed log line?",
+    "options": [
+      "responseTime in milliseconds, reqId, and res with statusCode",
+      "Only a message",
+      "Request body and headers by default",
+      "Stack trace"
+    ],
+    "correctIndex": 0,
+    "explanation": "The completion line is a structured pino object carrying reqId, res.statusCode, and responseTime. Full req serialization defaults to method/url/hostname/version rather than bodies.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "A custom content-type parser throws a plain Error('cannot parse'). What status does the client get under the default error handler?",
+    "options": [
+      "400 automatically",
+      "500, because the thrown error has no statusCode and parser errors are not auto-classified as 400",
+      "415 always",
+      "204"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parser failures go through the error handler like other errors. To return a client error, throw an error carrying statusCode 400 (or a Fastify error factory such as badRequest).",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "A response schema property has format: 'email' and type string. The handler returns 'not-an-email'. Does serialization validate the format?",
+    "options": [
+      "Yes, it returns 500",
+      "Yes, it returns 400",
+      "No: formats affect validation of requests; response serialization emits the string as-is for string types",
+      "It lowercases the string"
+    ],
+    "correctIndex": 2,
+    "explanation": "fast-json-stringify uses formats mainly for known serializations such as date-time; it does not re-validate outbound strings against format semantics. Request validation is where 'email' is enforced.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "Root registers $id 'shared'. A grandchild plugin route uses { $ref: 'shared#' }. What happens?",
+    "options": [
+      "404 at boot",
+      "Grandchild cannot see ancestors",
+      "Only root routes can use it",
+      "It resolves, because schemas inherit down the encapsulation tree"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shared schemas flow downward: descendants see ancestor registrations plus their own. That is why registering common schemas at root is the usual pattern.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "Inside a websocket handler, what does socket.readyState === 1 mean (WebSocket.OPEN)?",
+    "options": [
+      "The socket is open and ready to send/receive",
+      "The socket is connecting",
+      "The socket is closed",
+      "HTTP upgrade pending"
+    ],
+    "correctIndex": 0,
+    "explanation": "ws uses the standard readyState values: CONNECTING 0, OPEN 1, CLOSING 2, CLOSED 3. Checking OPEN before send avoids errors on closing sockets.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "After const app2 = app.withTypeProvider<Provider>(), what is app2 relative to app?",
+    "options": [
+      "The same routes re-registered",
+      "A differently-typed view of the instance for subsequent registrations; earlier routes are unchanged",
+      "A new HTTP server",
+      "A closed instance"
+    ],
+    "correctIndex": 1,
+    "explanation": "withTypeProvider swaps the TypeProvider generic on the returned instance type. Runtime instance is the same app, but TypeScript applies the provider to routes registered through the new chain.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "typescript",
+      "type-providers"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "With a schema-driven provider installed, can some routes still use hand-written RouteGenerics instead of schemas?",
+    "options": [
+      "No, providers forbid generics",
+      "Only in JavaScript",
+      "Yes: explicit generics remain available per route where hand-written types are preferable",
+      "Only GET routes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Providers supply default inference, they do not remove explicit generics. Mixing schema-inferred routes with manually generic-typed routes is supported.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "Behind a TLS-terminating proxy without trustProxy, what commonly breaks in handlers generating absolute URLs?",
+    "options": [
+      "Routing stops",
+      "Bodies fail validation",
+      "Plugins cannot load",
+      "req.protocol/hostname reflect the internal http hop, producing wrong-scheme or wrong-host URLs (and possible redirect loops)"
+    ],
+    "correctIndex": 3,
+    "explanation": "The app sees plain HTTP from the proxy unless trustProxy makes it honour X-Forwarded-Proto/Host. URL generation and secure-cookie logic are the usual casualties. ",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "During close(), in which order do encapsulated onClose hooks run?",
+    "options": [
+      "Child contexts first, then ancestors (plugin cleanup before the plugins that provided them finish)",
+      "Root first, then children",
+      "Alphabetical by plugin name",
+      "Randomly"
+    ],
+    "correctIndex": 0,
+    "explanation": "Teardown unwinds the context tree: leaf plugins clean dependencies they opened before their parents close. That ordering mirrors boot's ancestor-first availability.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "graceful-shutdown",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "A preHandler mutates request.body after validation. What does the handler see?",
+    "options": [
+      "Validation re-runs automatically",
+      "The mutated body, because validation already passed on pre-mutation data and is not repeated",
+      "The original body always",
+      "A serialization error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Validation happens once, before preHandler. Mutations in preHandler are trusted code changes and visible to the handler, with no second schema pass.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "The same plugin function is registered twice with different prefixes. How do the two registrations relate?",
+    "options": [
+      "The second is ignored",
+      "They share one encapsulation context",
+      "Each gets its own encapsulated context, independent decorations, and its own prefixed routes",
+      "Boot fails for duplicate plugin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each register() call creates a fresh child context (unless skip-override). Registering a routes plugin under /v1 and /v2 therefore mounts independent copies.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "What does getDecorator(name) return for a name decorated only in an ancestor scope?",
+    "options": [
+      "undefined; ancestors are invisible",
+      "It throws",
+      "Only names decorated in the current scope",
+      "The inherited decoration value, because lookup walks the encapsulation chain"
+    ],
+    "correctIndex": 3,
+    "explanation": "Decoration lookup follows the prototype/context chain upward. A child can read parent decorations, while the parent cannot read child-only ones.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "What arguments does a setErrorHandler function receive?",
+    "options": [
+      "(error, request, reply)",
+      "Only the message string",
+      "(request, reply)",
+      "(error, reply) only"
+    ],
+    "correctIndex": 0,
+    "explanation": "The handler gets the error plus the current request and reply, so it can branch on route/params, log via request.log, and shape the response with reply.code/status.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "With logger enabled and disableRequestLogging false, which automatic lines are emitted per request?",
+    "options": [
+      "Only errors",
+      "An incoming-request line and a request-completed line with responseTime/statusCode",
+      "One line per hook",
+      "Body dumps"
+    ],
+    "correctIndex": 1,
+    "explanation": "Default request logging emits incoming and completed structured lines. disableRequestLogging suppresses exactly those automatic lines, not explicit req.log calls.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "inject() is given a plain object payload and no Content-Type header. What does Fastify assume?",
+    "options": [
+      "text/plain string",
+      "No body is sent",
+      "application/json with the object serialized",
+      "multipart/form-data"
+    ],
+    "correctIndex": 2,
+    "explanation": "light-my-request serializes object payloads as JSON and sets application/json when no content type is supplied. Handlers then receive the parsed object as req.body.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "In a ws handler, code calls socket.send('x') after the client has disconnected, with no callback. What does ws do?",
+    "options": [
+      "Silently queues forever",
+      "Upgrades the connection again",
+      "Returns the Fastify reply",
+      "Throws an error because the socket is not open"
+    ],
+    "correctIndex": 3,
+    "explanation": "ws send on a non-open socket throws when no callback is supplied to receive the error. Guard with readyState or pass a callback in message-sending code paths.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "An async plugin rejects during load and nobody catches ready()/listen(). Where does the failure go?",
+    "options": [
+      "The awaited boot call (ready/listen/inject) rejects with that error",
+      "It is logged and boot continues",
+      "The first route returns 500",
+      "It vanishes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Boot promises reject with the plugin error, so awaiting listen()/ready() surfaces it to startup code. Left unhandled, startup fails at boot as intended.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "async-handlers",
+      "plugins"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "A custom serializerCompiler returns (data) => JSON.stringify(data) ignoring the schema argument. What responsibility shifts to that function?",
+    "options": [
+      "It must handle every payload shape itself because schema-based selection/stripping no longer applies for its routes",
+      "Nothing; Fastify still strips fields",
+      "It only runs for errors",
+      "It disables routing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Overriding the compiler replaces fast-json-stringify generation. If the function ignores the compiled schema, Fastify cannot whitelist or select response shapes for it.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization",
+      "configuration"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "How do you type `this` inside a function-style Fastify handler in TypeScript?",
+    "options": [
+      "Annotate this: FastifyInstance on the handler function (arrow functions cannot receive it)",
+      "this is always any",
+      "Generics inference types this automatically from schemas",
+      "Declare a global this"
+    ],
+    "correctIndex": 0,
+    "explanation": "Function handlers are bound to the instance at runtime; an explicit this parameter annotation gives that binding a type. Arrow functions ignore the binding, so they cannot use it.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "A plugin with prefix /api sets a custom not-found handler sending { error: 'api missing' }. A handler inside it does return reply.callNotFound(). What does the client receive?",
+    "options": [
+      "Default root 404 envelope",
+      "500 error",
+      "An empty 204 body",
+      "{ error: 'api missing' } from the scoped not-found handler"
+    ],
+    "correctIndex": 3,
+    "explanation": "callNotFound invokes the not-found handler resolved for the current scope/prefix. Inside /api that is the custom API handler, not the root default.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "A hook sets reply.header('x-debug', '1'). The handler calls reply.removeHeader('x-debug').send({ ok: true }). What does the client observe?",
+    "options": [
+      "x-debug: 1 present",
+      "Header and body both missing",
+      "500",
+      "No x-debug header, with the JSON body intact"
+    ],
+    "correctIndex": 3,
+    "explanation": "removeHeader unsets the response header before send. The payload is unaffected, so the client gets the body without the debug header.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "Fastify({ http2: true }) serves a plain HTTP/1.1 client request to a normal GET route. What happens?",
+    "options": [
+      "405 because HTTP/1.1 is rejected",
+      "The plugin must enable websocket",
+      "A redirect to HTTP/2 is forced",
+      "The HTTP/1.1 compatibility server answers the request normally"
+    ],
+    "correctIndex": 3,
+    "explanation": "Node's HTTP/2 compatibility API accepts HTTP/1.1 connections on the same server (with secure h2, via ALPN). Existing HTTP/1.1 clients keep working.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "trustProxy is restricted to proxy subnet 10.0.0.0/8. A direct client at 203.0.113.9 sends X-Forwarded-For: 198.51.100.1 and a handler returns req.ip. What is returned?",
+    "options": [
+      "198.51.100.1 from the header",
+      "10.0.0.0 proxy address",
+      "undefined",
+      "203.0.113.9, because the untrusted direct hop's forwarded header is not honoured"
+    ],
+    "correctIndex": 3,
+    "explanation": "Restricted trustProxy only honours forwarding headers from trusted hops. A spoofed X-Forwarded-For from an untrusted client does not replace req.ip.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "A handler returns Readable.from(['ab', 'cd']). What body does the client receive?",
+    "options": [
+      "Only 'ab'",
+      "A JSON array [\"ab\", \"cd\"]",
+      "500 because streams need reply.send(stream)",
+      "The concatenated stream bytes 'abcd'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Returning a stream pipes its chunks as the response body, in this case 'ab' then 'cd'. No JSON serialization is applied to stream payloads.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "async-handlers",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "A custom setErrorHandler does throw new Error('handler broken'). A route then throws a plain Error('route failed'). What does the client ultimately receive?",
+    "options": [
+      "A 500 from the default error handler fallback",
+      "The custom handler's intended body",
+      "A hung connection",
+      "200 empty"
+    ],
+    "correctIndex": 0,
+    "explanation": "When the custom error handler itself throws, Fastify escalates to the default handler, yielding its standard 500 envelope rather than looping or hanging.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "decorateRequest('state', {}) is set at root, and a hook does request.state.count = (request.state.count ?? 0) + 1 without replacing the object. Two inject() calls run. What does the second handler see?",
+    "options": [
+      "state.count undefined again",
+      "count 2, because the shared default object was mutated by the first request",
+      "Boot fresh state per inject",
+      "A duplicate decoration error"
+    ],
+    "correctIndex": 1,
+    "explanation": "The {} default is one shared object, so mutations persist across requests on the same instance. Assign request.state = {} per request when isolation is required.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "TypeScript code: const p: FastifyPluginAsync<Http2Server> = async (i) => { i.get('/', h) }; Fastify().register(p). h is a normal handler. What happens?",
+    "options": [
+      "Runs fine because generics are erased to any",
+      "Socket upgrades automatically",
+      "Compile error: plugin expects an HTTP/2-typed instance, not the default HTTP instance",
+      "Only listen() fails"
+    ],
+    "correctIndex": 2,
+    "explanation": "The plugin's instance generic must match the app's server type. Registering it on a default HTTP Fastify() is a compile-time mismatch, even though handler h itself is ordinary.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "Route B is registered through app.withTypeProvider<Provider>(), then the original app reference registers route A with the same schema object. What differs?",
+    "options": [
+      "Nothing at runtime; both routes serve identically",
+      "Route A gets provider inference and B does not",
+      "Route A fails to boot",
+      "A is typed by the old/default generic path while B uses the provider, though runtime serving is the same"
+    ],
+    "correctIndex": 3,
+    "explanation": "withTypeProvider affects the typed chain it returns. Routes added via the original reference keep prior typing; runtime behaviour is unaffected by the generic difference.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "A ws client offers subprotocols ['chat', 'v1'] and the plugin's handleProtocols selects 'v1'. What does the client connection negotiate?",
+    "options": [
+      "Subprotocol 'v1'",
+      "'chat' because first offered wins regardless",
+      "No subprotocol ever",
+      "HTTP 101 without protocol header"
+    ],
+    "correctIndex": 0,
+    "explanation": "handleProtocols decides the selected protocol from the client's offers. Here it returns 'v1', so the handshake completes with that subprotocol.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "After await fastify.listen({ path: '/tmp/app.sock' }), startup reads fastify.server.address(). What shape is it?",
+    "options": [
+      "{ port: 3000, address: '0.0.0.0' }",
+      "The string '/tmp/app.sock' (IPC address), with no port field",
+      "null until first request",
+      "An object with family 'ws'"
+    ],
+    "correctIndex": 1,
+    "explanation": "For Unix/IPC sockets Node's address() returns the path string. Code expecting address.port would get undefined, which is why path-based listens need separate handling.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "A test injects a 204-producing route and then calls res.json() on the response inside try/catch. What is caught?",
+    "options": [
+      "Nothing; json() returns {}",
+      "Nothing; json() returns null",
+      "A JSON parse error from the empty payload",
+      "A routing 404 error"
+    ],
+    "correctIndex": 2,
+    "explanation": "A 204 body is empty, so JSON.parse('') throws. Tests should assert statusCode/payload for empty responses rather than calling json().",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "logger: false. A handler does req.log.info('x') and returns { ok: true }. What happens?",
+    "options": [
+      "Boot fails because logger is false",
+      "500 response",
+      "Stdout text line",
+      "200 { ok: true } with no log output and no crash"
+    ],
+    "correctIndex": 3,
+    "explanation": "The no-op logger accepts calls silently. Handler code does not need environment branches around req.log usage.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "An onClose callback hook does setTimeout(() => { order.push('cleaned'); done(); }, 20). Code awaits fastify.close() then pushes 'after'. What order results?",
+    "options": [
+      "['cleaned', 'after']",
+      "['after', 'cleaned']",
+      "['after'] only",
+      "close rejects"
+    ],
+    "correctIndex": 0,
+    "explanation": "close() waits for callback hooks to call done(), so cleanup completes first. Code after await close() therefore runs next.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "A parser registered with parseAs: 'buffer' receives bytes [0xff, 0x00, 0x41]. The handler returns { len: req.body.length, first: req.body[0] }. What is sent?",
+    "options": [
+      "{ len: 0, first: undefined }",
+      "{ len: 3, first: 255 } preserving the raw bytes",
+      "{ len: 3, first: '�' } decoded string",
+      "415"
+    ],
+    "correctIndex": 1,
+    "explanation": "Buffer parsing preserves arbitrary bytes exactly, including 0x00 and invalid UTF-8 bytes. The handler receives a Buffer of length 3 with first byte 255.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "A GET route declares a body schema requiring 'name'. A request GET / arrives with no body and the handler returns { ok: true }. What happens?",
+    "options": [
+      "400 body should have required property 'name'",
+      "500",
+      "Handler runs and returns { ok: true }; GET body schemas are not applied",
+      "Boot throws"
+    ],
+    "correctIndex": 2,
+    "explanation": "Body validation is skipped for bodiless methods like GET. The stray body schema neither parses a body nor blocks the handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "Plugin A (child scope) addSchema({ $id: 'onlyA', type: 'object' }). Sibling plugin B's route body uses { $ref: 'onlyA#' } with no ancestor registration. What happens at boot?",
+    "options": [
+      "B resolves it through A",
+      "Shared globally by default",
+      "B's route is silently unvalidated",
+      "Schema compilation fails because onlyA is not visible in B's scope"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sibling scopes cannot see each other's schemas. B's $ref cannot resolve until a common ancestor registers onlyA.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "Response schemas: { default: { properties: { msg } }, 200: { properties: { id } } }. A handler replies 200 { id: 1, msg: 'a' }. What is sent?",
+    "options": [
+      "{ id: 1 } only (exact 200 beats default)",
+      "{ msg: 'a' } from default",
+      "Both fields",
+      "Empty due to default"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exact status keys outrank the default fallback. The 200 payload is whitelisted to id by its specific schema.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "Two routes share a handler reading (req as any).routeOptions.config.label, with config { label: 'one' } on /one and { label: 'two' } on /two. GET /two via inject returns what label?",
+    "options": [
+      "'one'",
+      "'two' from the matched route's config via request.routeOptions",
+      "undefined",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "routeOptions is the matched route's options, whether accessed through request or reply. The shared handler therefore echoes the /two route's label.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "A route defines preHandler: [first, second] where each pushes its name into an array. A global preHandler pushes 'global' first. What order does a request observe?",
+    "options": [
+      "second, first, global",
+      "global only",
+      "['global', 'first', 'second']",
+      "Parallel completion order"
+    ],
+    "correctIndex": 2,
+    "explanation": "Context/global preHandlers run before route-level arrays, and array entries run sequentially in listed order. The observed sequence is therefore global, first, second.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "Root decorates data=[]. An onRegister hook assigns instance.data = instance.data.slice() for each new context. A child pushes 'x' into its copy. After boot, root.data is what?",
+    "options": [
+      "['x']",
+      "Boot fails",
+      "push throws",
+      "[]; each context got its own sliced copy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reassigning a sliced copy in each child context breaks the shared-reference mutation. The child's push lands in its copy while the root array stays empty.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "encapsulation",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "exposeHeadRoutes is true (factory). An explicit fastify.head('/item', headHandler) is also registered alongside GET /item whose handler throws if run for HEAD. HEAD /item arrives. What happens?",
+    "options": [
+      "Explicit HEAD handler runs; generated twin does not override it",
+      "GET handler runs and throws",
+      "404",
+      "Both handlers run"
+    ],
+    "correctIndex": 0,
+    "explanation": "Explicit HEAD routes take precedence over generated GET twins. Generation only supplies a HEAD handler where none was defined.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "With logger enabled, a test captures log lines for one inject() request. What type is the completion line's responseTime field?",
+    "options": [
+      "A string like '3ms'",
+      "A number of milliseconds",
+      "An object { ms: 3 }",
+      "Absent when using inject"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fastify's completed-request log carries responseTime as a numeric millisecond value. Serializers can format it at consumption time, but the raw field is a number.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "A custom parser for application/x-bad throws new Error('nope') with no statusCode. The default error handler is active. A matching POST arrives. What does the client get?",
+    "options": [
+      "400 automatically",
+      "Handler runs with empty body",
+      "415 automatically",
+      "500 via the default error handler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Throwing a status-less error from a parser lands in the default error handler as 500. Returning 4xx requires attaching statusCode to the thrown error.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "A 200 response schema declares email: { type: 'string', format: 'email' }. The handler returns { email: 'not-an-email' }. What is sent?",
+    "options": [
+      "500 serialization validation error",
+      "{ email: 'not-an-email' } because response serialization does not validate format semantics",
+      "400 to the client",
+      "Boot had failed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Outbound serialization emits the string without format validation. Format checks apply to inbound validation, so an invalid-but-string email passes through here.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "An onRegister hook pushes opts.prefix ?? '(none)' into an array. Code registers pluginA with { prefix: '/a' } then pluginB with no options, then awaits ready(). What is in the array?",
+    "options": [
+      "['/a', '(none)'] in registration order",
+      "[] because inject/ready skip onRegister",
+      "['(none)', '/a'] reversed",
+      "It throws for missing prefix"
+    ],
+    "correctIndex": 0,
+    "explanation": "onRegister fires per encapsulated context with that registration's options. A then B therefore record '/a' followed by the absent prefix.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "plugins"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "Plugin A adds a preHandler pushing 'A'. Sibling plugin B registers a route with no hook. A request hits B's route. What labels are observed?",
+    "options": [
+      "['A'] from the sibling",
+      "[] for that stage; A's hook is scoped to A and descendants",
+      "['A', 'A'] twice",
+      "Boot fails"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hooks do not cross sibling encapsulation boundaries. B's route never receives A's preHandler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "encapsulation",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "A plugin guards setup with if (!fastify.hasDecorator('cfg')) fastify.decorate('cfg', { mode: 'x' }). The plugin function runs in two child contexts. What happens?",
+    "options": [
+      "Second context throws duplicate",
+      "cfg is invisible in children",
+      "Both contexts end with cfg { mode: 'x' } visible (guard prevents duplicate errors where inherited/existing)",
+      "Boot fails"
+    ],
+    "correctIndex": 2,
+    "explanation": "hasDecorator sees inherited decorations, so the guard avoids re-decorating a name already present in scope chain. Each context can still read cfg.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "A params schema is written abbreviated: params: { id: { type: 'integer' } }. GET /users/42 reaches a handler returning { id: req.params.id }. What is sent?",
+    "options": [
+      "{ id: '42' }",
+      "{ id: undefined }",
+      "{ id: 'users' }",
+      "{ id: 42 } as a number after coercion"
+    ],
+    "correctIndex": 3,
+    "explanation": "Abbreviated params schemas compile like full schemas, including Ajv coercion. The captured '42' becomes the integer 42 before the handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "Logger is enabled. A test captures the automatic incoming-request line for GET /missing?x=1. Which fields does its req object include by default?",
+    "options": [
+      "Body { x: 1 } and all headers",
+      "{ method: 'GET', url: '/missing?x=1', hostname: 'localhost', version: ... }-style request summary",
+      "Only statusCode",
+      "Stack trace"
+    ],
+    "correctIndex": 1,
+    "explanation": "The default req serializer emits method, url, hostname, version, and related summary fields, not bodies or full headers. That keeps default logs compact and safer.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "A custom parser throws Object.assign(new Error('bad payload'), { statusCode: 400 }). A matching POST arrives with the default error handler. What does the client receive?",
+    "options": [
+      "500 generic",
+      "400 with message 'bad payload'",
+      "Handler runs with empty body",
+      "415 forced"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parser errors flow to the error handler, which honours statusCode on the thrown error. Attaching 400 is how a parser produces a client error instead of a 500.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "A response schema for user has nested profile.properties { name } only. Handler returns { profile: { name: 'Ada', secret: 's' } }. What is sent?",
+    "options": [
+      "Profile with secret included",
+      "Empty profile",
+      "{ profile: { name: 'Ada' } } with nested secret stripped",
+      "500"
+    ],
+    "correctIndex": 2,
+    "explanation": "Schemas apply recursively: nested object schemas whitelist their own properties. fast-json-stringify therefore drops secret inside profile too.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "Root addSchema({ $id: 'common', type: 'object', properties: { id: { type: 'string' } } }). A grandchild route validates its body with { $ref: 'common#' }. A matching valid body arrives. What happens?",
+    "options": [
+      "Boot fails missing $id",
+      "Body skipped from validation",
+      "500",
+      "Validation succeeds via the inherited root schema and the handler runs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Descendant scopes inherit ancestor schemas, so the grandchild resolves common# to the root registration. A valid body then passes to the handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "In a ws handler: if (socket.readyState === 1) socket.send('x'); The socket has closed. What happens?",
+    "options": [
+      "Nothing is sent and no throw occurs from the guarded send",
+      "send queues until reconnect",
+      "A 404 is generated",
+      "The process exits"
+    ],
+    "correctIndex": 0,
+    "explanation": "Guarding with readyState OPEN avoids ws's throw-on-closed-send behaviour. The guarded branch simply does not send on a closed socket.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "A function handler is declared handler(this: FastifyInstance, req, reply) and reads this.db where FastifyInstance is augmented with db: Db and a plugin decorated it. What does TypeScript say and what runs?",
+    "options": [
+      "Compile error: this cannot be typed",
+      "this.db compiles as Db and at runtime is the decorated value",
+      "this is the request",
+      "Db is any unless cast"
+    ],
+    "correctIndex": 1,
+    "explanation": "The explicit this annotation plus module augmentation types decorated access. At runtime Fastify binds function handlers to the instance, so this.db is the plugin's decoration.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "decorators"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "With a schema-driven provider installed, one route uses fastify.get<{ Querystring: { q: string } }>('/manual', handler) with no route schema, and the handler reads req.query.q. What happens?",
+    "options": [
+      "Boot rejects mixing generics and providers",
+      "req.query.q is a compile error",
+      "q is typed string from the explicit generic and the handler runs",
+      "The route is skipped"
+    ],
+    "correctIndex": 2,
+    "explanation": "Explicit RouteGenerics still work alongside a provider. This route's query is typed manually as { q: string } and served normally.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "Behind an HTTPS-terminating proxy (no trustProxy), a handler returns { proto: req.protocol }. A browser request arrives via the proxy. What is returned?",
+    "options": [
+      "'https' from X-Forwarded-Proto",
+      "'wss'",
+      "undefined (throws)",
+      "'http' from the internal proxy-to-app hop"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without trustProxy the app sees the plain-HTTP hop from the proxy, so protocol is http. Enabling trustProxy is what restores the forwarded https value.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Request/",
+    "topics": [
+      "deployment",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "Root and a child plugin each register onClose pushing 'root'/'child'. Code awaits fastify.close(). What order is observed?",
+    "options": [
+      "['child', 'root']",
+      "['root', 'child']",
+      "[] because close skips hooks",
+      "Alphabetical"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shutdown unwinds encapsulation child-first, so the child cleanup runs before its parent's. The labels therefore appear child then root.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "graceful-shutdown",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "Body schema enum allows role 'user' only. Client sends { role: 'user' }, then a preHandler sets request.body.role = 'admin'. Handler returns req.body.role. What is sent?",
+    "options": [
+      "'user' (mutation rolled back)",
+      "'admin'; post-validation mutation is not re-validated",
+      "400 on the mutation",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "Validation already passed on the client's 'user'. A later preHandler mutation is trusted application code and reaches the handler as 'admin'.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "A counter plugin decorates count = 0 (no fp) and increments fastify.count in its own scope when its route runs. It is registered at /a and /b; each route returns its scope's count after incrementing. What happens on first hits to each?",
+    "options": [
+      "Both share and return 1 then 2 in hit order via parent mutation",
+      "Boot duplicate error",
+      "Each scope returns its own 1 because each registration is a separate context shadowing the name",
+      "Both return undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reassigning/incrementing a decorated primitive in each encapsulated copy shadows locally rather than mutating the parent primitive. Each prefixed copy therefore counts independently.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "Root decorates fastify.shared = 'from-root'. In a child handler, code does fastify.getDecorator('shared'). What is returned?",
+    "options": [
+      "undefined",
+      "Boot error",
+      "Only child decorations resolve",
+      "'from-root' through the encapsulation chain"
+    ],
+    "correctIndex": 3,
+    "explanation": "getDecorator walks inherited scopes, so child code reads the ancestor decoration. The reverse (parent reading child-only names) returns undefined.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "setErrorHandler((error, req, reply) => reply.code(500).send({ id: req.params.id, failed: true })). Route /thing/:id handler throws. GET /thing/7 arrives. What is sent?",
+    "options": [
+      "{ id: '7', failed: true } with 500",
+      "{ id: undefined, failed: true }",
+      "Default envelope only",
+      "404"
+    ],
+    "correctIndex": 0,
+    "explanation": "Error handlers receive the current request, including matched params. The handler can therefore echo id '7' in its custom 500 payload.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "inject({ method: 'POST', url: '/len', headers: { 'content-type': 'application/octet-stream' }, payload: Buffer.from([1, 2, 3]) }) hits a handler returning { len: req.body.length }. What is sent?",
+    "options": [
+      "415 because inject cannot send buffers",
+      "{ len: 3 } with the raw bytes as the body",
+      "{ len: 0 }",
+      "{ len: 11 } from the stringified Buffer"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Buffer payload with an octet-stream header reaches the default buffer handling as raw bytes. The handler therefore sees a 3-byte body.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "In a ws message handler, code tries socket.send('reply') in a try/catch after the client disconnected, logging caught errors. What is logged?",
+    "options": [
+      "Nothing; send succeeds silently",
+      "A Fastify 404",
+      "The send throws 'WebSocket is not open' and the catch logs it",
+      "A pong frame"
+    ],
+    "correctIndex": 2,
+    "explanation": "ws throws when sending on a non-open socket without a callback. The try/catch therefore observes that error instead of a successful send.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "An async plugin throws during registration load. Startup code does await fastify.ready() inside try/catch. What does the catch observe?",
+    "options": [
+      "It never runs; ready resolves",
+      "A 500 response object",
+      "The first request's error",
+      "The plugin's thrown error as the ready() rejection"
+    ],
+    "correctIndex": 3,
+    "explanation": "ready() rejects with boot failures, including async plugin throws. Startup catch blocks are where such failures are logged and turned into process exit.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "async-handlers",
+      "plugins"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "Response schemas define only 200: { properties: { id } } (no default). The handler replies 201 { id: 1, secret: 's' }. What is sent?",
+    "options": [
+      "{ id: 1, secret: 's' } because no schema matches 201, so Fastify falls back to plain JSON serialization",
+      "{ id: 1 } only via the 200 schema",
+      "500 serialization error",
+      "Empty body"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without a matching status schema (and no default), Fastify uses JSON.stringify on the payload. Schema whitelisting only applies when a response schema is selected.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization",
+      "configuration"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "A preHandler reads request.routeOptions.config.audit and logs it. The matched route has config: { audit: true } and also a global hook logs audit false. For that route's request, what does the preHandler see?",
+    "options": [
+      "false from the global config",
+      "true from the matched route's config object",
+      "undefined because config is reply-only",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "routeOptions.config reflects the matched route, accessible via request as well as reply. The preHandler therefore sees this route's audit: true.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "request-reply",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "process.env.PORT is 'not-a-number'. Startup does const port = Number(process.env.PORT); await fastify.listen({ port }). What is the outcome?",
+    "options": [
+      "Fastify silently falls back to 3000",
+      "It listens on port 0 randomly",
+      "Startup fails (invalid port NaN) instead of binding a usable port",
+      "3000 is used from schema default"
+    ],
+    "correctIndex": 2,
+    "explanation": "Number('not-a-number') is NaN, which is not a valid listen port, so startup errors. Validating PORT at boot turns this into a clear misconfiguration failure.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "Params schema (abbreviated) declares id integer. GET /users/007 arrives and handler returns { id: req.params.id }. What is sent?",
+    "options": [
+      "{ id: '007' }",
+      "{ id: '7' } string without leading zeros",
+      "404 pattern failure",
+      "{ id: 7 } as number"
+    ],
+    "correctIndex": 3,
+    "explanation": "Coercion parses '007' as the integer 7 before the handler. JSON serialization then emits the number 7, dropping the leading zeros.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "A ws handler does socket.ping('hb') and logs every 'pong' event's data. A standard ws client auto-pongs. What is logged?",
+    "options": [
+      "'hb' from the pong payload",
+      "Nothing; pong events carry no data",
+      "An HTTP status code",
+      "The client IP"
+    ],
+    "correctIndex": 0,
+    "explanation": "ws ping payloads are echoed back in pong frames. Logging the pong data therefore shows the 'hb' heartbeat payload the server sent.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
     ]
   }
 ];

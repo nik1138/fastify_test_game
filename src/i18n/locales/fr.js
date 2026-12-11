@@ -35,6 +35,7 @@ export const fr = {
     "{lives} vies restantes"
   ],
   "questionLabel": "Question",
+  "codeLabel": "Code",
   "questionOf": "Question {current} sur {total}",
   "questionModeLabel": "Type de questions",
   "questionModeOption": "{label} ({count})",

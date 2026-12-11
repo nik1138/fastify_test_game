@@ -10,12 +10,67 @@
    change only the accent family for a game's identity.
    ================================================================== */
 
+/* Trial (experiment/question-message-codes): JetBrains Mono (OFL,
+   src/assets/fonts/JetBrainsMono-LICENSE.txt) scoped to code snippets only,
+   so they read differently from the UI mono. Ligatures stay off — they
+   disguise operators (==, ->) in code-reading questions. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./assets/fonts/jetbrains-mono-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./assets/fonts/jetbrains-mono-cyrillic-400-normal.woff2') format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
 :root {
   --font-mono: ui-monospace, SFMono-Regular, 'Cascadia Mono', Consolas,
     'Liberation Mono', 'Courier New', monospace;
   --font-size-base: 1rem;
   --line-height-base: 1.55;
   --line-height-tight: 1.2;
+  --line-height-code: 1.6;
+  --font-code: 'JetBrains Mono', var(--font-mono);
+
+  /* Type scale by role — components use these tokens, not raw sizes/weights */
+  --font-size-xs: 0.75rem;
+  --font-size-label: 0.72rem;
+  --font-size-sm: 0.88rem;
+  --font-size-feedback: 0.92rem;
+  --font-size-answer: 0.95rem;
+  --font-size-button: 0.95rem;
+  --font-size-key: 0.8rem;
+  --font-size-review: 0.98rem;
+  --font-size-md: 1.05rem;
+  --font-size-prompt: clamp(1rem, 2.2vw, 1.08rem);
+  --font-size-code: clamp(0.9rem, 2.8vw, 1rem);
+  --font-size-title: clamp(1.25rem, 3.6vw, 1.7rem);
+  --font-size-heading: clamp(1.1rem, 2.6vw, 1.35rem);
+  --font-size-display: clamp(1.45rem, 4.6vw, 2.25rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
 
   /* Spacing scale (4px base) */
   --space-1: 4px;
@@ -32,8 +87,10 @@
   --shadow-offset: 4px;
   --focus-ring: 3px;
 
-  --content-width: 820px;
-  --content-width-wide: 900px;
+  --content-width: 720px;
+  --content-width-wide: 760px;
+  /* Reading measure for question/feedback prose. */
+  --measure: 68ch;
   --dialog-width: 440px;
   --touch-target: 48px;
 }
@@ -45,6 +102,7 @@
   --bg: #eef3f8;
   --bg-accent: #dce9f5;
   --card: #fbfdff;
+  --code-bg: #c8dcf3;
   --card-raised: #f2f7fc;
   --border: #1e3550;
   --border-soft: #8fa6bf;
@@ -75,6 +133,7 @@
   --bg: #060c17;
   --bg-accent: #0c1830;
   --card: #0b1526;
+  --code-bg: #071a30;
   --card-raised: #101f35;
   --border: #3f5f86;
   --border-soft: #22364f;
@@ -157,18 +216,18 @@ h3 {
 
 h1 {
   margin: 0 0 0.5rem;
-  font-size: clamp(1.45rem, 4.6vw, 2.25rem);
+  font-size: var(--font-size-display);
   letter-spacing: -0.01em;
 }
 
 h2 {
   margin: 0 0 0.5rem;
-  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+  font-size: var(--font-size-heading);
 }
 
 h3 {
   margin: 0 0 0.4rem;
-  font-size: 1.05rem;
+  font-size: var(--font-size-md);
 }
 
 p {
@@ -786,10 +845,10 @@ select:hover {
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius);
   padding: 11px 18px;
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: var(--font-size-button);
+  font-weight: var(--weight-extrabold);
   letter-spacing: 0.03em;
-  line-height: 1.25;
+  line-height: var(--line-height-tight);
   text-align: center;
   text-transform: uppercase;
   cursor: pointer;
@@ -864,8 +923,8 @@ select:hover {
 
 .hud-label {
   color: var(--text-muted);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: var(--font-size-label);
+  font-weight: var(--weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -970,16 +1029,88 @@ select:hover {
 
 .question-text {
   scroll-margin-top: 1rem;
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-3);
+  max-width: var(--measure);
   border-left: 4px solid var(--accent);
   border-radius: 0;
   background: var(--bg);
-  padding: 12px 14px;
-  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-  font-weight: 700;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-prompt);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-height-base);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* A prompt directly above its snippet groups with it: tighter gap. */
+.question-text:has(+ .code-block),
+.question-after:has(+ .code-block) {
+  margin-bottom: var(--space-2);
+}
+
+/* Structured code snippet under the question prompt. Regular weight and a
+   distinct panel separate it from the bold prompt; `pre` keeps indentation
+   (the prompt's pre-line would collapse it) and long lines scroll instead
+   of breaking tokens. */
+.code-block {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--text);
+  font-family: var(--font-code);
+  font-feature-settings: 'liga' 0, 'calt' 0;
+  font-size: var(--font-size-code);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-code);
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.code-block code {
+  font: inherit;
+}
+
+/* Inline `code` span inside prose (QuestionText paragraphs, explanations). */
+.inline-code {
+  font-family: var(--font-code);
+  font-feature-settings: 'liga' 0, 'calt' 0;
+  /* Regular weight even inside the bold prompt/help headings: code reads
+     regular against bold prose, matching the fenced <pre> blocks. */
+  font-weight: var(--weight-regular);
+  font-size: 0.92em;
+  background: var(--code-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 0 var(--space-1);
+}
+
+/* Text paragraphs after a code block inside a markdown question: same
+   panel treatment as the opening prompt (.question-text). */
+.question-after {
+  margin: 0 0 var(--space-3);
+  max-width: var(--measure);
+  border-left: 4px solid var(--accent);
+  background: var(--bg);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-prompt);
+  font-weight: var(--weight-medium);
   line-height: 1.5;
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+.review-after {
+  margin: 0 0 var(--space-2);
+  max-width: var(--measure);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: pre-line;
 }
 
 .answers {
@@ -1001,9 +1132,9 @@ select:hover {
   background: var(--card);
   color: var(--text);
   padding: 10px 12px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.45;
+  font-size: var(--font-size-answer);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-height-base);
   text-align: left;
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -1086,6 +1217,23 @@ select:hover {
   font-weight: 900;
 }
 
+/* Inline chips inside state/answer lines sit on the card, not --code-bg,
+   so they stay legible against the correct/wrong panels. */
+.answer-button.is-correct .inline-code {
+  background: var(--card);
+  border-color: var(--correct-border);
+}
+
+.answer-button.is-wrong .inline-code {
+  background: var(--card);
+  border-color: var(--wrong-border);
+}
+
+.correct-answer .inline-code,
+.review-answer .inline-code {
+  background: var(--card);
+}
+
 /* ---------- Feedback ---------- */
 
 .feedback {
@@ -1123,15 +1271,17 @@ select:hover {
 
 .correct-answer {
   margin: 0 0 8px;
-  font-weight: 800;
+  max-width: var(--measure);
+  font-weight: var(--weight-extrabold);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
 .feedback-text {
   color: var(--text);
-  font-size: 0.92rem;
-  line-height: 1.6;
+  max-width: var(--measure);
+  font-size: var(--font-size-feedback);
+  line-height: var(--line-height-base);
 }
 
 .mastery-note {
@@ -1178,8 +1328,8 @@ select:hover {
 
 .result-title {
   margin: 0 0 4px;
-  font-size: clamp(1.25rem, 3.6vw, 1.7rem);
-  font-weight: 900;
+  font-size: var(--font-size-title);
+  font-weight: var(--weight-black);
   text-align: center;
 }
 
@@ -1253,8 +1403,8 @@ select:hover {
   justify-content: space-between;
   margin: 0 0 6px;
   color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 800;
+  font-size: var(--font-size-label);
+  font-weight: var(--weight-extrabold);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1264,15 +1414,18 @@ select:hover {
 }
 
 .review-q {
-  font-size: 0.98rem;
+  max-width: var(--measure);
+  font-size: var(--font-size-review);
+  font-weight: var(--weight-medium);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
 .review-meta {
   margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.55;
+  max-width: var(--measure);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
   overflow-wrap: anywhere;
 }
 

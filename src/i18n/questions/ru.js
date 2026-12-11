@@ -1,4 +1,6 @@
-// Fastify questions (ru), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> ru), identical otherwise.
 export const questions = [
   {
     "id": 1,
@@ -152,7 +154,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "ignoreTrailingSlash заставляет маршрутизатор считать завершающий слэш необязательным, поэтому соответствуют и /path, и /path/. Это опция фабрики сервера, передаваемая в Fastify().",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -730,7 +732,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "exposeHeadRoutes — это умолчание уровня экземпляра; exposeHeadRoute на отдельном маршруте его переопределяет. Маршруты регистрируются при загрузке, после чего маршрутизатор фактически заморожен.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -801,7 +803,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Опции фабрики, например connectionTimeout и keepAliveTimeout, управляют сокетами нижележащего HTTP-сервера. Они стоят рядом с logger, bodyLimit и опциями маршрутизатора в Fastify().",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "configuration"
     ]
@@ -818,7 +820,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "Опция маршрутизатора caseSensitivity управляет сопоставлением путей. По умолчанию она равна true; установка false складывает регистр при сопоставлении статических сегментов.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -1080,7 +1082,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "При ignoreTrailingSlash маршрутизатор считает завершающий слэш необязательным, поэтому оба написания достигают одного обработчика.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -1326,7 +1328,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "При отключённом exposeHeadRoutes и без явного HEAD-маршрута у find-my-way нет HEAD-обработчика для пути, поэтому запрос уходит в обработчик not-found.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -1344,7 +1346,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Складывание регистра маршрутизатором сопоставляет статические сегменты без учёта регистра, поэтому /HELLO достигает обработчика /hello. Параметры сохраняют исходный регистр.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "routing",
       "configuration"
@@ -1501,7 +1503,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "bodyLimit уровня маршрута ограничивает вход парсера; превышение даёт ошибку 413 от парсера content-type. Серверное умолчание — 1048576 байт.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers",
       "configuration"
@@ -2546,7 +2548,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Ядро Fastify разбирает application/json (оптимизировано) и text/plain (строка). Всё остальное, например XML или тела форм, требует addContentTypeParser или плагин, иначе запросы завершаются с 415.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -2563,7 +2565,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "addContentTypeParser привязывает тип контента к функции-парсеру. Опции, например parseAs ('string' | 'buffer') и bodyLimit, управляют тем, как полезная нагрузка достигает вашей функции.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -2580,7 +2582,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "parseAs: 'buffer' передаёт вашему парсеру Buffer полной полезной нагрузки для контрольных сумм, распаковки или бинарных форматов. parseAs: 'string' подходит для текстовых форматов, которые вы затем декодируете сами.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -2597,7 +2599,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "Каждый парсер получает ограничение по байтам (по умолчанию — серверное bodyLimit). Заменяющие потоки preParsing также проверяются по нему с учётом receivedEncodedLength.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers",
       "configuration"
@@ -2615,7 +2617,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Дублирующая регистрация парсера вызывает FST_ERR_CTP_ALREADY_PRESENT. Замена встроенного означает явное его удаление, затем добавление своего.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -2632,7 +2634,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "За прокси trustProxy заставляет Fastify выводить request.ip из заголовков перенаправления, а не из адреса сокета. Включайте только когда доверенный прокси устанавливает эти заголовки.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "configuration",
       "deployment"
@@ -3275,7 +3277,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Async-парсеры возвращают распарсенное значение, которое становится request.body. Смешение callback-стиля (done(err, value)) и async-стиля в одном парсере — распространённая ошибка.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3292,7 +3294,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "Неизвестные content-type отклоняются слоем парсеров до валидации или хуков за пределами preParsing. Зарегистрируйте парсер (или плагин) для XML, чтобы принимать такой тип.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers",
       "error-handling"
@@ -3310,7 +3312,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "text/plain изначально парсится в строковое тело. Схемы валидации для текстовых тел описывают строку, когда они сопоставляются через карту content или обычной строковой схемой.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3327,7 +3329,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "JSON-парсер специально обрабатывает пустые payload как {}, чтобы обработчики могли безопасно деструктурировать. Тело, состоящее только из пробелов, напротив, является некорректным JSON и приводит к ошибке.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3344,7 +3346,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Встроенные парсеры регистрируются как любые другие, поэтому дубли выбрасывают исключение. Явное удаление с последующим добавлением — документированный способ заменить поведение парсинга JSON (например, пользовательские reviver).",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3361,7 +3363,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "parseAs: 'buffer' материализует весь payload как Buffer перед передачей парсеру. Это подходит для бинарных форматов и проверок сигнатур, где потоки осложнили бы учёт длины.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "topics": [
       "content-type-parsers"
     ]
@@ -3396,7 +3398,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "При trustProxy Fastify читает цепочку пересылки и сообщает IP клиента. Включение без доверенного прокси позволяет клиентам подделывать свой ip специально сформированными заголовками.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "configuration",
       "deployment"
@@ -3414,7 +3416,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "rewriteUrl преобразует URL до сопоставления маршрутов (распространённый способ убрать префикс шлюза). Он выполняется рано для каждого запроса, до обращения find-my-way к дереву.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "configuration",
       "routing"
@@ -3931,7 +3933,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "Cluster форкает воркеры, разделяющие дескриптор прослушивания и распределяющие циклы событий, ограниченные CPU. Состояние в памяти остаётся попроцессным, поэтому сессии/кэши нужно выносить наружу или обрабатывать как липкие.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "deployment"
     ]
@@ -3966,7 +3968,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Завершение TLS на границе и обычный HTTP внутри — стандартная топология. trustProxy затем восстанавливает ip/protocol клиента из заголовков пересылки, а не из промежуточного узла прокси.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "deployment",
       "configuration"
@@ -3984,7 +3986,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "close() прекращает принимать соединения, завершает выполняющиеся запросы, затем запускает onClose-хуки (сначала дочерние плагины). Выход только после его разрешения предотвращает потерянные запросы и полузакрытые пулы.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "graceful-shutdown",
       "deployment"
@@ -4002,7 +4004,7 @@ export const questions = [
     ],
     "correctIndex": 2,
     "explanation": "Без неё простаивающие keep-alive сокеты могут задерживать close. При принудительном закрытии (по всему приложению или только простаивающих, в зависимости от настройки) завершение быстро, но выполняющиеся запросы могут быть оборваны, поэтому сочетайте продуманно с льготными периодами оркестратора.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "graceful-shutdown",
       "configuration"
@@ -4746,7 +4748,7 @@ export const questions = [
     ],
     "correctIndex": 0,
     "explanation": "Воркеры cluster принимают на общем сокете с балансировкой ОС. Декорации, кэши и хранилища в памяти остаются попроцессными, поэтому корректность не должна зависеть от того, какой воркер ответит.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "deployment"
     ]
@@ -4763,7 +4765,7 @@ export const questions = [
     ],
     "correctIndex": 1,
     "explanation": "Graceful close прекращает новые соединения, но позволяет активным запросам завершиться; только затем запускаются onClose-хуки (разбор пулов) и завершается путь выхода процесса.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "graceful-shutdown",
       "deployment"
@@ -4799,7 +4801,7 @@ export const questions = [
     ],
     "correctIndex": 3,
     "explanation": "Принудительное закрытие нацелено на задержавшиеся (простаивающие) сокеты, которые иначе удерживали бы close() открытым. Сочетание с graceful-осушением различает простаивающие сокеты от ещё выполняющихся запросов.",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "topics": [
       "graceful-shutdown",
       "configuration"
@@ -5300,6 +5302,3541 @@ export const questions = [
       "error-handling",
       "encapsulation",
       "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "Какая опция фабрики заставляет маршрутизатор повторять нечётко заданные wildcard-пути, дополнительно сопоставляя параметрический соседний маршрут?",
+    "options": [
+      "Сопоставление wildcard в find-my-way фиксировано; опции fallback в фабрике нет",
+      "maxParamLength, ограничивающий длину захватываемого сегмента для каждого маршрута",
+      "ignoreTrailingSlash сам по себе создаёт wildcard-fallback маршруты",
+      "caseSensitive: false делает wildcard параметрическими"
+    ],
+    "correctIndex": 0,
+    "explanation": "Такого fallback нет: сопоставление wildcard, параметрических и статических сегментов структурно заложено в find-my-way. Если нужен fallback, определите параметрический маршрут явно.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "Что ограничивает опция маршрутизатора maxParamLength?",
+    "options": [
+      "Общую длину URL",
+      "Длину любого захватываемого параметрического сегмента; более длинные совпадения не соответствуют этому маршруту",
+      "Только длину querystring",
+      "Размер тела ответа"
+    ],
+    "correctIndex": 1,
+    "explanation": "maxParamLength ограничивает один захватываемый параметр. Сегмент длиннее предела просто не соответствует этому параметрическому маршруту, что часто приводит к 404.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "Для чего используется reply.sent?",
+    "options": [
+      "Он считает байты, отправленные по сокету",
+      "Он помечает ответ как отправленный, чтобы последующие попытки send игнорировались или о них предупреждали",
+      "Он становится true только после onResponse",
+      "Он хранит HTTP-статус-код"
+    ],
+    "correctIndex": 2,
+    "explanation": "reply.sent становится true после отправки payload. Код может проверять его, чтобы избежать второго send, который в противном случае запускает путь предупреждения Fastify об уже отправленном ответе.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "Что возвращает reply.getHeader(name)?",
+    "options": [
+      "Все заголовки ответа в виде объекта",
+      "Только заголовки, заданные через reply.header()",
+      "Заголовок запроса с этим именем",
+      "Значение уже заданного заголовка ответа или undefined, если его нет"
+    ],
+    "correctIndex": 3,
+    "explanation": "getHeader читает заголовок, ранее заданный на reply. Он не читает заголовки запроса; те читаются из request.headers.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "Почему Fastify предупреждает не разрешать пользовательскому вводу определять JSON-схемы?",
+    "options": [
+      "Пользователи могли бы выбрать более быстрые схемы",
+      "Схемы от пользователя могли бы атаковать валидатор или утечь данные, поэтому схемы нужно считать доверенным кодом",
+      "Ajv не может компилировать динамические схемы",
+      "Схемы работают только как литералы"
+    ],
+    "correctIndex": 1,
+    "explanation": "Схема управляет работой валидации и может содержать паттерны или ссылки с потенциалом отказа в обслуживании. Относитесь к определениям схем как к коду приложения, а не как к клиентским данным.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "Что делает additionalProperties: false в схеме тела?",
+    "options": [
+      "Он удаляет неизвестные свойства до handler",
+      "Он отклоняет любое свойство, не объявленное в properties",
+      "Он разрешает каждое дополнительное свойство",
+      "Он применяет значения схемы по умолчанию к лишним свойствам"
+    ],
+    "correctIndex": 1,
+    "explanation": "При additionalProperties: false Ajv не проходит валидацию, когда payload содержит необъявленные ключи. Без этого дополнительные ключи обычно проходят в handler без изменений.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "Что должна содержать общая схема, чтобы на неё можно было сослаться как { $ref: 'mySchema#/definitions/id' }?",
+    "options": [
+      "URL маршрута",
+      "Только поле title",
+      "$id вида mySchema и подсхему definitions.id для разрешения фрагмента",
+      "Схему нужно получать с CDN"
+    ],
+    "correctIndex": 2,
+    "explanation": "addSchema регистрирует схему под её $id, а фрагмент после # выбирает вложенную подсхему, например definitions/id. Обе части должны существовать, иначе компиляция завершается ошибкой.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "Зачем компилировать схемы ответов заранее с помощью fast-json-stringify?",
+    "options": [
+      "Чтобы быстрее возвращать стек-трейсы",
+      "Только для валидации ответов",
+      "Чтобы клиенты выбирали схему",
+      "Скомпилированные сериализаторы — это быстрые функции, кодирующие только объявленные поля, что повышает пропускную способность и предотвращает утечки"
+    ],
+    "correctIndex": 3,
+    "explanation": "fast-json-stringify при старте генерирует специализированный сериализатор для каждой схемы. Это убирает интерпретацию схемы на каждый запрос и гарантирует, что необъявленные поля будут опущены.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "Какой хук выполняется непосредственно перед handler после валидации?",
+    "options": [
+      "preHandler — последняя стадия хуков перед самим handler",
+      "onRequest — перед парсингом",
+      "preParsing — перед чтением тела",
+      "onResponse — после отправки"
+    ],
+    "correctIndex": 0,
+    "explanation": "Порядок жизненного цикла: onRequest, preParsing, preValidation, валидация, preHandler, затем handler. Поэтому preHandler — место для проверок авторизации, которым нужен провалидированный и распарсенный вход.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "Каково назначение хука preValidation?",
+    "options": [
+      "Он выполняется после сериализации",
+      "Он может изменить распарсенный вход до запуска валидации по схеме",
+      "Он заменяет handler",
+      "Он только логирует ответ"
+    ],
+    "correctIndex": 1,
+    "explanation": "Хуки preValidation получают распарсенный запрос до валидации и могут изменять тело, query, params или заголовки. Изменения затем проходят через схему, поэтому сгенерированные обязательные поля могут пройти.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "Что должен делать пользовательский парсер content-type с неподдерживаемым charset в Content-Type?",
+    "options": [
+      "Молча игнорировать его",
+      "Передать его JSON-парсеру",
+      "Отклонить или обработать, поскольку встроенный JSON-парсер поддерживает только charset utf-8",
+      "Считать тело пустым"
+    ],
+    "correctIndex": 2,
+    "explanation": "Встроенный JSON-парсер отказывает charset, отличным от utf-8, например latin1. Пользовательский парсер должен сам выполнять декодирование для таких тел, а не полагаться на поведение по умолчанию.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "Что означает правило инкапсулированного потомка для плагинов, загруженных через register() без fastify-plugin?",
+    "options": [
+      "Они разделяют корневой объект экземпляра напрямую",
+      "По умолчанию они выполняются параллельно",
+      "Они не могут регистрировать маршруты",
+      "Они получают дочерний экземпляр, чей прототип цепочкой связан с родителем, поэтому декорации остаются в области видимости, если только потомок не изменит унаследованные объекты"
+    ],
+    "correctIndex": 3,
+    "explanation": "Каждый register() создаёт инкапсулированный контекст, наследующий декорации от предков. Изменение унаследованного объекта видно вверх, а переназначение новой декорации — нет.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "plugins",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "Когда вы намеренно использовали бы fastify-plugin для небольшого вспомогательного плагина?",
+    "options": [
+      "Когда его хуки и декорации должны применяться ко всему приложению вместо нарушения инкапсуляции",
+      "Когда нужен префикс маршрута",
+      "Когда плагин должен быть async",
+      "Когда маршруты нужно скрыть"
+    ],
+    "correctIndex": 0,
+    "explanation": "fastify-plugin пропускает override, создающий дочернюю область, поэтому вспомогательный плагин декорирует родительский экземпляр напрямую. Это предназначено для общей инфраструктуры, например коннектора БД.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "encapsulation",
+      "plugins"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "Что добавляет decorateReply по сравнению с декорированием экземпляра?",
+    "options": [
+      "Метод на экземпляре Fastify",
+      "Свойство или функцию, доступные на каждом объекте reply в области, где this привязан к reply",
+      "Вспомогательную функцию схемы маршрута",
+      "Новый HTTP-метод"
+    ],
+    "correctIndex": 1,
+    "explanation": "decorateReply расширяет прототип reply в области, поэтому handler может вызывать reply.helper(). Внутри него this — это reply, что позволяет цепочечно вызывать return this.code(200).send(data).",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "Какая опция фабрики задаёт парсер querystring, используемый для request.query?",
+    "options": [
+      "Функция querystringParser",
+      "setQueryParser — это только опция маршрута",
+      "Querystring анализирует только приведение типов схемой",
+      "querystringParser в виде имени строки"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fastify() принимает опцию фабрики querystringParser для замены парсера по умолчанию. Нормализация ключей заголовков в нижний регистр здесь не применяется; ключи query сохраняют регистр.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "Как Fastify решает статус-код для ошибки, выброшенной без statusCode?",
+    "options": [
+      "Он всегда использует 400",
+      "Он читает первую цифру сообщения",
+      "Он пробрасывает код сокета Node",
+      "Он по умолчанию использует 500, а error.statusCode или свойство status его переопределяет"
+    ],
+    "correctIndex": 3,
+    "explanation": "Обработчик ошибок по умолчанию использует error.statusCode (или status), когда он присутствует и корректен, иначе 500. Сообщения для клиента при 5xx по умолчанию не раскрываются.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "Что может использовать пользовательская функция genReqId для вывода id на запрос?",
+    "options": [
+      "Только счётчик, вызываемый один раз при старте",
+      "Сырой запрос, переданный ей, например входящий заголовок x-request-id, чтобы id могли совпадать с вышестоящими trace id",
+      "Объект reply Fastify",
+      "Схему маршрута"
+    ],
+    "correctIndex": 1,
+    "explanation": "genReqId вызывается на каждый запрос с сырым запросом, поэтому реализации могут повторно использовать заголовок от клиента или создавать свежий id. Возвращённое значение становится request.id и появляется в строках лога.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging",
+      "configuration"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "Почему в модульных тестах для большинства handler предпочтительнее inject(), а не listen()?",
+    "options": [
+      "inject() пропускает валидацию",
+      "inject() быстрее открывает реальный порт",
+      "inject() выполняет полный жизненный цикл внутри процесса без сокетов, портов и сетевой нестабильности",
+      "inject() не может тестировать пути ошибок"
+    ],
+    "correctIndex": 2,
+    "explanation": "inject использует light-my-request для диспетчеризации через маршрутизацию, хуки, валидацию и сериализацию без прослушивания. Это быстрее и герметично, хотя поведение с реальными сокетами всё ещё требует теста с прослушивающим сервером.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "Что происходит с обычным HTTP-поведением на пути, чей маршрут использует websocket: true?",
+    "options": [
+      "HTTP GET возвращает payload handler в виде JSON",
+      "Маршрут становится WebSocket-эндпоинтом; HTTP-запрос без upgrade не выполняет handler (socket, req) как HTTP",
+      "Оба протокола разделяют сигнатуру handler",
+      "Fastify отвечает 101 на каждый запрос"
+    ],
+    "correctIndex": 1,
+    "explanation": "websocket: true меняет контракт handler на (socket, req) для upgraded-соединений. Обычные HTTP-handler живут на отдельных маршрутах без этой опции.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "routing"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "Что позволяет для FastifyReply слияние интерфейсов (interface merging) в TypeScript?",
+    "options": [
+      "Оно заменяет класс reply",
+      "Оно добавляет generics без объявления",
+      "Оно работает только для экземпляров",
+      "Аументация declare module 'fastify' может добавить типизированные пользовательские свойства reply наряду с decorateReply"
+    ],
+    "correctIndex": 3,
+    "explanation": "Расширение FastifyReply (как FastifyInstance или FastifyRequest) даёт типизацию во время компиляции для декораций reply. В рантайме всё равно потребуется decorateReply или плагин, чтобы установить значение.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "decorators"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "Каково назначение типизации ответов у type provider в Fastify?",
+    "options": [
+      "Она типизирует payload reply.send() (и статус-коды) из определения маршрута, чтобы несоответствия падали при компиляции",
+      "Она автоматически выбирает HTTP-статус",
+      "Она сериализует ответы в рантайме",
+      "Она полностью заменяет схемы в каждом приложении"
+    ],
+    "correctIndex": 0,
+    "explanation": "Провайдеры на основе схем выводят generic Reply из схем, поэтому аргументы send() проверяются по объявленным ответам. Сериализация в рантайме по-прежнему следует самим схемам.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "Зачем привязываться к '::' вместо '0.0.0.0' в некоторых контейнерных деплоях?",
+    "options": [
+      "Fastify предпочитает имена IPv6",
+      "'::' слушает все интерфейсы, включая IPv6, а на двухстекных хостах также принимает IPv4, тогда как 0.0.0.0 — только IPv4",
+      "'::' отключает логирование",
+      "Публикация портов требует IPv6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Привязка 0.0.0.0 покрывает только IPv4-интерфейсы. Привязка :: покрывает IPv6 и на двухстекных системах — IPv4-mapped соединения, чего часто ожидают контейнеры.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "В чём разница между разрешением close() и фактическим завершением процесса?",
+    "options": [
+      "Завершение процесса через close() автоматически",
+      "Ни в чём; close() вызывает process.exit",
+      "close() завершает очистку сервера и плагинов, но выход процесса остаётся обязанностью приложения (или убийством платформой)",
+      "close() закрывает только логгер"
+    ],
+    "correctIndex": 2,
+    "explanation": "fastify.close() перестаёт принимать соединения, дожидается их и запускает хуки onClose, затем разрешается. Таймеры, интервалы или другие хэндлы, открытые вашим кодом, могут по-прежнему удерживать процесс, если их не очистить.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "Почему регистрация маршрутов должна быть завершена до await listen() в обычном коде?",
+    "options": [
+      "Маршруты можно добавить, но потом они никогда не сопоставятся",
+      "listen ничего не замораживает",
+      "Плагины загружаются лениво при первом запросе",
+      "После старта маршрутизатор фактически заморожен; поздние вызовы register() надёжно не добавляют маршрутов на прослушиваемый сервер"
+    ],
+    "correctIndex": 3,
+    "explanation": "Старт загружает поставленные в очередь плагины и компилирует маршруты, после чего radix-дерево используется. Сначала зарегистрируйте всё, затем вызывайте listen или inject, а не добавляйте маршруты на ходу.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing",
+      "plugins"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "Что вызывает возврат промиса из хука в стиле callback (done)?",
+    "options": [
+      "Fastify игнорирует промис и ждёт done, поэтому смешанные стили могут зависнуть или дважды завершиться",
+      "Fastify автоматически использует промис вместо done",
+      "Хук принудительно становится синхронным",
+      "done становится необязательным без предупреждения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Хук должен использовать один стиль завершения: callback done, async/await или возврат промиса. Их смешение приводит к двойному вызову или к хуку, который никогда не сигнализирует о завершении.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "async-handlers",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "Что делает опция маршрутизатора ignoreDuplicateSlashes?",
+    "options": [
+      "Она удаляет слэши из тел ответов",
+      "Она заставляет // в URL не проходить маршрутизацию",
+      "Она считает повторяющиеся слэши в пути одним слэшем при сопоставлении маршрутов",
+      "Она влияет только на парсинг querystring"
+    ],
+    "correctIndex": 2,
+    "explanation": "При ignoreDuplicateSlashes //users сопоставляется как /users, потому что дублирующиеся разделители схлопываются при сопоставлении. Это опция маршрутизатора find-my-way, задаваемая на фабрике.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "Для чего используется fastify.printRoutes()?",
+    "options": [
+      "Она печатает тела запросов в лог",
+      "Она начинает прослушивание на всех маршрутах",
+      "Она регистрирует маршруты из файла",
+      "Она печатает дерево маршрутов, чтобы можно было точно проверить, что зарегистрировано, включая префиксы и ограничения"
+    ],
+    "correctIndex": 3,
+    "explanation": "printRoutes отображает дерево find-my-way для отладки ошибок префиксов или регистрации. Это только диагностический вывод; поведение маршрутизации не меняется.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "Что позволяет задать опция фабрики serverFactory?",
+    "options": [
+      "Пользовательскую функцию создания нижележащего HTTP-сервера (например, сервера HTTP/2 или HTTPS) вместо стандартного сервера Node",
+      "Фабрику handler маршрутов",
+      "Фабрику компилятора схем",
+      "Только фабрику транспортов логгера"
+    ],
+    "correctIndex": 0,
+    "explanation": "serverFactory заменяет то, как Fastify создаёт свой сервер, благодаря чему подключаются серверы HTTP/2 или пользовательские TLS-серверы. Затем Fastify привязывает свой обработчик запросов к возвращённому серверу.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "Что ограничивает maxRequestsPerSocket на нижележащем сервере Node?",
+    "options": [
+      "Число маршрутов на плагин",
+      "Сколько запросов обслуживается на одном keep-alive сокете, прежде чем он закроется и его нужно будет открыть снова",
+      "Максимальное число параллельных handler",
+      "Размер тела запроса"
+    ],
+    "correctIndex": 1,
+    "explanation": "maxRequestsPerSocket пробрасывается в HTTP-сервер. Ограничение запросов на сокет ограничивает долгоживущие keep-alive соединения ценой редких новых соединений.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "Что делает reply.type(contentType) перед send()?",
+    "options": [
+      "Проверяет payload по схеме",
+      "Задаёт заголовок запроса",
+      "Явно задаёт заголовок Content-Type ответа и возвращает reply для цепочки",
+      "Выбирает сериализатор по статус-коду"
+    ],
+    "correctIndex": 2,
+    "explanation": "reply.type задаёт Content-Type для предстоящего ответа. Отправка объекта обычно по умолчанию даёт application/json; type() переопределяет это, например на text/plain или vendor media type.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "Какой Content-Type Fastify предполагает, когда handler отправляет строку без вызова reply.type()?",
+    "options": [
+      "application/json",
+      "application/octet-stream",
+      "text/html",
+      "text/plain; charset=utf-8"
+    ],
+    "correctIndex": 3,
+    "explanation": "Строки отправляются как text/plain (с charset), если type() не говорит иное, а объекты по умолчанию — JSON. Буферы по умолчанию — application/octet-stream.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply",
+      "serialization"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "При включённом trustProxy что отражают request.hostname и request.protocol?",
+    "options": [
+      "Значения, выведенные из X-Forwarded-Host и X-Forwarded-Proto при их наличии, иначе — из прямого соединения",
+      "Только заголовок Host, прокси игнорируются",
+      "Значения, заданные схемой",
+      "Всегда адрес listen"
+    ],
+    "correctIndex": 0,
+    "explanation": "За прокси hostname и protocol читают заголовки пересылки, чтобы сгенерированные URL использовали публичные схему и хост. Без trustProxy они берутся из прямого сокета и заголовка Host.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Request/",
+    "topics": [
+      "request-reply",
+      "configuration"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "Что делают removeContentTypeParser и removeAllContentTypeParsers?",
+    "options": [
+      "Они удаляют маршруты для content type",
+      "Они снимают регистрацию пользовательских или встроенных парсеров (один media type или все) — поддерживаемый способ заменить встроенный парсер, например JSON",
+      "Они глобально отключают парсинг тела",
+      "Они удаляют схемы"
+    ],
+    "correctIndex": 1,
+    "explanation": "Добавление парсера для уже обрабатываемого типа бросает ошибку. Сначала удалите существующий парсер, затем зарегистрируйте замену; removeAllContentTypeParsers очищает реестр для перестройки.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "Что происходит, если два вызова addSchema() регистрируют один $id в одной области?",
+    "options": [
+      "Второй молча переопределяет первый",
+      "Обе схемы сливаются",
+      "Старт/компиляция завершается ошибкой, потому что $id уже зарегистрирован в этой области",
+      "Позже это заметят только маршруты, использующие $ref"
+    ],
+    "correctIndex": 2,
+    "explanation": "Регистрация дублирующегося $id в той же области инкапсуляции — ошибка, предотвращающая неоднозначное разрешение $ref. Используйте разные id или зарегистрируйте общую схему один раз в области предка.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "Может ли схема ответа описывать голый строковый или массивный payload вместо объекта?",
+    "options": [
+      "Нет, схемы должны быть объектами",
+      "Отправлять можно только объекты",
+      "Массивы нужно оборачивать в объекты",
+      "Да: схема может объявлять в корне type string, array, number и т. д., с items для массивов"
+    ],
+    "correctIndex": 3,
+    "explanation": "fast-json-stringify компилирует любой корневой тип. Схема массива ({ type: 'array', items: {...} }) разрешает каждый элемент, а строковая схема сериализует строковые payload.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "Что меняет установка ajv customOptions.allErrors в true?",
+    "options": [
+      "Ajv сообщает о всех ошибках валидации, а не останавливается на первой, и schemaErrorFormatter может затем использовать их в полном объёме",
+      "Валидация отключается",
+      "Каждая ошибка становится 500",
+      "Меняется сериализация ответов"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fastify по умолчанию ставит allErrors: false, чтобы ограничить работу от вредоносных payload. Включение собирает каждую ошибку — полезно для более богатых сообщений, но это осознанный компромисс с DoS.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "configuration"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "В @fastify/websocket что контролирует опция maxPayload, проброшенная в ws?",
+    "options": [
+      "Размер тела HTTP-запроса",
+      "Максимальный payload сообщения/кадра, принимаемый на WebSocket-соединении; сообщения больше лимита закрывают соединение",
+      "Число сокетов",
+      "Только исходящие сообщения"
+    ],
+    "correctIndex": 1,
+    "explanation": "maxPayload — защитное ограничение ws-сервера, пробрасываемое плагином. Превышение завершает соединение, защищая сервер от слишком больших кадров.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "configuration"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "Какую сигнатуру описывает FastifyPluginCallback?",
+    "options": [
+      "(req, reply, done) => void",
+      "Только маршруты, без экземпляра",
+      "Функцию плагина (instance, options, done) => void в callback-стиле, обобщённую по типам сервера/опций",
+      "Async-функцию, возвращающую промис"
+    ],
+    "correctIndex": 2,
+    "explanation": "FastifyPluginCallback типизирует форму плагина с callback done, а FastifyPluginAsync — форму с промисом. Использование подходящего типа проверяет использование done и формы опций.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "Если withTypeProvider вызвать посередине регистрации маршрутов, какие маршруты получат новый провайдер?",
+    "options": [
+      "Маршруты, зарегистрированные до вызова, ретроспективно",
+      "Все маршруты приложения",
+      "Только маршруты внутри плагинов",
+      "Маршруты, зарегистрированные после вызова в этой цепочке экземпляра; более ранние маршруты сохраняют прежнюю типизацию"
+    ],
+    "correctIndex": 3,
+    "explanation": "withTypeProvider возвращает заново типизированный экземпляр для последующих регистраций. Он не перетипизирует уже зарегистрированные маршруты со старым провайдером, поэтому привязывайте его рано.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "Зачем разделять liveness- и readiness-эндпоинты в развёрнутом сервисе Fastify?",
+    "options": [
+      "Liveness дёшево отвечает, что процесс жив, а readiness дополнительно проверяет зависимости, прежде чем направлять трафик",
+      "Оба должны ходить в базу данных",
+      "Readiness возвращает тела ответов",
+      "Оркестраторы используют только readiness"
+    ],
+    "correctIndex": 0,
+    "explanation": "Liveness не должен зависеть от нижестоящих систем, иначе сбой БД перезапустит здоровые процессы. Readiness блокирует трафик, пока не станут доступны нужные маршруту зависимости.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "Каков эффект forceCloseConnections: 'idle' во время close()?",
+    "options": [
+      "Он отклоняет все новые запросы с 503",
+      "Он принудительно закрывает только простаивающие соединения, позволяя выполняющимся запросам завершиться",
+      "Он немедленно убивает выполняющиеся запросы",
+      "Он навсегда отключает keep-alive"
+    ],
+    "correctIndex": 1,
+    "explanation": "Настройка 'idle' нацелена на простаивающие keep-alive сокеты, которые иначе задержали бы завершение, не прерывая уже обрабатываемые запросы. Булево true агрессивнее.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "graceful-shutdown",
+      "configuration"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "Почему запуск pretty-printing в pino в продакшене не рекомендуется?",
+    "options": [
+      "Pretty-вывод нельзя разобрать сборщикам логов",
+      "Pretty-режим использует worker-транспорт, добавляющий накладные расходы и форматирующий для людей, а не для конвейеров агрегации",
+      "Он полностью отключает JSON-логи",
+      "Он меняет уровни логирования"
+    ],
+    "correctIndex": 2,
+    "explanation": "pino-pretty — помощник разработки: преобразование каждой строки в рабочем потоке стоит пропускной способности и ломает машинный парсинг. В продакшене отправляйте сырые JSON-строки, а pretty-printing, если он нужен, делайте при потреблении.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "Почему в пользовательском обработчике ошибок ветвиться по error.code, а не сопоставлять текст сообщения?",
+    "options": [
+      "Сообщения локализованы",
+      "Сообщения могут быть длинными",
+      "Коды всегда числовые",
+      "Коды, такие как FST_ERR_VALIDATION, — стабильные идентификаторы, а сообщения — человеческий текст, который может меняться"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ошибки Fastify несут стабильные коды FST_ERR_*. Сопоставление по коду сохраняет особую обработку (валидация, лимиты парсера, дубли маршрутов) устойчивой между версиями, где формулировки могут отличаться.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "Какой аргумент получает хук onListen?",
+    "options": [
+      "Адрес, который слушает сервер",
+      "Каждый маршрут",
+      "Объект запроса",
+      "Только номер порта в виде объекта"
+    ],
+    "correctIndex": 0,
+    "explanation": "Хуки onListen выполняются после listen с привязанным адресом. Тесты только на inject никогда не слушают, поэтому onListen там не запускается, что соответствует его сокетной цели.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "deployment"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "В async-хуке чему эквивалентно выбрасывание ошибки?",
+    "options": [
+      "Логированию и продолжению",
+      "Вызову done(error): запрос уходит в обработчик ошибок, а поздние хуки/handler пропускаются",
+      "Автоматической отправке 200",
+      "Повторному запуску хука"
+    ],
+    "correctIndex": 1,
+    "explanation": "Отклонённый async-хук трактуется как done(error). Fastify направляет его в обработчик ошибок, поэтому async-хуки должны выбрасывать ошибки намеренно, а не глотать их.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "async-handlers",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "Почему некоторые плагины декорируют ключом Symbol?",
+    "options": [
+      "Символы быстрее",
+      "Символы печатаются красивее",
+      "Декорация с именем Symbol не может столкнуться со строковыми декорациями других плагинов в той же области",
+      "Символы пропускают инкапсуляцию"
+    ],
+    "correctIndex": 2,
+    "explanation": "Дублирующиеся строковые имена бросают ошибку, поэтому библиотеки используют ключи Symbol, чтобы не сталкиваться с пользовательскими декорациями. Доступ идёт тем же экспортированным Symbol через getDecorator/hasDecorator.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "plugins"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "Дочерняя область декорирует 'token', где у родителя уже есть 'token'. Кто видит какое значение?",
+    "options": [
+      "Старт бросает ошибку везде",
+      "Значение родителя удаляется",
+      "Обе области видят значение потомка",
+      "Потомок видит своё затеняющее значение, а родитель и соседи сохраняют значение родителя"
+    ],
+    "correctIndex": 3,
+    "explanation": "Декорирование того же имени в области потомка затеняет его там, не изменяя предка. Проверки дублирования применяются по областям, поэтому затенение в потомках разрешено.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "encapsulation",
+      "decorators"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "Что делает передача https-опций в Fastify() при отсутствии serverFactory?",
+    "options": [
+      "Fastify создаёт HTTPS-сервер с переданными key/cert-материалами для терминирования TLS внутри процесса",
+      "Он только проверяет сертификаты",
+      "Он автоматически включает HTTP/2",
+      "Он сохраняет опции для прокси"
+    ],
+    "correctIndex": 0,
+    "explanation": "Опция фабрики https пробрасывает TLS-опции в создание HTTPS-сервера Node. Многие деплои вместо этого терминируют TLS на прокси и внутри работают по обычному HTTP.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "После того как SIGTERM запустил close(), что должно делать приложение, если close() не разрешился в пределах grace-периода оркестратора?",
+    "options": [
+      "Ждать вечно",
+      "Принудительно завершить процесс после попыток очистки, потому что оркестратор всё равно пошлёт SIGKILL, а аккуратный лог важен",
+      "Зарегистрировать ещё маршрутов",
+      "Снова вызвать listen()"
+    ],
+    "correctIndex": 1,
+    "explanation": "Grace-периоды конечны: если завершение зависает (например, на утечках хэндлов), явный выход после тайм-аута избегает неконтролируемого SIGKILL. Тайм-аут должен превышать обычное время дренирования.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "Меняет ли сам по себе type provider валидацию или сериализацию в рантайме?",
+    "options": [
+      "Всегда; он заменяет Ajv",
+      "Да, для каждого провайдера",
+      "Нет: одни провайдеры (JSON-Schema-to-TS) работают только на этапе компиляции, другие подменяют компиляторы валидатора/сериализатора как часть настройки провайдера",
+      "Он отключает схемы"
+    ],
+    "correctIndex": 2,
+    "explanation": "Провайдеры различаются: schema-to-TS только выводит типы и оставляет Ajv/fast-json-stringify в рантайме, а провайдеры в стиле zod устанавливают компиляторы, чтобы одно определение управляло обоими. Проверьте, что именно подключает ваш провайдер.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "Включён ignoreDuplicateSlashes и зарегистрирован GET /users/:id. Приходит запрос GET //users//42. Что происходит?",
+    "options": [
+      "404, потому что двойные слэши никогда не сопоставляются",
+      "Старт завершается ошибкой",
+      "Handler выполняется с params.id '42' после схлопывания дублирующихся слэшей при сопоставлении",
+      "Handler выполняется с пустым id"
+    ],
+    "correctIndex": 2,
+    "explanation": "Схлопывание дублирующихся слэшей нормализует //users//42 к однослэшной форме для сопоставления. Захваченный id по-прежнему строка '42'.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "Handler делает reply.type('text/plain').send('hello'). Без вызова type он всё равно отправил бы строку. Что наблюдает клиент?",
+    "options": [
+      "Content-Type text/plain; charset=utf-8 с телом hello",
+      "Content-Type application/json",
+      "Ошибку 415",
+      "Тело hello без Content-Type"
+    ],
+    "correctIndex": 0,
+    "explanation": "type() явно задаёт Content-Type ответа и возвращает reply. Отправка строки затем записывает её как этот media type.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "Handler вызывает reply.send({ a: 1 }), проверяет reply.sent (true), затем вызывает reply.send({ b: 2 }). Что получает клиент?",
+    "options": [
+      "Оба объекта слитыми",
+      "Только { a: 1 }; второй send игнорируется/предупреждается как уже отправленный",
+      "Только { b: 2 }",
+      "500 за двойной send"
+    ],
+    "correctIndex": 1,
+    "explanation": "После отправки дальнейшие попытки send не заменяют уже зафиксированный ответ. reply.sent — это защита, которую нужно проверить перед повторной отправкой.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "Схема тела: { type: 'object', additionalProperties: false, properties: { name: { type: 'string' } } }. Приходит POST { name: 'Ada', admin: true }. Что происходит?",
+    "options": [
+      "Handler выполняется и видит оба поля",
+      "Handler выполняется с вырезанным admin",
+      "Ошибка валидации 400 до handler, потому что admin не разрешён",
+      "Ошибка сериализации 500"
+    ],
+    "correctIndex": 2,
+    "explanation": "additionalProperties: false делает необъявленные ключи ошибкой валидации, в отличие от пропуска по умолчанию. Handler пропускается, а клиент получает конверт 400.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "addSchema регистрирует $id 'common' с definitions: { id: { type: 'string', pattern: '^\\\\d+$' } }. Маршрут использует { $ref: 'common#/definitions/id' } для поля. Приходит POST с id 'abc'. Что происходит?",
+    "options": [
+      "Handler выполняется; фрагменты игнорируются",
+      "Старт завершается ошибкой из-за отсутствующего $id",
+      "Значение приводится к числу",
+      "Ошибка валидации 400, потому что 'abc' не проходит ссылающийся паттерн"
+    ],
+    "correctIndex": 3,
+    "explanation": "Фрагмент выбирает definitions/id внутри зарегистрированной схемы common. Её паттерн применяется Ajv, поэтому нецифровая строка не проходит валидацию до handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "Схема ответа 200: { type: 'array', items: { type: 'object', properties: { id: { type: 'integer' } } } }. Handler возвращает [{ id: 1, secret: 's' }, { id: 2 }]. Что отправляется?",
+    "options": [
+      "[{ id: 1 }, { id: 2 }] с вырезанным secret из каждого элемента",
+      "Все поля, включая secret",
+      "Ошибка сериализации для массивов",
+      "Только первый элемент"
+    ],
+    "correctIndex": 0,
+    "explanation": "Корневые схемы-массивы применяют схему items к каждому элементу. fast-json-stringify разрешает id в каждом объекте и отбрасывает secret.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "Схема тела требует token. Хук preValidation задаёт request.body.token = 'generated', когда его нет. Клиент отправляет POST {} без token. Что происходит?",
+    "options": [
+      "400 до хука",
+      "Handler выполняется и видит token 'generated'; preValidation сработал до валидации и удовлетворил требование",
+      "Handler выполняется с token undefined",
+      "Старт бросает ошибку"
+    ],
+    "correctIndex": 1,
+    "explanation": "preValidation выполняется после парсинга, но до валидации по схеме, поэтому именно его изменение проверяет валидация. Генерация там обязательных полей — документированное использование.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "Код вызывает removeAllContentTypeParsers() и не регистрирует замен, затем приходит POST с Content-Type application/json. Что происходит?",
+    "options": [
+      "Встроенный парсинг JSON по-прежнему работает",
+      "Тело игнорируется, handler выполняется",
+      "415 Unsupported Media Type, потому что ни один парсер не соответствует media type",
+      "500 падение парсера"
+    ],
+    "correctIndex": 2,
+    "explanation": "Удаление всех парсеров не оставляет обработчика для application/json. Fastify отвечает 415 до handler маршрута, потому что тело нельзя распарсить.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "Вспомогательный плагин, обёрнутый в fastify-plugin, декорирует fastify.utils. Он зарегистрирован первым, затем плагин маршрутов читает fastify.utils в своём handler. Что происходит?",
+    "options": [
+      "Плагин маршрутов бросает ошибку отсутствующей декорации",
+      "Только корень видит utils",
+      "Порядок старта рандомизирует это",
+      "Handler успешно читает fastify.utils, потому что skip-override открывает декорацию последующим областям"
+    ],
+    "correctIndex": 3,
+    "explanation": "fastify-plugin ломает инкапсуляцию для этого плагина, а последовательная загрузка делает декорацию доступной позже зарегистрированным плагинам и корневым маршрутам.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "Корень декорирует token 'root'. Дочерний плагин декорирует token 'child', и его handler возвращает this.token (функция-handler). Корневой handler возвращает this.token. Что возвращает каждый?",
+    "options": [
+      "Потомок 'child', корень 'root' (дочерняя область затеняет только себя)",
+      "Оба 'child'",
+      "Оба 'root'",
+      "Старт падает из-за дублирующей декорации"
+    ],
+    "correctIndex": 0,
+    "explanation": "Декорация с тем же именем в области потомка локально затеняет значение предка. Экземпляр родителя не меняется, поэтому корневые handler по-прежнему видят 'root'.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "encapsulation",
+      "decorators"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "Плагин декорирует fastify[SYM] = 7 с помощью экспортированного Symbol, и handler читает fastify.getDecorator(SYM). Что возвращается?",
+    "options": [
+      "undefined; символы не могут быть декорациями",
+      "7 — декорация с ключом-символом из области",
+      "Ошибка дублирующего имени при старте",
+      "Только строковое имя свойства 'Symbol()'"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ключи Symbol — это полноценные имена декораций, избегающие столкновений со строковыми ключами. getDecorator с тем же Symbol извлекает значение в области.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "Задан maxParamLength: 3, и существует маршрут /files/:name. Приходит GET /files/abcdef. Что происходит?",
+    "options": [
+      "Handler выполняется, обрезанный до 'abc'",
+      "Handler выполняется с name 'abcdef'",
+      "404, потому что захваченный сегмент превышает максимальную длину и маршрут не соответствует",
+      "Ошибка валидации 400"
+    ],
+    "correctIndex": 2,
+    "explanation": "maxParamLength ограничивает длину захватываемого сегмента при сопоставлении. 'abcdef' слишком длинный для :name, поэтому find-my-way не сопоставляет этот маршрут.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "Async preHandler делает await check(); если (!ok) бросает Object.assign(new Error('denied'), { statusCode: 403 }). Что происходит при неудаче?",
+    "options": [
+      "Handler всё равно выполняется",
+      "Процесс падает",
+      "Запрос зависает",
+      "Выброс в async-хуке направляет в обработчик ошибок с 403; handler никогда не выполняется"
+    ],
+    "correctIndex": 3,
+    "explanation": "Отклонённый async-хук эквивалентен done(error). Обработчик ошибок формирует ответ 403, а поздние стадии жизненного цикла пропускаются.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "async-handlers",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "Пользовательский setErrorHandler отвечает 422, когда error.code === 'FST_ERR_VALIDATION', иначе reply.send(error). Приходит некорректное тело, затем handler бросает обычный Error. Какие статусы получаются?",
+    "options": [
+      "422 для валидации, 500 для обычной ошибки",
+      "400 для обоих",
+      "422 для обоих",
+      "500 для валидации, 422 для обычной"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ошибки валидации несут стабильный код FST_ERR_VALIDATION, поэтому ветка ловит именно их. Обычные ошибки проваливаются в reply.send(error) и по умолчанию дают 500.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "Тестовое приложение использует logger с pino-pretty транспортом. Handler вызывает req.log.info('hi'). Как выглядит вывод теста?",
+    "options": [
+      "Сырой JSON с pid и hostname",
+      "Ничего; pretty-режим глушит логи",
+      "Человекочитаемые pretty-строки (уровень, время, сообщение), а не сырой JSON",
+      "Ошибка старта"
+    ],
+    "correctIndex": 2,
+    "explanation": "pino-pretty форматирует строки для чтения человеком через транспорт. Это удобно в терминале разработки, но это не сырой JSON, ожидаемый продакшен-пайплайнами.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "Тест вызывает inject({ url: '/search', querystring: { q: 'a b', page: 2 } }) против handler, эхом возвращающего req.query (без схемы). Что видит handler?",
+    "options": [
+      "{ q: 'a b', page: 2 } с page в виде числа",
+      "{ q: 'a b', page: '2' } в виде строк, пробел закодирован в транспорте",
+      "{ q: 'a%20b' } сырым",
+      "Пустой query"
+    ],
+    "correctIndex": 1,
+    "explanation": "inject кодирует объект querystring в URL; без схемы handler разбирает его обратно в строки. 'a b' сохраняется как декодированный пробел в значении.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "Websocket-плагин пробрасывает maxPayload: 10. Клиент отправляет текстовое сообщение на 100 байт. Что происходит с этим соединением?",
+    "options": [
+      "Сообщение обрезается до 10 байт и эхом возвращается",
+      "Сервер всё равно его эхом отправляет",
+      "Логируется только отправитель",
+      "Слишком большое сообщение отклоняется, и соединение закрывается уровнем ws"
+    ],
+    "correctIndex": 3,
+    "explanation": "ws применяет maxPayload к получаемым кадрам. Превышение закрывает соединение, а не доставляет слишком большое сообщение handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "configuration"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "const plugin: FastifyPluginCallback = (instance, opts, done) => { instance.get('/x', handler); done(); }. Handler читает opts.prefix. Что такое opts здесь?",
+    "options": [
+      "Объект опций, переданный в register() для этого плагина, типизированный generic плагина",
+      "Сам экземпляр Fastify",
+      "Всегда пустой",
+      "Опции маршрута для /x"
+    ],
+    "correctIndex": 0,
+    "explanation": "Средний параметр FastifyPluginCallback — это опции плагина, переданные в register(). Типизация проверяет доступ, такой как opts.prefix, во время компиляции.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "Сначала регистрируется маршрут A, затем цепочкой вызывается app.withTypeProvider<JsonSchemaToTsProvider>(), затем регистрируется маршрут B со схемами as-const. Какая типизация применяется?",
+    "options": [
+      "B получает выведенные из схем типы; A сохраняет более раннюю (без провайдера) типизацию",
+      "Оба ретроспективно выведены",
+      "Ни один не получает типы провайдера",
+      "A не компилируется"
+    ],
+    "correctIndex": 1,
+    "explanation": "withTypeProvider меняет тип экземпляра только для последующих регистраций. Маршрут A уже был типизирован предыдущим провайдером, а B выигрывает от нового вывода.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "GET /health/live безусловно возвращает 200; GET /health/ready проверяет базу данных и сейчас падает. Оркестратор проверяет оба во время сбоя БД. Что происходит?",
+    "options": [
+      "Оба эндпоинта падают, и под перезапускается",
+      "Liveness продолжает проходить, поэтому процесс не перезапускается, а readiness падает, поэтому трафик удерживается",
+      "Readiness проходит из кэша",
+      "Проверки игнорируются"
+    ],
+    "correctIndex": 2,
+    "explanation": "Разделение проверок достигает именно этого: отказ зависимости снимает готовность, не убивая здоровый процесс. Перезапуск не починил бы базу данных.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "forceCloseConnections равен 'idle'. Вызван close() при одном выполняющемся запросе, завершающемся, и одном открытом простаивающем keep-alive сокете. Что завершается?",
+    "options": [
+      "Close зависает на простаивающем сокете",
+      "Выполняющийся запрос прерывается посреди ответа",
+      "Close ждёт бесконечно",
+      "Простаивающий сокет закрывается, выполняющийся запрос завершается, и после этого close() разрешается"
+    ],
+    "correctIndex": 3,
+    "explanation": "'idle' нацелена на сокеты без активного запроса — обычную причину зависания close(). Выполняющейся работе позволяется дренироваться до завершения остановки.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "graceful-shutdown",
+      "configuration"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "После регистрации маршрутов приложения разработчик вызывает console.log(fastify.printRoutes()). Что покажет вывод?",
+    "options": [
+      "Дерево маршрутов с отступом, перечисляющее зарегистрированные пути с префиксами/методами",
+      "Только корневой маршрут '/'",
+      "Логи запросов",
+      "Пустую строку"
+    ],
+    "correctIndex": 0,
+    "explanation": "printRoutes отображает дерево маршрутизатора, чтобы ошибки префиксов и ограничений были видны с первого взгляда. Оно отражает то, что зарегистрировано на момент вызова.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "trustProxy: true. Запрос приходит через прокси с X-Forwarded-Host: api.example.com и X-Forwarded-Proto: https. Handler возвращает { host: req.hostname, proto: req.protocol }. Что возвращается?",
+    "options": [
+      "{ host: '127.0.0.1', proto: 'http' }",
+      "{ host: 'api.example.com', proto: 'https' } из заголовков пересылки",
+      "{ host: undefined, proto: undefined }",
+      "400"
+    ],
+    "correctIndex": 1,
+    "explanation": "При trustProxy hostname/protocol учитывают X-Forwarded-Host/Proto. Это восстанавливает публично видимые значения, которые фактически использовал клиент.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Request/",
+    "topics": [
+      "request-reply",
+      "configuration"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "Клиент отправляет POST application/json; charset=iso-8859-1 с JSON-телом на маршрут со встроенным парсером. Что происходит?",
+    "options": [
+      "Тело парсится как UTF-8 в любом случае",
+      "Handler выполняется с искажённым текстом (mojibake)",
+      "Ошибка 415/парсера до handler; встроенный парсер поддерживает только charset utf-8",
+      "Старт завершается ошибкой"
+    ],
+    "correctIndex": 2,
+    "explanation": "Встроенный JSON-парсер ограничивает charset значениями utf-8. Для не-utf-8 JSON нужен пользовательский парсер, который сам декодирует объявленный charset.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "ajv customOptions задаёт allErrors: true, а schemaErrorFormatter соединяет все сообщения через '; '. Приходит тело без 'name' и с неверно типизированным 'age'. Что видит клиент?",
+    "options": [
+      "500 с обоими сообщениями",
+      "400, называющий только первую ошибку",
+      "Пустое тело 400",
+      "400, чьё сообщение содержит обе ошибки полей, соединённые форматтером"
+    ],
+    "correctIndex": 3,
+    "explanation": "allErrors заставляет Ajv собирать каждую ошибку, и форматтер получает их все. Его возвращённое сообщение становится сообщением payload 400, поэтому сообщаются обе проблемы.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "Схема ответа 200: { type: 'number' }. Handler возвращает 42. Какое тело получает клиент?",
+    "options": [
+      "42 в виде тела JSON-числа",
+      "Объект { value: 42 }",
+      "Ошибка сериализации",
+      "Пустое тело"
+    ],
+    "correctIndex": 0,
+    "explanation": "Корневые схемы не обязаны быть объектами: схема числа сериализует голое число. fast-json-stringify компилирует этот корневой тип как любой другой.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "Хук onListen добавляет 'listened' в массив. Тест использует только await app.inject({ url: '/' }) и никогда не вызывает listen(). Что в массиве?",
+    "options": [
+      "['listened']",
+      "[]; onListen требует фактического listen(), и inject его не запускает",
+      "['ready']",
+      "Он бросает ошибку"
+    ],
+    "correctIndex": 1,
+    "explanation": "onListen срабатывает с привязанным адресом после listen(). inject запускает плагины и маршруты без привязки сокета, поэтому события listen не происходит.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "Плагин зарегистрирован, но маршрут опускает websocket: true, и его handler возвращает { ok: true }. Приходит обычный HTTP GET на этот путь. Что происходит?",
+    "options": [
+      "Upgrade форсируется",
+      "Ответ 501",
+      "JSON { ok: true } от обычного handler",
+      "Используется сигнатура сокетного handler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Без websocket: true маршрут — обычный HTTP-маршрут. Только маршруты с opt-in получают handler (socket, req) и перехват upgrade.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "routing"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "Маршрут написан как fastify.post<{ Body: { title: string } }>('/posts', handler), и внутри handler код читает req.body.title.toUpperCase(). Что заключает TypeScript?",
+    "options": [
+      "title имеет тип any",
+      "title имеет тип unknown",
+      "Handler не компилируется без схемы",
+      "title — строка, поэтому toUpperCase() проходит проверку типов по объявленному generic Body"
+    ],
+    "correctIndex": 3,
+    "explanation": "Generic Body формирует FastifyRequest для этого маршрута. Поэтому req.body.title — string во время компиляции, независимо от схемы в рантайме.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "При type provider на базе Zod с установленными компиляторами схема POST-маршрута ожидает { count: number }. Клиент отправляет { count: 'three' }. Что происходит в рантайме?",
+    "options": [
+      "Ошибка валидации 400 от компилятора валидатора провайдера до handler",
+      "Handler выполняется с count в виде строки",
+      "Проверка только на этапе компиляции, в рантайме проходит",
+      "Ошибка сериализации 500"
+    ],
+    "correctIndex": 0,
+    "explanation": "Провайдеры Zod подключают компиляторы рантайма, поэтому некорректный вход падает при валидации до handler, как и схемы Ajv. Это отличается от провайдеров только на этапе компиляции.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "Контейнерное приложение слушает host '::' на порту 3000 и публикует 3000. IPv4-клиент обращается curl к опубликованному порту. Что ожидается на двухстекном хосте?",
+    "options": [
+      "Соединение отклонено, потому что :: — только IPv6",
+      "Доступно: :: привязывается ко всем интерфейсам и принимает IPv4-mapped соединения в двухстекных системах",
+      "Fastify отклоняет IPv4-клиентов",
+      "Редирект на IPv6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Привязка :: слушает IPv6 и, где включён dual-stack, также IPv4-mapped IPv6-адреса. Поэтому '::' — частый выбор привязки в контейнерах.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "Обработчик SIGTERM: setTimeout(() => process.exit(1), 5000).unref(); await fastify.close(). Обычное дренирование занимает 100 мс. Что происходит?",
+    "options": [
+      "Процесс ждёт полные 5 с, затем выходит с 1",
+      "Код выхода 0 форсируется на 100 мс",
+      "close() никогда не разрешается",
+      "close() разрешается примерно на 100 мс, и unref-таймер после этого не удерживает процесс"
+    ],
+    "correctIndex": 3,
+    "explanation": "Таймер — лишь watchdog для зависшего close; unref означает, что он сам не может удерживать цикл событий открытым. Нормальное дренирование завершается, и процесс может быстро выйти.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "inject({ method: 'POST', url: '/echo', headers: { 'content-type': 'text/plain' }, payload: 'hello' }) попадает в handler, возвращающий { body: req.body }. Что он возвращает?",
+    "options": [
+      "{ body: 'hello' }",
+      "{ body: { hello: true } }",
+      "{ body: '' }",
+      "415, потому что inject не может отправлять text"
+    ],
+    "correctIndex": 0,
+    "explanation": "При явном заголовке text/plain и строковом payload встроенный текстовый парсер поставляет сырую строку в качестве тела. inject не форсирует JSON.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "Async handler делает setTimeout(() => reply.send({ late: true }), 20); return reply;. Клиент ждёт. Что отправляется?",
+    "options": [
+      "Немедленный пустой ответ",
+      "{ late: true }, когда таймер отправит, потому что возврат reply заставляет Fastify ждать",
+      "Ошибка 500 из-за undefined payload",
+      "Ничего и никогда"
+    ],
+    "correctIndex": 1,
+    "explanation": "Возврат (или await) reply говорит Fastify, что ответ будет отправлен извне, поэтому он не отправляет разрешённое значение первым автоматически. Задержанная отправка затем завершает ответ.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "async-handlers",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "Handler делает return reply.code(301).redirect('/new'). Что наблюдает клиент?",
+    "options": [
+      "200 с телом /new",
+      "301 выполняется дважды",
+      "Статус 301 с Location: /new и без значимого тела",
+      "404"
+    ],
+    "correctIndex": 2,
+    "explanation": "redirect задаёт Location и отправляет ответ-редирект с заданным статусом. Цепочка code(301) перед ним сохраняет семантику постоянного редиректа.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "Схема querystring объявляет verbose: { type: 'boolean' }. GET /?verbose=true достигает handler. Что такое req.query.verbose?",
+    "options": [
+      "Строка 'true'",
+      "undefined",
+      "Булево true, приведённое Ajv из строки querystring",
+      "Массив [true]"
+    ],
+    "correctIndex": 2,
+    "explanation": "Приведение типов Ajv по умолчанию в Fastify преобразует 'true' в булево true для query-свойства, типизированного boolean, до запуска handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "Два плагина в одной области оба вызывают addSchema({ $id: 'user', ... }) с разными формами, затем ожидается ready(). Что происходит?",
+    "options": [
+      "Вторая схема молча побеждает",
+      "Маршруты берут более новую форму",
+      "Обе сосуществуют",
+      "Старт/компиляция падает с ошибкой дублирующегося $id для этой области"
+    ],
+    "correctIndex": 3,
+    "explanation": "Уникальность $id на область предотвращает неоднозначные ссылки. Регистрируйте общую схему один раз с единственной формой, а не добавляйте её повторно в каждый плагин.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "Схемы ответов: { default: { properties: { msg } }, 200: { properties: { id } } }. Один handler отвечает 200 { id: 1, msg: 'hi' }, другой — 201 { id: 2, msg: 'yo' }. Что отправляется в каждом случае?",
+    "options": [
+      "200: { id: 1 }; 201: { msg: 'yo' } по схеме по умолчанию",
+      "Оба отправляют всё",
+      "Оба отправляют ничего",
+      "200 использует default, 201 использует схему 200"
+    ],
+    "correctIndex": 0,
+    "explanation": "Конкретная схема 200 выигрывает для ответов 200, а несовпадающие коды, такие как 201, откатываются к default. Каждый ответ разрешается своей применимой схемой.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "Пользовательский парсер для application/x-shout парсит строковое тело в { shout: body.toUpperCase() }. Приходит POST с телом 'hey', и handler возвращает req.body. Что отправляется?",
+    "options": [
+      "{ shout: 'HEY' } из объекта, созданного парсером",
+      "{ shout: 'hey' }",
+      "Сырая строка 'HEY'",
+      "415, потому что тип пользовательский"
+    ],
+    "correctIndex": 1,
+    "explanation": "Что возвращает парсер content-type, то и становится request.body. Здесь объект парсера поступает в handler и сериализуется обратно в JSON.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "fastify.register(plugin, () => ({ token: fastify.token })) выполняется после того, как плагин fastify-plugin декорировал token 'abc'. Какое значение token получает плагин?",
+    "options": [
+      "undefined, опции статичны",
+      "Весь экземпляр",
+      "'abc', вычисленное из родителя на момент регистрации",
+      "Старт завершается ошибкой"
+    ],
+    "correctIndex": 2,
+    "explanation": "Функция опций register() получает текущий родительский экземпляр, поэтому декорации более ранних плагинов можно пробрасывать как опции плагина в порядке загрузки.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins",
+      "decorators"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "Корень декорирует items = []. Дочерний плагин (без fp) во время загрузки добавляет 'child' в this.items. Корневой handler позже возвращает fastify.items. Что он содержит?",
+    "options": [
+      "[] без изменений",
+      "['child'], изменённый через унаследованный массив",
+      "Undefined",
+      "Ошибка дублирования при старте"
+    ],
+    "correctIndex": 3,
+    "explanation": "Инкапсуляция разделяет унаследованные объекты по ссылке: push изменяет массив родителя. Переназначение нового массива в потомке вместо этого затеняло бы локально.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "decorateReply('ok', function (data) { return this.code(200).send({ data }) }) зарегистрирован в корне. Handler внутри async-функции делает return reply.ok(5). Что отправляется?",
+    "options": [
+      "{ data: 5 } с 200, потому что this внутри декорации — reply",
+      "{ data: undefined }",
+      "Ошибка 500 привязки this",
+      "Редирект"
+    ],
+    "correctIndex": 0,
+    "explanation": "Функции decorateReply выполняются с this, привязанным к reply, когда вызываются как reply.ok(). Возврат его результата (reply) из async-handler сохраняет отправленный payload.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "genReqId возвращает 'trace-9'. Handler вызывает req.log.info({ userId: 9 }, 'login'). Какой reqId появляется в строке лога?",
+    "options": [
+      "Случайный UUID вместо этого",
+      "'trace-9' — сгенерированный id запроса, несомый дочерним логгером",
+      "undefined",
+      "Значение userId"
+    ],
+    "correctIndex": 1,
+    "explanation": "Дочерний логгер на запрос привязан к сгенерированному id. Строки этого запроса несут reqId 'trace-9' рядом с залогированными полями.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging",
+      "configuration"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "Зарегистрирован маршрут /posts/:id?. Приходит GET /posts, и handler возвращает { id: req.params.id ?? null }. Что отправляется?",
+    "options": [
+      "{ id: 'posts' }",
+      "{ id: '' }",
+      "{ id: null }, потому что необязательный параметр отсутствует",
+      "{ id: 0 }"
+    ],
+    "correctIndex": 2,
+    "explanation": "Завершающий ? делает :id необязательным, поэтому /posts соответствует при params.id undefined. ?? в handler превращает это в null в payload.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "Handler бросает Object.assign(new Error('bad'), { statusCode: 400, validation: [{ instancePath: '/x' }], validationContext: 'body' }). Пользовательский обработчик ошибок отвечает { ctx: error.validationContext, count: error.validation.length }. Что отправляется?",
+    "options": [
+      "Общий 500",
+      "400 только с конвертом по умолчанию",
+      "Пустое тело",
+      "400 с { ctx: 'body', count: 1 } из полей валидации ошибки"
+    ],
+    "correctIndex": 3,
+    "explanation": "Объекты ошибок, достигающие handler, сохраняют пользовательские поля, такие как validation и validationContext. Handler может ветвиться по ним, а reply.send обычно сохраняет статус.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "Хук onSend делает reply.header('x-on-send', 'yes'); return payload;. Handler отправляет { ok: true } без схемы ответа onSend. Что наблюдает клиент?",
+    "options": [
+      "Заголовок x-on-send: yes плюс JSON-тело",
+      "Заголовок вырезан Fastify",
+      "500 от мутации заголовка",
+      "Только заголовок, без тела"
+    ],
+    "correctIndex": 0,
+    "explanation": "onSend выполняется до записи payload, поэтому заголовки, заданные там на reply, всё ещё достигают клиента. Возврат payload без изменений сохраняет тело целым.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "Вызывается listen({ port: 0 }), и старт затем читает fastify.server.address().port. Что логируется?",
+    "options": [
+      "Ровно 0",
+      "Назначенный ОС эфемерный порт (> 0)",
+      "Значение по умолчанию 3000",
+      "null, потому что адрес недоступен"
+    ],
+    "correctIndex": 1,
+    "explanation": "Порт 0 просит ОС свободный эфемерный порт. server.address().port затем раскрывает фактически привязанный порт — полезно для тестов с реальными сокетами.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "const plugin: FastifyPluginAsync<{ prefix?: string }> = async (instance, opts) => { instance.get(opts.prefix ?? '/x', handler) }. Вызывается register(plugin, {}). Какой маршрут регистрируется?",
+    "options": [
+      "Корень '/'",
+      "Сам opts как путь ошибается при старте",
+      "'/x', потому что prefix равен undefined и применяется fallback",
+      "Маршрут не регистрируется"
+    ],
+    "correctIndex": 2,
+    "explanation": "Generics плагина типизируют opts как { prefix?: string }, а {} оставляет prefix неопределённым. Поэтому ?? fallback регистрирует /x.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "Только с провайдером JSON-Schema-to-TS (без подмены компилятора рантайма) JS-handler, игнорирующий TS, отправляет необъявленное поле при схеме ответа, перечисляющей только id. Что отправляется в рантайме?",
+    "options": [
+      "Ошибка компиляции останавливает сервер",
+      "Необъявленное поле отправляется, потому что TS обойдён",
+      "Ответ валидации 400",
+      "Только { id }, потому что сериализация по схеме по-прежнему вырезает необъявленные поля в рантайме"
+    ],
+    "correctIndex": 3,
+    "explanation": "Этот провайдер работает только на этапе компиляции: рантайм по-прежнему использует Ajv и fast-json-stringify. Проверку типов можно обойти в чистом JS, но схемы ответов по-прежнему разрешают вывод.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "serialization"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "В websocket-handler код делает socket.on('pong', () => log('alive')); socket.ping(); и клиент автоматически отвечает pong. Что наблюдается?",
+    "options": [
+      "'alive' логируется, когда приходит pong",
+      "Соединение немедленно закрывается",
+      "404",
+      "Ничего, потому что ping — только HTTP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Клиенты ws автоматически отвечают на ping-кадры кадрами pong. Слушание 'pong' — стандартная проверка живучести полуоткрытых соединений.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "Что гарантирует fastify.after(callback)?",
+    "options": [
+      "Он выполняется немедленно, до загрузки любого плагина",
+      "Он выполняется после завершения загрузки ранее зарегистрированных плагинов, получая любую ошибку старта",
+      "Он закрывает сервер",
+      "Он регистрирует маршрут"
+    ],
+    "correctIndex": 1,
+    "explanation": "after() ставит callback в последовательность старта после ранее зарегистрированных плагинов. Это надёжное место, чтобы показать ошибки загрузки или добавить декорации, когда зависимости готовы.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "Что делает reply.callNotFound() в handler?",
+    "options": [
+      "Он вручную бросает ошибку 404",
+      "Он регистрирует маршрут not-found",
+      "Он вызывает обработчик not-found текущей области/префикса, как будто ни один маршрут не совпал",
+      "Он делает редирект на /404"
+    ],
+    "correctIndex": 2,
+    "explanation": "callNotFound передаёт управление инкапсулированному обработчику not-found, сохраняя специфичные для области ответы 404. Это не то же самое, что бросать ошибку со statusCode 404.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "Что делает reply.removeHeader(name)?",
+    "options": [
+      "Удаляет заголовок запроса",
+      "Удаляет маршрут из маршрутизатора",
+      "Удаляет заголовок из ответа, обычно заданный более ранним хуком",
+      "Очищает все заголовки, включая Content-Type, управляемый Fastify при отправке"
+    ],
+    "correctIndex": 2,
+    "explanation": "removeHeader снимает ранее заданный заголовок ответа перед отправкой. Он существует для хуков/плагинов, которым нужно отменить заголовок, добавленный раньше в жизненном цикле.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "Что меняет Fastify({ http2: true })?",
+    "options": [
+      "Он создаёт сервер с совместимым сервером HTTP/2 Node вместо сервера HTTP/1.1",
+      "Он глобально включает WebSockets",
+      "Он включает HTTP/2 push для каждого маршрута",
+      "Он меняет только документацию"
+    ],
+    "correctIndex": 0,
+    "explanation": "Опция фабрики http2 подменяет создание нижележащего сервера на совместимый режим http2.createServer, сохраняя контракт handler req/reply. TLS для h2c против https по-прежнему зависит от сопутствующих опций.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "Помимо true, какие формы может принимать trustProxy?",
+    "options": [
+      "Только номер порта",
+      "Список/функцию, описывающую доверенные прокси-адреса или подсети, чтобы доверять заголовкам X-Forwarded-* только от этих переходов",
+      "Только строку hostname приложения",
+      "Префикс маршрута"
+    ],
+    "correctIndex": 1,
+    "explanation": "trustProxy можно ограничить конкретными прокси/подсетями или функцией, решающей доверие по адресу. Безусловное доверие каждому переходу позволяет клиентам подделывать пересылаемые заголовки.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "Что происходит, когда async handler возвращает readable stream?",
+    "options": [
+      "Fastify отклоняет стримы в async handler",
+      "Стрим нужно сначала преобразовать в строку",
+      "Fastify проксирует стрим как тело ответа, передавая чанки по мере поступления",
+      "Отправляется только первый чанк"
+    ],
+    "correctIndex": 2,
+    "explanation": "Возврат стрима из handler отправляет его через обработку reply, позволяя потоковую отдачу без буферизации. Ошибки после начала стриминга не могут изменить уже отправленные статус/заголовки.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "async-handlers",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "Что происходит, если сам пользовательский setErrorHandler бросает ошибку?",
+    "options": [
+      "Процесс падает",
+      "Fastify повторно запускает пользовательский handler",
+      "Исходный ответ отправляется без изменений",
+      "Fastify откатывается к обработчику ошибок по умолчанию для возникшей ошибки"
+    ],
+    "correctIndex": 3,
+    "explanation": "Бросающий обработчик ошибок не должен зацикливаться; Fastify эскалирует к обработчику по умолчанию. Держите пользовательские обработчики простыми и защитными, чтобы не маскировать исходную ошибку.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "Какая ловушка следует за decorateRequest('state', {}) с общим объектом по умолчанию?",
+    "options": [
+      "Каждый запрос видит мутации более ранних запросов, потому что один и тот же объект по умолчанию разделяется, если не заменять его на запрос",
+      "Декорации заморожены",
+      "Значение по умолчанию автоматически клонируется на запрос",
+      "Видит его только первый запрос"
+    ],
+    "correctIndex": 0,
+    "explanation": "decorateRequest устанавливает данное значение в прототипе/значениях по умолчанию запроса. Мутабельные значения по умолчанию, такие как {}, разделяются между запросами, поэтому хуки должны назначать свежий объект на запрос, когда важна изоляция.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "Плагин, типизированный FastifyPluginAsync<Http2Server, Opts>, зарегистрирован на обычном HTTP приложении Fastify. Каков результат в TypeScript?",
+    "options": [
+      "Он компилируется; серверы взаимозаменяемы",
+      "Несоответствие на этапе компиляции по generic экземпляра; плагин ожидает экземпляр с типизацией HTTP/2",
+      "Только падение в рантайме",
+      "Opts игнорируются"
+    ],
+    "correctIndex": 1,
+    "explanation": "Generics плагина связывают ожидаемый тип экземпляра. Регистрация HTTP/2-типизированного плагина на HTTP-приложении — ошибка типа, ловящая несоответствие серверов до рантайма.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "Для провайдера на базе Zod в стиле fastify-type-provider-zod какие части рантайма сопровождают type provider?",
+    "options": [
+      "Никакие; только типы",
+      "Отдельный HTTP-сервер",
+      "Компиляторы валидатора и сериализатора, построенные из схем Zod, установленные наряду с провайдером",
+      "Только customOptions Ajv"
+    ],
+    "correctIndex": 2,
+    "explanation": "Этот стиль поставляет zodValidatorCompiler и zodSerializerCompiler для установки на приложение плюс generic ZodTypeProvider. Вместе они валидируют/сериализуют в рантайме и выводят типы при компиляции.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "Что решает опция ws handleProtocols, проброшенная @fastify/websocket?",
+    "options": [
+      "Префикс маршрута",
+      "TLS-сертификаты",
+      "Разрешённые HTTP-методы",
+      "Какой субпротокол WebSocket (из Sec-WebSocket-Protocol) согласовывается для соединения"
+    ],
+    "correctIndex": 3,
+    "explanation": "handleProtocols выбирает согласуемый субпротокол во время рукопожатия. Клиенты должны предлагать протокол, принимаемый сервером, либо выбираемое значение берётся из этого callback/функции.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets",
+      "configuration"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "Как Fastify может слушать Unix domain socket вместо TCP-порта?",
+    "options": [
+      "Передать строку пути в listen() (например, listen({ path: '/run/app.sock' }))",
+      "Использовать port 'unix'",
+      "Задать host 'unix'",
+      "Unix-сокетам требуется только serverFactory"
+    ],
+    "correctIndex": 0,
+    "explanation": "listen принимает путь для IPC/Unix-сокетов, что часто бывает за локальными обратными прокси. Сообщаемый после этого адрес привязки — путь сокета, а не host/port.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "Что делает вызов .json() на ответе inject() с пустым payload?",
+    "options": [
+      "Безопасно возвращает null",
+      "Бросает ошибку парсинга JSON, потому что парсить нечего",
+      "Возвращает {}",
+      "Возвращает статус-код"
+    ],
+    "correctIndex": 1,
+    "explanation": "json() из light-my-request парсит строку payload как JSON. Пустые или текстовые тела бросают ошибку, поэтому тесты для ответов 204/пустых должны утверждать payload/statusCode вместо этого.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "При logger: false что происходит, когда handler вызывает req.log.info('x')?",
+    "options": [
+      "Он бросает ошибку, потому что логгера нет",
+      "Он падает при старте",
+      "Ничего не излучается; Fastify предоставляет no-op поверхность логгера, чтобы коду handler не нужно было ветвиться",
+      "Он пишет в stdout текстом"
+    ],
+    "correctIndex": 2,
+    "explanation": "Handler могут логировать безусловно: при отключённом логировании дочерний логгер отбрасывает вывод. Включение logger в данном окружении затем оживляет эти вызовы без изменений кода.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "В callback-стиле хука onClose (instance, done) когда нужно вызывать done?",
+    "options": [
+      "Никогда; достаточно вернуть",
+      "Синхронно в начале хука",
+      "Только при ошибке",
+      "После завершения async-очистки, чтобы close() ждал его перед разрешением"
+    ],
+    "correctIndex": 3,
+    "explanation": "Callback-хуки onClose сигнализируют о завершении через done после завершения их async-работы (pool.end(), закрытие сокета) или через done(err) при неудаче. Забытый done тормозит остановку.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "Почему для произвольного бинарного содержимого использовать parseAs: 'buffer' вместо 'string'?",
+    "options": [
+      "Декодирование строкой может повредить байты, недопустимые в предполагаемой кодировке; Buffer сохраняет payload точно как есть",
+      "Буферы всегда парсятся как JSON",
+      "Строковые парсеры не могут получать тела",
+      "Буферы пропускают bodyLimit"
+    ],
+    "correctIndex": 0,
+    "explanation": "parseAs 'string' декодирует с семантикой строк Node, что с потерями для произвольных байтов. Бинарные форматы (изображения, protobuf, архивы) должны приходить как Buffer и декодироваться кодом, знающим формат.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "Что происходит со схемой тела, объявленной на GET-маршруте?",
+    "options": [
+      "Она вместо этого валидирует querystring",
+      "Она не применяется как валидация тела, потому что GET-запросы не несут распарсенных тел, как POST/PUT/PATCH",
+      "Она заставляет отправлять тело",
+      "Она становится схемой ответа"
+    ],
+    "correctIndex": 1,
+    "explanation": "Валидация тела применяется к методам с телами. Объявление body на GET не заставляет Fastify парсить или валидировать GET-payload, что удивляет лишь тех, кто забывает список методов.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "Дочерний плагин делает addSchema({ $id: 'childOnly' }). Что соседняя область плагина может сделать с этим $id?",
+    "options": [
+      "Соседние области наследуют его автоматически",
+      "Корень всегда может ссылаться на него",
+      "Он невидим там; $ref соседа на childOnly падает, пока предок его не зарегистрирует",
+      "Соседи разделяют область потомка"
+    ],
+    "correctIndex": 2,
+    "explanation": "addSchema инкапсулирован: схемы видны в регистрирующей области и потомках, а не родителях или соседях. Поднимайте общие схемы к общему предку для кросс-плагинного переиспользования.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "Когда несколько ключей схем ответов могли бы применяться, какой приоритет использует Fastify?",
+    "options": [
+      "Порядок регистрации ключей",
+      "Сначала 'default', затем диапазоны, затем точные коды",
+      "Диапазоны всегда побеждают точные коды",
+      "Сначала точный статус-код, затем диапазоны вроде '2xx', затем 'default'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Выигрывает специфичность: схема точного кода переопределяет схемы диапазонов, которые переопределяют default. Это позволяет командам широко формировать обычные случаи и отдельно обрабатывать отдельные коды.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "Существуют два handler с ограничением версии для одного пути: версия '1.2.0' и '1.0.0'. Запрос отправляет Accept-Version: 1.x. Какой handler выбирается?",
+    "options": [
+      "Самая высокая удовлетворяющая версия, '1.2.0'",
+      "Случайно между совпадениями",
+      "Первый зарегистрированный независимо от версии",
+      "404, потому что диапазоны не поддерживаются"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ограничения версий сопоставляют диапазоны semver с Accept-Version, предпочитая лучшую удовлетворяющую версию. Поэтому '1.x' в этой настройке попадает в handler 1.2.0.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "Чего ждёт await значения, возвращённого fastify.register(plugin)?",
+    "options": [
+      "Первого HTTP-запроса",
+      "Завершения загрузки плагина, потому что экземпляр/результат register является thenable в последовательности старта",
+      "Закрытия сервера",
+      "Ничего; register синхронен"
+    ],
+    "correctIndex": 1,
+    "explanation": "register возвращает экземпляр, чей thenable разрешается, когда поставленные в очередь плагины загружены (или отклоняется при ошибке старта). Await на нём используется для упорядочивания кода настройки после зависимостей.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "Что открывают request.routeOptions и reply.routeOptions в handler?",
+    "options": [
+      "Сырой стрим запроса",
+      "Только схемы",
+      "Объект опций совпавшего маршрута (url, method, config, schema, метаданные handler) текущего маршрута",
+      "Опции фабрики сервера"
+    ],
+    "correctIndex": 2,
+    "explanation": "routeOptions заменил более старый доступ к контексту и доступен как из request, так и из reply. Значения конфигурации на маршрут читаются так в общих handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "request-reply",
+      "routing"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "Возвращённый handler стрим ошибается на полпути отправки. Что клиент может изменить в уже идущем ответе?",
+    "options": [
+      "Fastify подменяет JSON-тело 500",
+      "Статус остаётся уже отправленным; стрим просто прерывается/ошибается, и заголовки/статус нельзя пересмотреть",
+      "Handler перезапускается",
+      "Дописывается редирект"
+    ],
+    "correctIndex": 3,
+    "explanation": "Как только чанки текут, статус и заголовки зафиксированы. Ошибки в середине стрима обрезают тело и проявляются как ошибка соединения/стрима, поэтому валидируйте до начала стриминга.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "error-handling",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "Два вызова inject() выполняются против одного экземпляра приложения, и первый изменяет декорированный массив. Что наблюдает второй?",
+    "options": [
+      "Мутацию, потому что inject переиспользует тот же внутрипроцессный экземпляр и состояние",
+      "Автоматически свежее приложение",
+      "Только перерегистрированные маршруты",
+      "Ошибку, потому что экземпляры одноразовы"
+    ],
+    "correctIndex": 0,
+    "explanation": "inject диспетчеризует внутри процесса на существующем экземпляре; он не перезапускает и не клонирует состояние. Тесты, разделяющие экземпляр, должны учитывать кросс-тестовые мутации или строить свежие приложения.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "Почему парсить и валидировать process.env.PORT при старте, а не передавать сырую строку в listen()?",
+    "options": [
+      "listen на практике принимает только числа, поэтому мусорный PORT должен быстро падать с понятной ошибкой старта, а не привязываться неожиданно",
+      "Строки всегда работают",
+      "PORT может быть путём маршрута",
+      "Fastify сам читает PORT"
+    ],
+    "correctIndex": 1,
+    "explanation": "Платформы подставляют PORT строкой; преобразование через Number() и проверка диапазона всплывают наружу при старте. listen({ port: rawString }) рискует запутанными ошибками или непреднамеренным приведением.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "Для params какие две формы схем принимает Fastify?",
+    "options": [
+      "Только полную объектную схему",
+      "Только JSON-строку",
+      "Полную объектную схему или сокращённую карту, перечисляющую схему каждого параметра напрямую",
+      "Только properties с required"
+    ],
+    "correctIndex": 2,
+    "explanation": "Как и querystring, params может быть полной JSON-схемой или сокращённой формой с перечислением схем параметров на верхнем уровне. Сокращённая форма по-прежнему получает приведение (например, числовой id).",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "Если опция маршрута задаёт preHandler массивом функций, в каком порядке они выполняются?",
+    "options": [
+      "В обратном порядке",
+      "Параллельно",
+      "Выполняется только первая",
+      "Последовательно в порядке массива, после контекстных/глобальных preHandler этой стадии"
+    ],
+    "correctIndex": 3,
+    "explanation": "Массивы хуков уровня маршрута выполняются в порядке объявления внутри своей стадии, следуя за инкапсулированными хуками предков. В async-форме они ожидаются по одному.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "Что получает хук onRegister для каждого нового контекста плагина?",
+    "options": [
+      "Новый инкапсулированный экземпляр и опции, переданные в его вызов register()",
+      "Каждый маршрут",
+      "Только корневой экземпляр",
+      "HTTP-запрос"
+    ],
+    "correctIndex": 0,
+    "explanation": "onRegister срабатывает, когда создаётся дочерний контекст, и получает этот экземпляр плюс его опции регистрации. Пример со срезом использует это, чтобы дать каждому контексту собственный унаследованный массив.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "Хук, добавленный внутри области дочернего плагина: какие маршруты он затрагивает?",
+    "options": [
+      "Все маршруты приложения",
+      "Маршруты в этой дочерней области и её потомках",
+      "Только маршруты, зарегистрированные до добавления хука, везде",
+      "Маршруты соседних плагинов"
+    ],
+    "correctIndex": 1,
+    "explanation": "addHook инкапсулирован, как декорации и схемы. Хуки предков текут вниз, но хуки потомка не текут вверх или вбок к соседям.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "encapsulation",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "Каков безопасный паттерн перед вызовом decorate() для имени, которое может уже существовать?",
+    "options": [
+      "Поймать ошибку дублирования при старте",
+      "Сначала удалить старую декорацию",
+      "Безусловно декорировать дважды",
+      "Защититься hasDecorator(name), чтобы повторный вход не бросал ошибку дублирующей декорации"
+    ],
+    "correctIndex": 3,
+    "explanation": "Дублирующая декорация в одной области бросает ошибку. Проверка hasDecorator (которая также видит унаследованные имена) делает идемпотентную настройку плагина возможной, когда контексты могут повторять работу.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "В Fastify({ exposeHeadRoutes: true }) когда handler пользовательского HEAD-маршрута предпочтительнее сгенерированного GET-близнеца?",
+    "options": [
+      "Никогда; сгенерированный всегда выигрывает",
+      "Только для POST",
+      "Когда зарегистрирован после GET в другом плагине",
+      "Когда явно определён HEAD-маршрут, он имеет приоритет для HEAD-запросов"
+    ],
+    "correctIndex": 3,
+    "explanation": "Генерация заполняет пробелы; она не переопределяет явный HEAD-handler. Определяйте HEAD явно, когда его логика (например, дешёвые проверки существования) отличается от GET.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "routing"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "Какие поля появляются в автоматической строке лога о завершении запроса Fastify?",
+    "options": [
+      "responseTime в миллисекундах, reqId и res со statusCode",
+      "Только сообщение",
+      "Тело запроса и заголовки по умолчанию",
+      "Стек-трейс"
+    ],
+    "correctIndex": 0,
+    "explanation": "Строка завершения — это структурированный объект pino с reqId, res.statusCode и responseTime. Полная сериализация req по умолчанию — method/url/hostname/version, а не тела.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Пользовательский парсер content-type бросает обычный Error('cannot parse'). Какой статус получает клиент при обработчике ошибок по умолчанию?",
+    "options": [
+      "Автоматически 400",
+      "500, потому что у брошенной ошибки нет statusCode, а ошибки парсера не классифицируются автоматически как 400",
+      "Всегда 415",
+      "204"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ошибки парсера идут через обработчик ошибок, как и другие ошибки. Чтобы вернуть клиентскую ошибку, бросайте ошибку со statusCode 400 (или фабрику ошибок Fastify, такую как badRequest).",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "Свойство схемы ответа имеет format: 'email' и type string. Handler возвращает 'not-an-email'. Проверяет ли сериализация формат?",
+    "options": [
+      "Да, она возвращает 500",
+      "Да, она возвращает 400",
+      "Нет: форматы влияют на валидацию запросов; сериализация ответа излучает строку как есть для строковых типов",
+      "Она приводит строку к нижнему регистру"
+    ],
+    "correctIndex": 2,
+    "explanation": "fast-json-stringify использует форматы в основном для известных сериализаций, таких как date-time; она не перевалидирует исходящие строки по семантике формата. Валидация запросов — место, где применяется 'email'.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "Корень регистрирует $id 'shared'. Маршрут плагина-внука использует { $ref: 'shared#' }. Что происходит?",
+    "options": [
+      "404 при старте",
+      "Внук не видит предков",
+      "Использовать его могут только корневые маршруты",
+      "Он разрешается, потому что схемы наследуются вниз по дереву инкапсуляции"
+    ],
+    "correctIndex": 3,
+    "explanation": "Общие схемы текут вниз: потомки видят регистрации предков плюс свои. Поэтому регистрация общих схем в корне — обычный паттерн.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "Внутри websocket-handler что означает socket.readyState === 1 (WebSocket.OPEN)?",
+    "options": [
+      "Сокет открыт и готов отправлять/получать",
+      "Сокет подключается",
+      "Сокет закрыт",
+      "Ожидается HTTP-upgrade"
+    ],
+    "correctIndex": 0,
+    "explanation": "ws использует стандартные значения readyState: CONNECTING 0, OPEN 1, CLOSING 2, CLOSED 3. Проверка OPEN перед send избегает ошибок на закрывающихся сокетах.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "После const app2 = app.withTypeProvider<Provider>() что такое app2 относительно app?",
+    "options": [
+      "Те же маршруты перерегистрированы",
+      "Иначе типизированный взгляд на экземпляр для последующих регистраций; более ранние маршруты неизменны",
+      "Новый HTTP-сервер",
+      "Закрытый экземпляр"
+    ],
+    "correctIndex": 1,
+    "explanation": "withTypeProvider подменяет generic TypeProvider в типе возвращённого экземпляра. Экземпляр в рантайме — то же приложение, но TypeScript применяет провайдер к маршрутам, зарегистрированным через новую цепочку.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "typescript",
+      "type-providers"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "С установленным провайдером на основе схем могут ли некоторые маршруты по-прежнему использовать рукописные RouteGenerics вместо схем?",
+    "options": [
+      "Нет, провайдеры запрещают generics",
+      "Только в JavaScript",
+      "Да: явные generics остаются доступными на маршрут там, где рукописные типы предпочтительнее",
+      "Только GET-маршруты"
+    ],
+    "correctIndex": 2,
+    "explanation": "Провайдеры предоставляют вывод по умолчанию, они не убирают явные generics. Смешение маршрутов с выводом из схем и маршрутов с ручной типизацией generics поддерживается.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "За TLS-терминирующим прокси без trustProxy что обычно ломается в handler, генерирующих абсолютные URL?",
+    "options": [
+      "Маршрутизация останавливается",
+      "Тела не проходят валидацию",
+      "Плагины не загружаются",
+      "req.protocol/hostname отражают внутренний http-переход, создавая URL с неверной схемой или хостом (и возможные петли редиректов)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Приложение видит обычный HTTP от прокси, если trustProxy не заставляет его учитывать X-Forwarded-Proto/Host. Генерация URL и логика secure-cookie — обычные жертвы.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "Во время close() в каком порядке выполняются инкапсулированные хуки onClose?",
+    "options": [
+      "Сначала дочерние контексты, затем предки (очистка плагина до завершения предоставивших их плагинов)",
+      "Сначала корень, затем потомки",
+      "По алфавиту имени плагина",
+      "Случайно"
+    ],
+    "correctIndex": 0,
+    "explanation": "Разборка разматывает дерево контекстов: листовые плагины очищают открытые ими зависимости до закрытия родителей. Этот порядок зеркалит доступность предков-первым при старте.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "graceful-shutdown",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "preHandler изменяет request.body после валидации. Что видит handler?",
+    "options": [
+      "Валидация запускается повторно автоматически",
+      "Изменённое тело, потому что валидация уже прошла по данным до мутации и не повторяется",
+      "Всегда исходное тело",
+      "Ошибка сериализации"
+    ],
+    "correctIndex": 1,
+    "explanation": "Валидация происходит один раз, до preHandler. Мутации в preHandler — изменения доверенного кода, видимые handler, без второго прохода по схеме.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "Одна и та же функция плагина зарегистрирована дважды с разными префиксами. Как соотносятся две регистрации?",
+    "options": [
+      "Вторая игнорируется",
+      "Они разделяют один контекст инкапсуляции",
+      "Каждая получает собственный инкапсулированный контекст, независимые декорации и собственные префиксные маршруты",
+      "Старт падает из-за дублирующего плагина"
+    ],
+    "correctIndex": 2,
+    "explanation": "Каждый вызов register() создаёт свежий дочерний контекст (если нет skip-override). Регистрация плагина маршрутов под /v1 и /v2 поэтому монтирует независимые копии.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "Что возвращает getDecorator(name) для имени, декорированного только в области предка?",
+    "options": [
+      "undefined; предки невидимы",
+      "Он бросает ошибку",
+      "Только имена, декорированные в текущей области",
+      "Унаследованное значение декорации, потому что поиск идёт вверх по цепочке инкапсуляции"
+    ],
+    "correctIndex": 3,
+    "explanation": "Поиск декораций следует вверх по цепочке прототипа/контекста. Потомок может читать декорации родителя, а родитель не может читать только дочерние.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "Какие аргументы получает функция setErrorHandler?",
+    "options": [
+      "(error, request, reply)",
+      "Только строку сообщения",
+      "(request, reply)",
+      "Только (error, reply)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Handler получает ошибку плюс текущие request и reply, поэтому может ветвиться по маршруту/params, логировать через request.log и формировать ответ через reply.code/status.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "При включённом логгере и disableRequestLogging: false какие автоматические строки излучаются на запрос?",
+    "options": [
+      "Только ошибки",
+      "Строка входящего запроса и строка завершённого запроса с responseTime/statusCode",
+      "Одна строка на хук",
+      "Дампы тел"
+    ],
+    "correctIndex": 1,
+    "explanation": "Логирование запросов по умолчанию излучает структурированные строки входящего и завершённого запроса. disableRequestLogging подавляет именно эти автоматические строки, а не явные вызовы req.log.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "inject() получает обычный объектный payload и ни одного заголовка Content-Type. Что предполагает Fastify?",
+    "options": [
+      "Строку text/plain",
+      "Тело не отправляется",
+      "application/json с сериализованным объектом",
+      "multipart/form-data"
+    ],
+    "correctIndex": 2,
+    "explanation": "light-my-request сериализует объектные payload как JSON и задаёт application/json, когда content type не передан. Handler затем получают разобранный объект как req.body.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "В ws-handler код вызывает socket.send('x') после отключения клиента без callback. Что делает ws?",
+    "options": [
+      "Молча ставит в очередь навечно",
+      "Снова апгрейдит соединение",
+      "Возвращает Fastify reply",
+      "Бросает ошибку, потому что сокет не открыт"
+    ],
+    "correctIndex": 3,
+    "explanation": "send в ws на неоткрытом сокете бросает, когда не передан callback для получения ошибки. Защищайтесь readyState или передавайте callback в путях кода отправки сообщений.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "Async-плагин отклоняется при загрузке, и никто не ловит ready()/listen(). Куда уходит неудача?",
+    "options": [
+      "Ожидаемый вызов старта (ready/listen/inject) отклоняется с этой ошибкой",
+      "Она логируется, и старт продолжается",
+      "Первый маршрут возвращает 500",
+      "Она исчезает"
+    ],
+    "correctIndex": 0,
+    "explanation": "Промисы старта отклоняются с ошибкой плагина, поэтому await listen()/ready() показывает её коду старта. Оставленная без обработки, старт падает при загрузке, как и задумано.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "async-handlers",
+      "plugins"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "Пользовательский serializerCompiler возвращает (data) => JSON.stringify(data), игнорируя аргумент схемы. Какая ответственность переходит этой функции?",
+    "options": [
+      "Она должна сама обрабатывать каждую форму payload, потому что выбор/вырезание по схеме для её маршрутов больше не применяется",
+      "Никакая; Fastify по-прежнему вырезает поля",
+      "Она выполняется только для ошибок",
+      "Она отключает маршрутизацию"
+    ],
+    "correctIndex": 1,
+    "explanation": "Переопределение компилятора заменяет генерацию fast-json-stringify. Если функция игнорирует скомпилированную схему, Fastify не может разрешать или выбирать формы ответов для неё.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization",
+      "configuration"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "Как типизировать `this` внутри function-стиля handler Fastify в TypeScript?",
+    "options": [
+      "Аннотировать this: FastifyInstance на функции handler (стрелочные функции не могут его получить)",
+      "this всегда any",
+      "Вывод generics автоматически типизирует this из схем",
+      "Объявить глобальный this"
+    ],
+    "correctIndex": 0,
+    "explanation": "Function-handler привязываются к экземпляру в рантайме; явная аннотация параметра this даёт этой привязке тип. Стрелочные функции игнорируют привязку, поэтому не могут её использовать.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "Плагин с префиксом /api задаёт пользовательский обработчик not-found, отправляющий { error: 'api missing' }. Handler внутри него делает return reply.callNotFound(). Что получает клиент?",
+    "options": [
+      "Конверт 404 корня по умолчанию",
+      "Ошибку 500",
+      "Пустое тело 204",
+      "{ error: 'api missing' } от обработчика not-found области"
+    ],
+    "correctIndex": 3,
+    "explanation": "callNotFound вызывает обработчик not-found, разрешённый для текущей области/префикса. Внутри /api это пользовательский API-handler, а не корень по умолчанию.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "Хук задаёт reply.header('x-debug', '1'). Handler вызывает reply.removeHeader('x-debug').send({ ok: true }). Что наблюдает клиент?",
+    "options": [
+      "Присутствует x-debug: 1",
+      "Отсутствуют и заголовок, и тело",
+      "500",
+      "Нет заголовка x-debug, при целом JSON-теле"
+    ],
+    "correctIndex": 3,
+    "explanation": "removeHeader снимает заголовок ответа перед send. Payload не затрагивается, поэтому клиент получает тело без отладочного заголовка.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Reply/",
+    "topics": [
+      "request-reply"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "Fastify({ http2: true }) обслуживает обычный HTTP/1.1 клиентский запрос к обычному GET-маршруту. Что происходит?",
+    "options": [
+      "405, потому что HTTP/1.1 отклонён",
+      "Плагин должен включить websocket",
+      "Форсируется редирект на HTTP/2",
+      "Совместимый HTTP/1.1-сервер отвечает на запрос нормально"
+    ],
+    "correctIndex": 3,
+    "explanation": "Совместимый API HTTP/2 в Node принимает HTTP/1.1 соединения на том же сервере (при secure h2 — через ALPN). Существующие HTTP/1.1 клиенты продолжают работать.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "trustProxy ограничен подсетью прокси 10.0.0.0/8. Прямой клиент на 203.0.113.9 отправляет X-Forwarded-For: 198.51.100.1, и handler возвращает req.ip. Что возвращается?",
+    "options": [
+      "198.51.100.1 из заголовка",
+      "Адрес прокси 10.0.0.0",
+      "undefined",
+      "203.0.113.9, потому что пересылаемый заголовок недоверенного прямого перехода не учитывается"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ограниченный trustProxy учитывает заголовки пересылки только от доверенных переходов. Подделанный X-Forwarded-For от недоверенного клиента не заменяет req.ip.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "configuration",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "Handler возвращает Readable.from(['ab', 'cd']). Какое тело получает клиент?",
+    "options": [
+      "Только 'ab'",
+      "JSON-массив [\"ab\", \"cd\"]",
+      "500, потому что стримам нужен reply.send(stream)",
+      "Сконкатенированные байты стрима 'abcd'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Возврат стрима проксирует его чанки как тело ответа, в данном случае 'ab', затем 'cd'. К payload стрима JSON-сериализация не применяется.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "async-handlers",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "Пользовательский setErrorHandler делает throw new Error('handler broken'). Затем маршрут бросает обычный Error('route failed'). Что в итоге получает клиент?",
+    "options": [
+      "500 от fallback обработчика ошибок по умолчанию",
+      "Задуманное тело пользовательского handler",
+      "Зависшее соединение",
+      "200 пустым"
+    ],
+    "correctIndex": 0,
+    "explanation": "Когда сам пользовательский обработчик ошибок бросает, Fastify эскалирует к обработчику по умолчанию, давая его стандартный конверт 500, а не зацикливаясь или зависая.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "decorateRequest('state', {}) задан в корне, и хук делает request.state.count = (request.state.count ?? 0) + 1, не заменяя объект. Выполняются два вызова inject(). Что видит второй handler?",
+    "options": [
+      "state.count снова undefined",
+      "count 2, потому что общий объект по умолчанию был изменён первым запросом",
+      "Свежее состояние на каждый inject при старте",
+      "Ошибка дублирующей декорации"
+    ],
+    "correctIndex": 1,
+    "explanation": "Значение по умолчанию {} — один общий объект, поэтому мутации сохраняются между запросами на том же экземпляре. Назначайте request.state = {} на запрос, когда требуется изоляция.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "Код TypeScript: const p: FastifyPluginAsync<Http2Server> = async (i) => { i.get('/', h) }; Fastify().register(p). h — обычный handler. Что происходит?",
+    "options": [
+      "Работает нормально, потому что generics стираются в any",
+      "Сокет апгрейдится автоматически",
+      "Ошибка компиляции: плагин ожидает экземпляр с типизацией HTTP/2, а не экземпляр HTTP по умолчанию",
+      "Падает только listen()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Generic экземпляра плагина должен соответствовать типу сервера приложения. Регистрация его на Fastify() с HTTP по умолчанию — несоответствие на этапе компиляции, хотя сам handler h обычен.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "plugins"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "Маршрут B зарегистрирован через app.withTypeProvider<Provider>(), затем исходная ссылка app регистрирует маршрут A с тем же объектом схемы. Что отличается?",
+    "options": [
+      "В рантайме ничего; оба маршрута обслуживают одинаково",
+      "Маршрут A получает вывод провайдера, а B — нет",
+      "Маршрут A не запускается",
+      "A типизируется старым/по умолчанию generic-путём, а B использует провайдер, хотя обслуживание в рантайме одинаково"
+    ],
+    "correctIndex": 3,
+    "explanation": "withTypeProvider влияет на типизированную цепочку, которую возвращает. Маршруты, добавленные через исходную ссылку, сохраняют прежнюю типизацию; поведение в рантайме разница generic не затрагивает.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "Ws-клиент предлагает субпротоколы ['chat', 'v1'], и handleProtocols плагина выбирает 'v1'. Что согласовывает соединение клиента?",
+    "options": [
+      "Субпротокол 'v1'",
+      "'chat', потому что первым предложенный выигрывает независимо",
+      "Никогда ни одного субпротокола",
+      "HTTP 101 без заголовка протокола"
+    ],
+    "correctIndex": 0,
+    "explanation": "handleProtocols решает выбранный протокол из предложений клиента. Здесь он возвращает 'v1', поэтому рукопожатие завершается с этим субпротоколом.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "После await fastify.listen({ path: '/tmp/app.sock' }) старт читает fastify.server.address(). Какая у него форма?",
+    "options": [
+      "{ port: 3000, address: '0.0.0.0' }",
+      "Строка '/tmp/app.sock' (IPC-адрес), без поля port",
+      "null до первого запроса",
+      "Объект с family 'ws'"
+    ],
+    "correctIndex": 1,
+    "explanation": "Для Unix/IPC-сокетов address() в Node возвращает строку пути. Код, ожидающий address.port, получил бы undefined, поэтому listen по пути требует отдельной обработки.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "Тест инжектит маршрут, производящий 204, затем внутри try/catch вызывает res.json() на ответе. Что ловится?",
+    "options": [
+      "Ничего; json() возвращает {}",
+      "Ничего; json() возвращает null",
+      "Ошибка парсинга JSON от пустого payload",
+      "Ошибка маршрутизации 404"
+    ],
+    "correctIndex": 2,
+    "explanation": "Тело 204 пусто, поэтому JSON.parse('') бросает. Тесты должны утверждать statusCode/payload для пустых ответов, а не вызывать json().",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "logger: false. Handler делает req.log.info('x') и возвращает { ok: true }. Что происходит?",
+    "options": [
+      "Старт падает, потому что logger false",
+      "Ответ 500",
+      "Текстовая строка в stdout",
+      "200 { ok: true } без вывода в лог и без падения"
+    ],
+    "correctIndex": 3,
+    "explanation": "No-op логгер молча принимает вызовы. Коду handler не нужны ветвления по окружению вокруг использования req.log.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "Callback-хук onClose делает setTimeout(() => { order.push('cleaned'); done(); }, 20). Код ждёт await fastify.close(), затем добавляет 'after'. Какой порядок получается?",
+    "options": [
+      "['cleaned', 'after']",
+      "['after', 'cleaned']",
+      "Только ['after']",
+      "close отклоняется"
+    ],
+    "correctIndex": 0,
+    "explanation": "close() ждёт вызовов done() от callback-хуков, поэтому очистка завершается первой. Код после await close() поэтому выполняется следующим.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "Парсер, зарегистрированный с parseAs: 'buffer', получает байты [0xff, 0x00, 0x41]. Handler возвращает { len: req.body.length, first: req.body[0] }. Что отправляется?",
+    "options": [
+      "{ len: 0, first: undefined }",
+      "{ len: 3, first: 255 } с сохранением сырых байт",
+      "{ len: 3, first: '�' } декодированная строка",
+      "415"
+    ],
+    "correctIndex": 1,
+    "explanation": "Парсинг в Buffer сохраняет произвольные байты точно, включая 0x00 и недопустимые байты UTF-8. Handler получает Buffer длиной 3 с первым байтом 255.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "GET-маршрут объявляет схему тела, требующую 'name'. Приходит GET-запрос / без тела, и handler возвращает { ok: true }. Что происходит?",
+    "options": [
+      "400: телу не хватает обязательного свойства 'name'",
+      "500",
+      "Handler выполняется и возвращает { ok: true }; схемы тела GET не применяются",
+      "Старт бросает ошибку"
+    ],
+    "correctIndex": 2,
+    "explanation": "Валидация тела пропускается для бессознательных методов, таких как GET. Лишняя схема тела не парсит тело и не блокирует handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "Плагин A (дочерняя область) делает addSchema({ $id: 'onlyA', type: 'object' }). Тело маршрута соседнего плагина B использует { $ref: 'onlyA#' } без регистрации предком. Что происходит при старте?",
+    "options": [
+      "B разрешает его через A",
+      "По умолчанию разделяется глобально",
+      "Маршрут B молча остаётся без валидации",
+      "Компиляция схемы падает, потому что onlyA не виден в области B"
+    ],
+    "correctIndex": 3,
+    "explanation": "Соседние области не видят схем друг друга. $ref в B не может разрешиться, пока общий предок не зарегистрирует onlyA.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "Схемы ответов: { default: { properties: { msg } }, 200: { properties: { id } } }. Handler отвечает 200 { id: 1, msg: 'a' }. Что отправляется?",
+    "options": [
+      "Только { id: 1 } (точный 200 побеждает default)",
+      "{ msg: 'a' } из default",
+      "Оба поля",
+      "Пусто из-за default"
+    ],
+    "correctIndex": 0,
+    "explanation": "Точные ключи статусов превосходят fallback по умолчанию. Payload 200 разрешается конкретной схемой до поля id.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "Два маршрута разделяют handler, читающий (req as any).routeOptions.config.label, с config { label: 'one' } на /one и { label: 'two' } на /two. GET /two через inject возвращает какую метку?",
+    "options": [
+      "'one'",
+      "'two' из config совпавшего маршрута через request.routeOptions",
+      "undefined",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "routeOptions — это опции совпавшего маршрута, будь то доступ через request или reply. Общий handler поэтому эхом возвращает метку маршрута /two.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "Маршрут определяет preHandler: [first, second], где каждый добавляет своё имя в массив. Глобальный preHandler первым добавляет 'global'. Какой порядок наблюдает запрос?",
+    "options": [
+      "second, first, global",
+      "Только global",
+      "['global', 'first', 'second']",
+      "Порядок параллельного завершения"
+    ],
+    "correctIndex": 2,
+    "explanation": "Контекстные/глобальные preHandler выполняются до массивов уровня маршрута, а элементы массива выполняются последовательно в указанном порядке. Наблюдаемая последовательность поэтому: global, first, second.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "Корень декорирует data=[]. Хук onRegister назначает instance.data = instance.data.slice() для каждого нового контекста. Потомок добавляет 'x' в свою копию. После старта root.data — что?",
+    "options": [
+      "['x']",
+      "Старт падает",
+      "push бросает ошибку",
+      "[]; каждый контекст получил собственную нарезанную копию"
+    ],
+    "correctIndex": 3,
+    "explanation": "Переназначение нарезанной копии в каждом дочернем контексте разрывает мутацию по общей ссылке. Push потомка попадает в его копию, а корневой массив остаётся пустым.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "topics": [
+      "encapsulation",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "exposeHeadRoutes равен true (фабрика). Явный fastify.head('/item', headHandler) также зарегистрирован наряду с GET /item, чей handler бросает при запуске для HEAD. Приходит HEAD /item. Что происходит?",
+    "options": [
+      "Выполняется явный HEAD-handler; сгенерированный близнец его не переопределяет",
+      "Выполняется GET-handler и бросает",
+      "404",
+      "Выполняются оба handler"
+    ],
+    "correctIndex": 0,
+    "explanation": "Явные HEAD-маршруты имеют приоритет над сгенерированными GET-близнецами. Генерация лишь поставляет HEAD-handler там, где таковой не определён.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "routing",
+      "configuration"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "При включённом логгере тест захватывает строки лога для одного inject()-запроса. Какой тип у поля responseTime в строке завершения?",
+    "options": [
+      "Строка вида '3ms'",
+      "Число миллисекунд",
+      "Объект { ms: 3 }",
+      "Отсутствует при использовании inject"
+    ],
+    "correctIndex": 1,
+    "explanation": "Лог завершённого запроса Fastify несёт responseTime как числовое значение в миллисекундах. Сериализаторы могут форматировать его при потреблении, но сырое поле — число.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "Пользовательский парсер для application/x-bad бросает new Error('nope') без statusCode. Активен обработчик ошибок по умолчанию. Приходит совпадающий POST. Что получает клиент?",
+    "options": [
+      "Автоматически 400",
+      "Handler выполняется с пустым телом",
+      "Автоматически 415",
+      "500 через обработчик ошибок по умолчанию"
+    ],
+    "correctIndex": 3,
+    "explanation": "Бросок ошибки без статуса из парсера попадает в обработчик ошибок по умолчанию как 500. Для возврата 4xx нужно прикрепить statusCode к брошенной ошибке.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "Схема ответа 200 объявляет email: { type: 'string', format: 'email' }. Handler возвращает { email: 'not-an-email' }. Что отправляется?",
+    "options": [
+      "Ошибка валидации сериализации 500",
+      "{ email: 'not-an-email' }, потому что сериализация ответа не валидирует семантику формата",
+      "400 клиенту",
+      "Старт уже упал"
+    ],
+    "correctIndex": 1,
+    "explanation": "Исходящая сериализация излучает строку без валидации формата. Проверки формата применяются ко входящей валидации, поэтому невалидный, но строковый email здесь проходит.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "Хук onRegister добавляет opts.prefix ?? '(none)' в массив. Код регистрирует pluginA с { prefix: '/a' }, затем pluginB без опций, затем ждёт ready(). Что в массиве?",
+    "options": [
+      "['/a', '(none)'] в порядке регистрации",
+      "[] потому что inject/ready пропускают onRegister",
+      "['(none)', '/a'] в обратном порядке",
+      "Он бросает из-за отсутствующего префикса"
+    ],
+    "correctIndex": 0,
+    "explanation": "onRegister срабатывает на каждый инкапсулированный контекст с опциями его регистрации. A затем B поэтому записывают '/a', за которым следует отсутствующий префикс.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "plugins"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "Плагин A добавляет preHandler, добавляющий 'A'. Соседний плагин B регистрирует маршрут без хука. Запрос попадает в маршрут B. Какие метки наблюдаются?",
+    "options": [
+      "['A'] от соседа",
+      "[] для этой стадии; хук A ограничен A и потомками",
+      "['A', 'A'] дважды",
+      "Старт падает"
+    ],
+    "correctIndex": 1,
+    "explanation": "Хуки не пересекают границы инкапсуляции соседей. Маршрут B никогда не получает preHandler плагина A.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "encapsulation",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "Плагин защищает настройку условием if (!fastify.hasDecorator('cfg')) fastify.decorate('cfg', { mode: 'x' }). Функция плагина выполняется в двух дочерних контекстах. Что происходит?",
+    "options": [
+      "Второй контекст бросает дублирование",
+      "cfg невидим в потомках",
+      "Оба контекста заканчивают с видимым cfg { mode: 'x' } (защита предотвращает ошибки дублирования там, где унаследовано/существует)",
+      "Старт падает"
+    ],
+    "correctIndex": 2,
+    "explanation": "hasDecorator видит унаследованные декорации, поэтому защита избегает повторной декорации имени, уже присутствующего в цепочке областей. Каждый контекст по-прежнему может читать cfg.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "Схема params написана сокращённо: params: { id: { type: 'integer' } }. GET /users/42 достигает handler, возвращающего { id: req.params.id }. Что отправляется?",
+    "options": [
+      "{ id: '42' }",
+      "{ id: undefined }",
+      "{ id: 'users' }",
+      "{ id: 42 } в виде числа после приведения"
+    ],
+    "correctIndex": 3,
+    "explanation": "Сокращённые схемы params компилируются как полные, включая приведение Ajv. Захваченное '42' становится целым 42 до handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "Логгер включён. Тест захватывает автоматическую строку входящего запроса для GET /missing?x=1. Какие поля по умолчанию включает её объект req?",
+    "options": [
+      "Тело { x: 1 } и все заголовки",
+      "Сводку запроса в стиле { method: 'GET', url: '/missing?x=1', hostname: 'localhost', version: ... }",
+      "Только statusCode",
+      "Стек-трейс"
+    ],
+    "correctIndex": 1,
+    "explanation": "Сериализатор req по умолчанию излучает method, url, hostname, version и связанные поля сводки, а не тела или полные заголовки. Это сохраняет логи по умолчанию компактными и безопасными.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "Пользовательский парсер бросает Object.assign(new Error('bad payload'), { statusCode: 400 }). Приходит совпадающий POST при обработчике ошибок по умолчанию. Что получает клиент?",
+    "options": [
+      "Общий 500",
+      "400 с сообщением 'bad payload'",
+      "Handler выполняется с пустым телом",
+      "Форсированный 415"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ошибки парсера текут в обработчик ошибок, который учитывает statusCode на брошенной ошибке. Прикрепление 400 — это то, как парсер производит клиентскую ошибку вместо 500.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "topics": [
+      "content-type-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "Схема ответа для пользователя имеет вложенный profile.properties { name } только. Handler возвращает { profile: { name: 'Ada', secret: 's' } }. Что отправляется?",
+    "options": [
+      "Профиль с включённым secret",
+      "Пустой профиль",
+      "{ profile: { name: 'Ada' } } с вырезанным вложенным secret",
+      "500"
+    ],
+    "correctIndex": 2,
+    "explanation": "Схемы применяются рекурсивно: вложенные объектные схемы разрешают свои собственные свойства. fast-json-stringify поэтому отбрасывает secret и внутри profile.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "Корень делает addSchema({ $id: 'common', type: 'object', properties: { id: { type: 'string' } } }). Маршрут внука валидирует своё тело через { $ref: 'common#' }. Приходит совпадающее валидное тело. Что происходит?",
+    "options": [
+      "Старт падает из-за отсутствующего $id",
+      "Тело пропускается из валидации",
+      "500",
+      "Валидация проходит по унаследованной корневой схеме, и handler выполняется"
+    ],
+    "correctIndex": 3,
+    "explanation": "Области потомков наследуют схемы предков, поэтому внук разрешает common# в корневую регистрацию. Валидное тело затем проходит в handler.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "shared-schemas",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "В ws-handler: if (socket.readyState === 1) socket.send('x'); Сокет закрыт. Что происходит?",
+    "options": [
+      "Ничего не отправляется, и защищённая отправка не бросает",
+      "send ставится в очередь до переподключения",
+      "Генерируется 404",
+      "Процесс завершается"
+    ],
+    "correctIndex": 0,
+    "explanation": "Защита через readyState OPEN избегает поведения ws бросать при отправке в закрытый сокет. Защищённая ветка просто не отправляет на закрытом сокете.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "Function-handler объявлен как handler(this: FastifyInstance, req, reply) и читает this.db, где FastifyInstance расширен полем db: Db, и плагин декорировал его. Что говорит TypeScript и что выполняется?",
+    "options": [
+      "Ошибка компиляции: this нельзя типизировать",
+      "this.db компилируется как Db и в рантайме является декорированным значением",
+      "this — это запрос",
+      "Db имеет тип any без приведения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Явная аннотация this плюс расширение модуля типизируют декорированный доступ. В рантайме Fastify привязывает function-handler к экземпляру, поэтому this.db — это декорация плагина.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/TypeScript/",
+    "topics": [
+      "typescript",
+      "decorators"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "С установленным провайдером на основе схем один маршрут использует fastify.get<{ Querystring: { q: string } }>('/manual', handler) без схемы маршрута, и handler читает req.query.q. Что происходит?",
+    "options": [
+      "Старт отклоняет смешение generics и провайдеров",
+      "req.query.q — ошибка компиляции",
+      "q типизирован как string из явного generic, и handler выполняется",
+      "Маршрут пропускается"
+    ],
+    "correctIndex": 2,
+    "explanation": "Явные RouteGenerics по-прежнему работают наряду с провайдером. Query этого маршрута типизирован вручную как { q: string } и обслуживается нормально.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Type-Providers/",
+    "topics": [
+      "type-providers",
+      "typescript"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "За HTTPS-терминирующим прокси (без trustProxy) handler возвращает { proto: req.protocol }. Приходит браузерный запрос через прокси. Что возвращается?",
+    "options": [
+      "'https' из X-Forwarded-Proto",
+      "'wss'",
+      "undefined (бросает)",
+      "'http' из внутреннего перехода прокси-к-приложению"
+    ],
+    "correctIndex": 3,
+    "explanation": "Без trustProxy приложение видит обычный HTTP-переход от прокси, поэтому protocol — http. Включение trustProxy — это то, что восстанавливает пересылаемое значение https.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Request/",
+    "topics": [
+      "deployment",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "Корень и дочерний плагин каждый регистрируют onClose, добавляющий 'root'/'child'. Код ждёт await fastify.close(). Какой порядок наблюдается?",
+    "options": [
+      "['child', 'root']",
+      "['root', 'child']",
+      "[] потому что close пропускает хуки",
+      "По алфавиту"
+    ],
+    "correctIndex": 0,
+    "explanation": "Остановка разматывает инкапсуляцию потомок-первым, поэтому очистка потомка выполняется до очистки родителя. Метки поэтому появляются сначала child, затем root.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "graceful-shutdown",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "Enum схемы тела разрешает только role 'user'. Клиент отправляет { role: 'user' }, затем preHandler задаёт request.body.role = 'admin'. Handler возвращает req.body.role. Что отправляется?",
+    "options": [
+      "'user' (мутация откачена)",
+      "'admin'; мутация после валидации не перевалидируется",
+      "400 на мутацию",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "Валидация уже прошла по клиентскому 'user'. Более поздняя мутация preHandler — доверенный код приложения и достигает handler как 'admin'.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "topics": [
+      "lifecycle-hooks",
+      "schemas-and-validation"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "Плагин-счётчик декорирует count = 0 (без fp) и инкрементирует fastify.count в собственной области, когда выполняется его маршрут. Он зарегистрирован на /a и /b; каждый маршрут возвращает count своей области после инкремента. Что происходит при первых попаданиях в каждый?",
+    "options": [
+      "Оба разделяют и возвращают 1 затем 2 в порядке попаданий через мутацию родителя",
+      "Ошибка дублирования при старте",
+      "Каждая область возвращает собственный 1, потому что каждая регистрация — отдельный контекст, затеняющий имя",
+      "Оба возвращают undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Переназначение/инкремент декорированного примитива в каждой инкапсулированной копии затеняет локально, а не мутирует примитив родителя. Каждая префиксная копия поэтому считает независимо.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "plugins",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "Корень декорирует fastify.shared = 'from-root'. В дочернем handler код делает fastify.getDecorator('shared'). Что возвращается?",
+    "options": [
+      "undefined",
+      "Ошибка старта",
+      "Разрешаются только дочерние декорации",
+      "'from-root' по цепочке инкапсуляции"
+    ],
+    "correctIndex": 3,
+    "explanation": "getDecorator обходит унаследованные области, поэтому дочерний код читает декорацию предка. Обратное (родитель читает только дочерние имена) возвращает undefined.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Decorators/",
+    "topics": [
+      "decorators",
+      "encapsulation"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "setErrorHandler((error, req, reply) => reply.code(500).send({ id: req.params.id, failed: true })). Handler маршрута /thing/:id бросает. Приходит GET /thing/7. Что отправляется?",
+    "options": [
+      "{ id: '7', failed: true } с 500",
+      "{ id: undefined, failed: true }",
+      "Только конверт по умолчанию",
+      "404"
+    ],
+    "correctIndex": 0,
+    "explanation": "Обработчики ошибок получают текущий запрос, включая совпавшие params. Handler поэтому может эхом вернуть id '7' в своём пользовательском payload 500.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Errors/",
+    "topics": [
+      "error-handling",
+      "request-reply"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "inject({ method: 'POST', url: '/len', headers: { 'content-type': 'application/octet-stream' }, payload: Buffer.from([1, 2, 3]) }) попадает в handler, возвращающий { len: req.body.length }. Что отправляется?",
+    "options": [
+      "415, потому что inject не может отправлять буферы",
+      "{ len: 3 } с сырыми байтами в качестве тела",
+      "{ len: 0 }",
+      "{ len: 11 } из строкового Buffer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Buffer-payload с заголовком octet-stream достигает обработки буфера по умолчанию как сырые байты. Handler поэтому видит тело из 3 байт.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "topics": [
+      "testing-inject",
+      "content-type-parsers"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "В обработчике ws-сообщений код пытается socket.send('reply') в try/catch после отключения клиента, логируя пойманные ошибки. Что логируется?",
+    "options": [
+      "Ничего; send молча успешен",
+      "Fastify 404",
+      "send бросает 'WebSocket is not open', и catch это логирует",
+      "Pong-кадр"
+    ],
+    "correctIndex": 2,
+    "explanation": "ws бросает при отправке на неоткрытый сокет без callback. try/catch поэтому наблюдает эту ошибку вместо успешной отправки.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "Async-плагин бросает при загрузке регистрации. Код старта делает await fastify.ready() внутри try/catch. Что наблюдает catch?",
+    "options": [
+      "Он никогда не выполняется; ready разрешается",
+      "Объект ответа 500",
+      "Ошибку первого запроса",
+      "Брошенную плагином ошибку как отклонение ready()"
+    ],
+    "correctIndex": 3,
+    "explanation": "ready() отклоняется при ошибках старта, включая выбросы async-плагинов. Блоки catch старта — место, где такие неудачи логируются и превращаются в выход процесса.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Plugins/",
+    "topics": [
+      "async-handlers",
+      "plugins"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "Схемы ответов определяют только 200: { properties: { id } } (без default). Handler отвечает 201 { id: 1, secret: 's' }. Что отправляется?",
+    "options": [
+      "{ id: 1, secret: 's' }, потому что ни одна схема не соответствует 201, поэтому Fastify откатывается к обычной JSON-сериализации",
+      "Только { id: 1 } по схеме 200",
+      "Ошибка сериализации 500",
+      "Пустое тело"
+    ],
+    "correctIndex": 0,
+    "explanation": "Без совпадающей схемы статуса (и без default) Fastify использует JSON.stringify на payload. Разрешение по схеме применяется только когда выбрана схема ответа.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "serialization",
+      "configuration"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "preHandler читает request.routeOptions.config.audit и логирует его. Совпавший маршрут имеет config: { audit: true }, а также глобальный хук логирует audit false. Для запроса к этому маршруту что видит preHandler?",
+    "options": [
+      "false из глобального config",
+      "true из конфига совпавшего маршрута",
+      "undefined, потому что config только для reply",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "routeOptions.config отражает совпавший маршрут, доступный как через request, так и через reply. preHandler поэтому видит audit: true этого маршрута.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "request-reply",
+      "lifecycle-hooks"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "process.env.PORT равен 'not-a-number'. Старт делает const port = Number(process.env.PORT); await fastify.listen({ port }). Каков итог?",
+    "options": [
+      "Fastify молча откатывается к 3000",
+      "Он случайно слушает порт 0",
+      "Старт падает (недопустимый порт NaN) вместо привязки пригодного порта",
+      "3000 используется из значения схемы по умолчанию"
+    ],
+    "correctIndex": 2,
+    "explanation": "Number('not-a-number') — это NaN, недопустимый порт listen, поэтому старт ошибается. Валидация PORT при старте превращает это в понятную ошибку неверной конфигурации.",
+    "docUrl": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "Схема params (сокращённая) объявляет id integer. Приходит GET /users/007, и handler возвращает { id: req.params.id }. Что отправляется?",
+    "options": [
+      "{ id: '007' }",
+      "{ id: '7' } строкой без ведущих нулей",
+      "Неудача паттерна 404",
+      "{ id: 7 } в виде числа"
+    ],
+    "correctIndex": 3,
+    "explanation": "Приведение парсит '007' как целое 7 до handler. JSON-сериализация затем излучает число 7, отбрасывая ведущие нули.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "topics": [
+      "schemas-and-validation",
+      "routing"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "Ws-handler делает socket.ping('hb') и логирует данные каждого события 'pong'. Стандартный ws-клиент автоматически отвечает pong. Что логируется?",
+    "options": [
+      "'hb' из payload pong",
+      "Ничего; события pong не несут данных",
+      "HTTP статус-код",
+      "IP клиента"
+    ],
+    "correctIndex": 0,
+    "explanation": "Payload ping в ws эхом возвращаются в pong-кадрах. Логирование данных pong поэтому показывает payload heartbeat 'hb', отправленный сервером.",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Routes/",
+    "topics": [
+      "websockets"
     ]
   }
 ];

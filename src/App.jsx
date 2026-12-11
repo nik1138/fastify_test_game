@@ -20,6 +20,8 @@ import {
 import { readStoredValue, STORAGE_KEYS, writeStoredValue } from './storage.js';
 import { EndlessSession, buildRound, timeLimitFor } from './game/engine.js';
 import Celebration, { CELEBRATION_EFFECTS } from './components/Celebration.jsx';
+import InlineText from './components/InlineText.jsx';
+import QuestionText from './components/QuestionText.jsx';
 import GameMenu from './components/GameMenu.jsx';
 import HappyOwl from './components/HappyOwl.jsx';
 import LanguagePicker from './components/LanguagePicker.jsx';
@@ -744,7 +746,7 @@ export default function App() {
               </p>
             </div>
 
-            <h1 id="question-text" className="question-text" tabIndex={-1}>{current.question}</h1>
+            <QuestionText text={current.question} codeLabel={tr.codeLabel} variant="main" />
 
             <fieldset className="answers" disabled={phase === 'feedback'} aria-describedby="keyboard-hint">
               <legend className="sr-only">{tr.answerLegend}</legend>
@@ -763,7 +765,7 @@ export default function App() {
                     aria-keyshortcuts={`${i + 1} ${ANSWER_KEYS[i]}`}
                   >
                     <span className="key" aria-hidden="true">[{ANSWER_KEYS[i]}]</span>
-                    <span className="answer-text">{option}</span>
+                    <span className="answer-text"><InlineText text={option} /></span>
                   </button>
                 );
               })}
@@ -790,10 +792,10 @@ export default function App() {
                 </h2>
                 {!isCorrectAnswer && (
                   <p className="correct-answer">
-                    {format(tr.reviewCorrect, { answer: current.options[current.correctIndex] })}
+                    <InlineText text={format(tr.reviewCorrect, { answer: current.options[current.correctIndex] })} />
                   </p>
                 )}
-                <p className="feedback-text">{current.explanation}</p>
+                <p className="feedback-text"><InlineText text={current.explanation} /></p>
                 {masteryNote && (
                   <p className="mastery-note">
                     {masteryNote.retry
@@ -897,13 +899,13 @@ export default function App() {
                               .join(' · ')}
                           </span>
                         </p>
-                        <h3 className="review-q">{item.question}</h3>
+                        <QuestionText text={item.question} codeLabel={tr.codeLabel} variant="review" />
                         <p className="review-meta">
-                          <span className="review-answer">{format(tr.reviewCorrect, { answer: item.correctAnswer })}</span>
+                          <span className="review-answer"><InlineText text={format(tr.reviewCorrect, { answer: item.correctAnswer })} /></span>
                           <br />
-                          {format(tr.reviewYourAnswer, { answer: item.yourAnswer })}
+                          <InlineText text={format(tr.reviewYourAnswer, { answer: item.yourAnswer })} />
                           <br />
-                          <span className="review-explanation">{item.explanation}</span>
+                          <span className="review-explanation"><InlineText text={item.explanation} /></span>
                         </p>
                         {docLinksFor(item).length > 0 && (
                           <p className="doc-link review-doc">

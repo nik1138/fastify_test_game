@@ -36,6 +36,7 @@ export const ru = {
     "Осталось {lives} жизней"
   ],
   "questionLabel": "Вопрос",
+  "codeLabel": "Код",
   "questionOf": "Вопрос {current} из {total}",
   "questionModeLabel": "Тип вопросов",
   "questionModeOption": "{label} ({count})",

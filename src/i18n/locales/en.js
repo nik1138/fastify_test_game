@@ -40,6 +40,7 @@ export const en = {
 
   livesLeftAria: ['{lives} life left', '{lives} lives left'],
   questionLabel: 'Question',
+  codeLabel: 'Code',
   questionOf: 'Question {current} of {total}',
   questionModeLabel: 'Question type',
   questionModeOption: '{label} ({count})',

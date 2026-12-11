@@ -87,7 +87,7 @@
     "slug": "content-type-parsers",
     "label": "Content-Type Parsers",
     "group": "Core",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Content-Type-Parser/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
     "labels": {
       "en": "Content-Type Parsers",
       "fr": "Analyseurs Content-Type",
@@ -135,7 +135,7 @@
     "slug": "configuration",
     "label": "Configuration",
     "group": "Structure",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "labels": {
       "en": "Configuration",
       "fr": "Configuration",
@@ -231,7 +231,7 @@
     "slug": "graceful-shutdown",
     "label": "Graceful Shutdown",
     "group": "Operations",
-    "docUrl": "https://fastify.dev/docs/latest/Reference/Factory/",
+    "docUrl": "https://fastify.dev/docs/latest/Reference/Server/",
     "labels": {
       "en": "Graceful Shutdown",
       "fr": "Arrêt propre",
