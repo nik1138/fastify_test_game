@@ -525,6 +525,7 @@ fieldset {
 
 .mode-picker,
 .topic-picker,
+.timer-picker,
 .game-mode-picker {
   margin: 0 0 16px;
   border: 1px solid var(--border);
@@ -540,6 +541,7 @@ fieldset {
 
 .mode-picker > label,
 .topic-picker-summary,
+.timer-picker legend,
 .game-mode-picker legend {
   font-size: 0.78rem;
   font-weight: 800;
@@ -547,7 +549,8 @@ fieldset {
   text-transform: uppercase;
 }
 
-.game-mode-picker legend {
+.game-mode-picker legend,
+.timer-picker legend {
   padding: 0 6px;
 }
 
@@ -617,7 +620,8 @@ fieldset {
   border-left: 1px solid var(--border-soft);
 }
 
-.game-mode-option {
+.game-mode-option,
+.timer-option {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -632,11 +636,13 @@ fieldset {
   cursor: pointer;
 }
 
-.game-mode-option:hover {
+.game-mode-option:hover,
+.timer-option:hover {
   border-color: var(--accent);
 }
 
-.game-mode-option:has(input:checked) {
+.game-mode-option:has(input:checked),
+.timer-option:has(input:checked) {
   border-color: var(--accent);
   background: var(--accent-soft);
   box-shadow: inset 3px 0 0 var(--accent);
@@ -654,7 +660,8 @@ fieldset {
   overflow-wrap: anywhere;
 }
 
-.game-mode-option input {
+.game-mode-option input,
+.timer-option input {
   flex: 0 0 auto;
   width: 17px;
   height: 17px;
@@ -667,6 +674,25 @@ fieldset {
   color: var(--text-muted);
   font-size: 0.75rem;
   line-height: 1.45;
+}
+
+.timer-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.timer-option {
+  justify-content: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 440px) {
+  .timer-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 440px) {
@@ -784,6 +810,14 @@ select:hover {
   margin-top: 10px;
   color: var(--wrong-text);
   font-weight: 700;
+}
+
+.questions-load-error {
+  margin: 0 0 16px;
+}
+
+.questions-load-error .filter-empty {
+  margin-top: 0;
 }
 
 /* ---------- Rule summary ---------- */
@@ -1661,7 +1695,7 @@ dialog.game-menu .menu-actions {
   }
 }
 
-/* Phones. */
+/* Phones (≤640px): layout, header, controls and panel rhythm in one place. */
 @media (max-width: 640px) {
   #root {
     padding-top: max(8px, env(safe-area-inset-top));
@@ -1678,16 +1712,12 @@ dialog.game-menu .menu-actions {
     height: 30px;
   }
 
-  .brand-name {
-    font-size: 0.82rem;
-  }
-
   .theme-toggle,
   .menu-toggle,
   .language-select {
-    min-height: 44px;
+    min-height: 40px;
     padding: 7px 9px;
-    font-size: 0.74rem;
+    font-size: var(--font-size-label);
   }
 
   .language-picker-toggle {
@@ -1700,11 +1730,11 @@ dialog.game-menu .menu-actions {
   }
 
   .lead {
-    font-size: 0.9rem;
+    font-size: var(--font-size-sm);
   }
 
   .hud-item {
-    font-size: 0.78rem;
+    font-size: var(--font-size-xs);
   }
 
   .question-text {
@@ -1720,7 +1750,7 @@ dialog.game-menu .menu-actions {
   .primary-button,
   .secondary-button {
     padding: 10px 12px;
-    font-size: 0.86rem;
+    font-size: var(--font-size-sm);
   }
 
   dialog.game-menu {
@@ -1728,10 +1758,8 @@ dialog.game-menu .menu-actions {
     padding: 16px 12px;
     box-shadow: 4px 4px 0 var(--shadow);
   }
-}
 
-/* Phones: one header row — owl at the left, compact controls at the right. */
-@media (max-width: 640px) {
+  /* Header: one row — owl at the left, compact controls at the right. */
   .app-header {
     flex-wrap: nowrap;
     justify-content: flex-start;
@@ -1767,7 +1795,7 @@ dialog.game-menu .menu-actions {
   }
 
   .menu-toggle > span {
-    font-size: 1rem;
+    font-size: 0.875rem;
     line-height: 1;
   }
 
@@ -1780,10 +1808,18 @@ dialog.game-menu .menu-actions {
   .github-link {
     flex: 0 0 auto;
     width: 40px;
-    height: 40px;
-    min-height: 40px;
     padding: 7px;
     justify-content: center;
+  }
+
+  .github-link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .language-flag {
+    width: 20px;
+    height: 15px;
   }
 
   .language-picker-toggle {
@@ -1793,10 +1829,8 @@ dialog.game-menu .menu-actions {
   .language-picker-label {
     display: none;
   }
-}
 
-/* Phones: compact controls — theme becomes an icon, picker flag-only on narrow screens. */
-@media (max-width: 640px) {
+  /* Theme becomes an icon (picker label already hidden in the header rules above). */
   button.theme-toggle[aria-pressed] {
     font-size: 0;
     gap: 0;
@@ -1804,25 +1838,15 @@ dialog.game-menu .menu-actions {
 
   button.theme-toggle[aria-pressed='true']::before {
     content: '☀️';
-    font-size: 1rem;
+    font-size: 0.875rem;
     line-height: 1;
   }
 
   button.theme-toggle[aria-pressed='false']::before {
     content: '🌙';
-    font-size: 1rem;
+    font-size: 0.875rem;
     line-height: 1;
   }
-}
-
-@media (max-width: 480px) {
-  .language-picker-label {
-    display: none;
-  }
-}
-
-/* Phones: compact, even spacing — same style, tighter rhythm. */
-@media (max-width: 640px) {
   .card {
     padding: 14px 12px;
   }
@@ -1867,11 +1891,15 @@ dialog.game-menu .menu-actions {
   }
 
   .rule-icon {
-    font-size: 1.1rem;
+    font-size: var(--font-size-md);
   }
 
   .rule-value {
-    font-size: 1rem;
+    font-size: var(--font-size-base);
+  }
+
+  .topic-options {
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
   }
 
   .topic-option {
@@ -1895,10 +1923,43 @@ dialog.game-menu .menu-actions {
     min-height: 52px;
     padding: 12px 14px;
   }
+  /* Feedback, timer and results panels: tighter rhythm on phones. */
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+  }
+
+  .timer {
+    margin-bottom: 8px;
+  }
+
+  .stats {
+    margin-bottom: 12px;
+  }
+
+  .review {
+    margin-top: 16px;
+  }
+
+  .review-item {
+    padding: 8px 10px;
+  }
 }
 
 /* Narrow phones (320px and similar). */
 @media (max-width: 380px) {
+  /* Slightly smaller code so more of each line fits without scrolling;
+     prompt/answer sizes keep their readability floors. */
+  :root {
+    --font-size-code: 0.85rem;
+  }
+
+  /* No room for every header control alongside the menu button while
+     playing; the GitHub icon yields to the labelled catalogue link. */
+  .github-link {
+    display: none;
+  }
+
   .language-picker-toggle {
     max-width: 150px;
   }
@@ -2015,17 +2076,35 @@ dialog.game-menu .menu-actions {
   .language-option,
   .primary-button,
   .secondary-button,
-  .theme-toggle,
-  .menu-toggle,
   .topic-picker-summary,
   .topic-option {
     min-height: var(--touch-target);
+  }
+
+  /* Header controls stay a little smaller than full touch targets. */
+  .theme-toggle,
+  .menu-toggle,
+  .language-select {
+    min-height: 44px;
   }
 
   .answer-button:hover:not(:disabled),
   .primary-button:hover:not(:disabled),
   .secondary-button:hover:not(:disabled) {
     transform: none;
+  }
+}
+
+/* Narrow touch screens: header stays 40px. Must stay after the touch block above to win on ≤640px. */
+@media ((hover: none) and (max-width: 640px)), ((pointer: coarse) and (max-width: 640px)) {
+  .theme-toggle,
+  .menu-toggle,
+  .language-select {
+    min-height: 40px;
+  }
+
+  .kbd-hint {
+    display: none;
   }
 }
 

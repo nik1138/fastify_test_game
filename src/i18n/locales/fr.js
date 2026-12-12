@@ -30,6 +30,9 @@ export const fr = {
   "gameModeEndless": "Sans fin",
   "gameModeStandardHelp": "20 questions · 3 vies",
   "gameModeEndlessHelp": "Sans vies · les questions ratées reviennent jusqu’à 3 bonnes réponses d’affilée",
+  "timerLabel": "Minuteur par question",
+  "questionsLoadError": "Les questions n’ont pas pu être chargées. Vérifiez votre connexion, puis réessayez.",
+  "retryButton": "↻ Réessayer",
   "livesLeftAria": [
     "{lives} vie restante",
     "{lives} vies restantes"

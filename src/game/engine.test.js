@@ -3,9 +3,11 @@ import test from 'node:test';
 import {
   EndlessSession,
   buildRound,
+  normalizeTimerOption,
   prepareQuestion,
   shuffle,
   timeLimitFor,
+  timeMultiplierFor,
 } from './engine.js';
 
 function seeded(seed) {
@@ -41,6 +43,19 @@ test('prepareQuestion keeps the correct answer attached to its option', () => {
   }
 });
 
+test('prepareQuestion preserves a markdown question with a fenced snippet', () => {
+  const question = {
+    id: 1030,
+    question:
+      'What does this print?\n\n```\nconst limit = 3;\ntry {\n  limit = 4;\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(limit);\n```',
+    options: ['TypeError then 3', 'TypeError then 4', 'SyntaxError then 4', 'no output'],
+    correctIndex: 0,
+    explanation: 'Because.',
+  };
+  const prepared = prepareQuestion(question, seeded(5));
+  assert.equal(prepared.question, question.question);
+});
+
 test('buildRound draws the requested size and prepares answers', () => {
   const questions = makeQuestions(50);
   const round = buildRound(questions, 20, seeded(3));
@@ -50,6 +65,54 @@ test('buildRound draws the requested size and prepares answers', () => {
     const source = questions.find((item) => item.id === question.id);
     assert.equal(question.options[question.correctIndex], source.options[source.correctIndex]);
   }
+});
+
+test('normalizeTimerOption accepts offered choices (incl. stored strings)', () => {
+  const options = [15, 20, 30, 60];
+  for (const choice of options) {
+    assert.equal(normalizeTimerOption(choice, options, 15), choice);
+    assert.equal(normalizeTimerOption(String(choice), options, 15), choice);
+  }
+});
+
+test('normalizeTimerOption falls back for missing or unoffered values', () => {
+  const options = [15, 20, 30, 60];
+  for (const invalid of [null, undefined, '', 'abc', 10, 45, 0, -20, Number.NaN]) {
+    assert.equal(normalizeTimerOption(invalid, options, 15), 15);
+  }
+});
+
+test('timeMultiplierFor scales practical and code questions by default', () => {
+  assert.equal(timeMultiplierFor({ type: 'theoretical', question: 'Concept?' }), 1);
+  assert.equal(timeMultiplierFor({ type: 'practical', question: 'What prints?' }), 1.5);
+  assert.equal(timeMultiplierFor({ type: 'practical', question: '```\n1\n```' }), 1.5);
+  assert.equal(timeMultiplierFor({ type: 'theoretical', question: '```\n1\n```' }), 1.5);
+  assert.equal(timeMultiplierFor({}), 1);
+  assert.equal(timeMultiplierFor(undefined), 1);
+  assert.equal(timeMultiplierFor(null), 1);
+});
+
+test('timeMultiplierFor prefers an explicit multiplier over the heuristic', () => {
+  assert.equal(timeMultiplierFor({ id: 1, type: 'practical', timeMultiplier: 2 }), 2);
+  assert.equal(timeMultiplierFor({ id: 1, type: 'theoretical', timeMultiplier: '1.25' }), 1.25);
+  assert.equal(timeMultiplierFor({ id: 1, timeMultiplier: 0.5 }), 0.5);
+});
+
+test('timeMultiplierFor throws on an explicitly present but invalid multiplier', () => {
+  for (const invalid of [0, -1.5, 'abc', null, Number.NaN, Number.POSITIVE_INFINITY, {}]) {
+    assert.throws(
+      () => timeMultiplierFor({ id: 9, timeMultiplier: invalid }),
+      /Invalid timeMultiplier for question 9/,
+      `expected a throw for ${JSON.stringify(invalid) ?? String(invalid)}`,
+    );
+  }
+});
+
+test('timeLimitFor scales the chosen base by the multiplier', () => {
+  assert.equal(timeLimitFor({ type: 'theoretical', question: 'Concept?' }, 20), 20);
+  assert.equal(timeLimitFor({ type: 'practical', question: 'What prints?' }, 20), 30);
+  assert.equal(timeLimitFor({ type: 'practical', question: '```\n1\n```' }, 15), 22.5);
+  assert.equal(timeLimitFor({ timeMultiplier: 2.5 }, 20), 50);
 });
 
 test('timeLimitFor prefers a per-question limit and falls back safely', () => {
@@ -63,6 +126,11 @@ test('timeLimitFor prefers a per-question limit and falls back safely', () => {
 test('timeLimitFor ignores the removed legacy `seconds` field', () => {
   assert.equal(timeLimitFor({ seconds: 8 }, 15), 15);
   assert.equal(timeLimitFor({ id: 1, seconds: 8 }, 15), 15);
+});
+
+test('timeLimitFor: an absolute timeLimit beats the multiplier', () => {
+  assert.equal(timeLimitFor({ type: 'practical', timeMultiplier: 3, timeLimit: 25 }, 20), 25);
+  assert.equal(timeLimitFor({ timeMultiplier: 3, timeLimit: '45' }, 20), 45);
 });
 
 test('timeLimitFor throws on an explicitly present but invalid timeLimit', () => {

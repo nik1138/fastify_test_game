@@ -16,7 +16,7 @@ content contract below.
   `node --test` (`npm test`).
 - Question-type filter (mixed / theoretical / practical) and a collapsible
   topic filter driven by `topics.json` (any-match, collapsed on first render).
-- Per-question timer, lives, feedback with an explanation and a docs link,
+- Configurable per-question timer (15s/20s/30s/60s; practical/code questions ×1.5), lives, feedback with an explanation and a docs link,
   mistakes review, results summary.
 - Dark / light theme with no flash on first paint, keyboard shortcuts
   (`1-4` / `A-D`, `Enter`, `Escape`), pause menu, reduced-motion support.
@@ -41,9 +41,11 @@ content contract below.
   slugs from `topics.json`.
 - Question ids are unique. If you translate the bank, keep ids, option order
   and `correctIndex` identical across languages - translate text only.
-- `GAME_CONFIG` in `src/data/questions.js` controls seconds per question, max
-  lives, questions per round, the Endless retry gap and the mastery target. A
-  question may override the timer with its own `timeLimit`.
+- `GAME_CONFIG` in `src/data/questions.js` controls the default (15s) and
+  selectable base timer (`TIMER_OPTIONS`: 15/20/30/60s), max lives, questions
+  per round, the Endless retry gap and the mastery target. Practical/code
+  questions get 1.5× the base; a question may override with its own
+  `timeMultiplier`, or an absolute `timeLimit` that beats the multiplier.
 - Locale files must keep the same keys as `src/i18n/locales/en.js`.
 
 ## Run locally

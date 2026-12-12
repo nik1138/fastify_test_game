@@ -30,6 +30,9 @@ export const ru = {
   "gameModeEndless": "Бесконечный",
   "gameModeStandardHelp": "20 вопросов · 3 жизни",
   "gameModeEndlessHelp": "Без жизней · пропущенные вопросы возвращаются до 3 верных ответов подряд",
+  "timerLabel": "Таймер на вопрос",
+  "questionsLoadError": "Не удалось загрузить вопросы. Проверьте соединение и попробуйте ещё раз.",
+  "retryButton": "↻ Повторить",
   "livesLeftAria": [
     "Осталась {lives} жизнь",
     "Осталось {lives} жизни",

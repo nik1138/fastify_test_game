@@ -1,10 +1,14 @@
 // Shared game rules — identical for every language.
-// Questions themselves now live in src/i18n/questions/en.js,
-// selected via src/i18n/index.js.
+// Questions themselves now live in src/i18n/questions/<code>.js
+// (en, fr, zh, ru), selected via src/i18n/index.js.
 export const GAME_MODES = ['standard', 'endless'];
 
+// Seconds-per-question choices offered on the start screen. The first entry
+// is the default for a first visit; the player's choice is remembered.
+export const TIMER_OPTIONS = [15, 20, 30, 60];
+
 export const GAME_CONFIG = {
-  secondsPerQuestion: 15,
+  secondsPerQuestion: TIMER_OPTIONS[0],
   maxLives: 3,
   // Standard mode draws this many questions from the filtered bank.
   questionsPerRound: 20,

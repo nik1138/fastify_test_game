@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   questionMode: 'fastify-test-game-question-mode',
   questionTopics: 'fastify-test-game-question-topics',
   gameMode: 'fastify-test-game-game-mode',
+  timer: 'fastify-test-game-timer',
 };
 
 export function readStoredValue(key) {

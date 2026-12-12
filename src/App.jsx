@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { GAME_CONFIG, GAME_MODES } from './data/questions';
+import { GAME_CONFIG, GAME_MODES, TIMER_OPTIONS } from './data/questions';
 import {
   QUESTION_MODES,
   QUESTION_TOPICS,
@@ -18,7 +18,7 @@ import {
   plural,
 } from './i18n/index.js';
 import { readStoredValue, STORAGE_KEYS, writeStoredValue } from './storage.js';
-import { EndlessSession, buildRound, timeLimitFor } from './game/engine.js';
+import { EndlessSession, buildRound, normalizeTimerOption, timeLimitFor } from './game/engine.js';
 import Celebration, { CELEBRATION_EFFECTS } from './components/Celebration.jsx';
 import InlineText from './components/InlineText.jsx';
 import QuestionText from './components/QuestionText.jsx';
@@ -32,8 +32,6 @@ const QUESTION_MODE_LABEL_KEYS = {
   theoretical: 'modeTheoretical',
   practical: 'modePractical',
 };
-const FULL_TIME = GAME_CONFIG.secondsPerQuestion;
-
 function getInitialTheme() {
   const stored = readStoredValue(STORAGE_KEYS.theme);
   if (stored === 'dark' || stored === 'light') return stored;
@@ -64,6 +62,14 @@ function getInitialGameMode() {
   return GAME_MODES.includes(saved) ? saved : 'standard';
 }
 
+function getInitialTimer() {
+  return normalizeTimerOption(
+    readStoredValue(STORAGE_KEYS.timer),
+    TIMER_OPTIONS,
+    GAME_CONFIG.secondsPerQuestion,
+  );
+}
+
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [language, setLanguage] = useState(() =>
@@ -74,11 +80,12 @@ export default function App() {
   const [questionMode, setQuestionMode] = useState(getInitialQuestionMode);
   const [questionTopics, setQuestionTopics] = useState(getInitialQuestionTopics);
   const [gameMode, setGameMode] = useState(getInitialGameMode);
+  const [timerSeconds, setTimerSeconds] = useState(getInitialTimer);
   const [round, setRound] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [phase, setPhase] = useState('question'); // question | feedback
   const [selectedIndex, setSelectedIndex] = useState(null);
-  const [timeLeft, setTimeLeft] = useState(FULL_TIME);
+  const [timeLeft, setTimeLeft] = useState(GAME_CONFIG.secondsPerQuestion);
   const [lives, setLives] = useState(GAME_CONFIG.maxLives);
   const [correctCount, setCorrectCount] = useState(0);
   const [answeredCount, setAnsweredCount] = useState(0);
@@ -89,8 +96,9 @@ export default function App() {
   const [roundSerial, setRoundSerial] = useState(0);
   const [questions, setQuestions] = useState([]); // Loaded bank for `language`.
   const [questionsLoading, setQuestionsLoading] = useState(true);
+  const [questionsLoadFailed, setQuestionsLoadFailed] = useState(false);
   const timerRef = useRef(null);
-  const timeLeftRef = useRef(FULL_TIME);
+  const timeLeftRef = useRef(GAME_CONFIG.secondsPerQuestion);
   const pendingFocusRef = useRef(null);
   const menuButtonRef = useRef(null);
   const celebrationTimerRef = useRef(null);
@@ -111,7 +119,7 @@ export default function App() {
   const current = gameMode === 'endless' ? round[0] : round[currentIndex];
   const isLastQuestion = gameMode !== 'endless' && currentIndex === round.length - 1;
   const isCorrectAnswer = selectedIndex === current?.correctIndex;
-  const currentTimeLimit = timeLimitFor(current, FULL_TIME);
+  const currentTimeLimit = timeLimitFor(current, timerSeconds);
 
   // Focus is requested by handlers and applied after the next commit, once the
   // target element actually exists in the DOM.
@@ -128,10 +136,15 @@ export default function App() {
 
   // Load the question bank for the current language. Out-of-order responses
   // are ignored, and the previous list is dropped so a round can never start
-  // from stale or empty questions.
+  // from stale or empty questions. A failed load (e.g. the language chunk is
+  // unreachable from a stale tab) is reported as its own error with Retry —
+  // never as an empty filter result. Retry reloads the page: browsers cache
+  // a failed module load for the page's lifetime, so re-importing the same
+  // chunk in-page would fail again without ever touching the network.
   useEffect(() => {
     let cancelled = false;
     setQuestionsLoading(true);
+    setQuestionsLoadFailed(false);
     setQuestions([]);
 
     loadQuestions(language)
@@ -144,6 +157,7 @@ export default function App() {
         if (cancelled) return;
         setQuestions([]);
         setQuestionsLoading(false);
+        setQuestionsLoadFailed(true);
       });
 
     return () => {
@@ -175,6 +189,10 @@ export default function App() {
     writeStoredValue(STORAGE_KEYS.gameMode, gameMode);
   }, [gameMode]);
 
+  useEffect(() => {
+    writeStoredValue(STORAGE_KEYS.timer, String(timerSeconds));
+  }, [timerSeconds]);
+
   const resetProgress = useCallback(() => {
     setScreen('start');
     setMenuOpen(false);
@@ -182,7 +200,7 @@ export default function App() {
     setCurrentIndex(0);
     setPhase('question');
     setSelectedIndex(null);
-    setTimeLeft(FULL_TIME);
+    setTimeLeft(timerSeconds);
     setLives(GAME_CONFIG.maxLives);
     setCorrectCount(0);
     setAnsweredCount(0);
@@ -192,7 +210,7 @@ export default function App() {
     setCelebration(null);
     endlessRef.current = null;
     window.clearTimeout(celebrationTimerRef.current);
-  }, []);
+  }, [timerSeconds]);
 
   function triggerCelebration(forcedEffect) {
     const effect =
@@ -219,17 +237,17 @@ export default function App() {
       const first = session.next();
       setRound([first]);
       setCurrentIndex(0);
-      setTimeLeft(timeLimitFor(first, FULL_TIME));
+      setTimeLeft(timeLimitFor(first, timerSeconds));
     } else {
       const built = buildRound(selectedQuestions, GAME_CONFIG.questionsPerRound);
       setRound(built);
       setCurrentIndex(0);
-      setTimeLeft(timeLimitFor(built[0], FULL_TIME));
+      setTimeLeft(timeLimitFor(built[0], timerSeconds));
     }
     setScreen('playing');
     setMenuOpen(false);
     focusAfterRender('question-text');
-  }, [questions, questionsLoading, questionMode, questionTopics, gameMode, resetProgress, focusAfterRender]);
+  }, [questions, questionsLoading, questionMode, questionTopics, gameMode, timerSeconds, resetProgress, focusAfterRender]);
 
   const resumeGame = useCallback(() => {
     if (round.length === 0) return;
@@ -260,6 +278,13 @@ export default function App() {
     if (mode === gameMode) return;
     setGameMode(mode);
     // A pending round belongs to the old mode and its rules.
+    if (round.length > 0) resetProgress();
+  }
+
+  function handleTimerChange(seconds) {
+    if (seconds === timerSeconds) return;
+    setTimerSeconds(seconds);
+    // A pending round was dealt with the old per-question limit.
     if (round.length > 0) resetProgress();
   }
 
@@ -360,7 +385,7 @@ export default function App() {
       setPhase('question');
       setSelectedIndex(null);
       setMasteryNote(null);
-      setTimeLeft(timeLimitFor(next, FULL_TIME));
+      setTimeLeft(timeLimitFor(next, timerSeconds));
       focusAfterRender('question-text');
       return;
     }
@@ -373,9 +398,9 @@ export default function App() {
     setCurrentIndex((index) => index + 1);
     setPhase('question');
     setSelectedIndex(null);
-    setTimeLeft(timeLimitFor(next, FULL_TIME));
+    setTimeLeft(timeLimitFor(next, timerSeconds));
     focusAfterRender('question-text');
-  }, [screen, phase, menuOpen, gameMode, lives, isLastQuestion, round, currentIndex, finishGame, focusAfterRender]);
+  }, [screen, phase, menuOpen, gameMode, lives, isLastQuestion, round, currentIndex, timerSeconds, finishGame, focusAfterRender]);
 
   // Mirror the committed remaining time so the countdown effect can read the
   // value it must resume from without re-running on every tick.
@@ -564,6 +589,24 @@ export default function App() {
               </div>
             </fieldset>
 
+            <fieldset className="timer-picker">
+              <legend>{tr.timerLabel}</legend>
+              <div className="timer-options">
+                {TIMER_OPTIONS.map((seconds) => (
+                  <label className="timer-option" key={seconds}>
+                    <input
+                      type="radio"
+                      name="timer"
+                      value={seconds}
+                      checked={timerSeconds === seconds}
+                      onChange={() => handleTimerChange(seconds)}
+                    />
+                    <span>{format(tr.secondsShort, { seconds })}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
             <div className="mode-picker">
               <label htmlFor="question-mode">{tr.questionModeLabel}</label>
               <select
@@ -623,12 +666,26 @@ export default function App() {
                 {questionsLoading ? (
                   <p className="mode-help filter-empty" role="status">{tr.loadingQuestions}</p>
                 ) : (
+                  !questionsLoadFailed &&
                   availableQuestions.length === 0 && (
                     <p className="mode-help filter-empty" role="status">{tr.noQuestionsForFilter}</p>
                   )
                 )}
               </fieldset>
             </details>
+
+            {questionsLoadFailed && (
+              <div className="questions-load-error" role="alert">
+                <p className="mode-help filter-empty">{tr.questionsLoadError}</p>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => window.location.reload()}
+                >
+                  {tr.retryButton}
+                </button>
+              </div>
+            )}
 
             <ul className="rules">
               <li className="rule">
@@ -638,7 +695,7 @@ export default function App() {
               </li>
               <li className="rule">
                 <span className="rule-icon" aria-hidden="true">⏱️</span>
-                <span className="rule-value">{format(tr.secondsShort, { seconds: FULL_TIME })}</span>
+                <span className="rule-value">{format(tr.secondsShort, { seconds: timerSeconds })}</span>
                 <span className="rule-label">{tr.ruleTimerLabel}</span>
               </li>
               <li className="rule">

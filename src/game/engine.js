@@ -29,12 +29,43 @@ export function buildRound(questions, size = questions.length, random = Math.ran
     .map((question) => prepareQuestion(question, random));
 }
 
-// Questions may override the default time with `timeLimit` (seconds). A
-// question without `timeLimit` uses the default; an explicitly present but
+// A saved timer choice (from localStorage, so usually a string) is only
+// honoured when it is one of the offered options; anything else — missing,
+// tampered or stale values — falls back to the game default.
+export function normalizeTimerOption(value, options, fallback) {
+  const parsed = Number(value);
+  return options.includes(parsed) ? parsed : fallback;
+}
+
+// How much longer than the chosen base time a question may take. An explicit
+// `timeMultiplier` always wins; without one, practical questions and any
+// question carrying a code fence get extra reading time (the bank has no
+// difficulty data, so reading load is the available proxy). An explicitly
+// present but invalid multiplier throws, like `timeLimit` below.
+export function timeMultiplierFor(question) {
+  const raw = question?.timeMultiplier;
+  if (raw !== undefined) {
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value <= 0) {
+      throw new Error(
+        `Invalid timeMultiplier for question ${question?.id}: ${JSON.stringify(raw)} (expected a positive number).`,
+      );
+    }
+    return value;
+  }
+
+  const hasCodeFence =
+    typeof question?.question === 'string' && question.question.includes('```');
+  return question?.type === 'practical' || hasCodeFence ? 1.5 : 1;
+}
+
+// Questions may override the default time with `timeLimit` (seconds) — an
+// absolute limit that beats the multiplier. Without one, the limit is the
+// chosen default scaled by `timeMultiplierFor`. An explicitly present but
 // invalid `timeLimit` throws instead of silently falling back.
 export function timeLimitFor(question, defaultSeconds) {
   const raw = question?.timeLimit;
-  if (raw === undefined) return defaultSeconds;
+  if (raw === undefined) return defaultSeconds * timeMultiplierFor(question);
 
   const value = Number(raw);
   if (!Number.isFinite(value) || value <= 0) {
